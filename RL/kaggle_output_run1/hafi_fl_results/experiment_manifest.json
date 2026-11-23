@@ -1,0 +1,214 @@
+{
+  "final_seeds": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ],
+  "sweep_seeds": [
+    11,
+    33,
+    55
+  ],
+  "algorithms": [
+    "FedAvg",
+    "FedAvg TopK",
+    "FedProx",
+    "SCAFFOLD",
+    "Personalized-FL",
+    "HAFI-FL",
+    "HAFI-FL TopK"
+  ],
+  "lr_grid": [
+    0.05,
+    0.1,
+    0.2
+  ],
+  "selected_lr_map": {
+    "Fashion-MNIST": {
+      "FedAvg": 0.1,
+      "FedAvg TopK": 0.2,
+      "FedProx": 0.2,
+      "HAFI-FL": 0.1,
+      "HAFI-FL TopK": 0.2,
+      "Personalized-FL": 0.2,
+      "SCAFFOLD": 0.1
+    },
+    "MNIST": {
+      "FedAvg": 0.2,
+      "FedAvg TopK": 0.2,
+      "FedProx": 0.2,
+      "HAFI-FL": 0.2,
+      "HAFI-FL TopK": 0.2,
+      "Personalized-FL": 0.2,
+      "SCAFFOLD": 0.2
+    }
+  },
+  "cfg": {
+    "num_clients": 20,
+    "edge_clusters": 4,
+    "rounds": 40,
+    "local_epochs": 1,
+    "batch_size": 64,
+    "lr": 0.2,
+    "hidden": 64,
+    "alpha": 0.18,
+    "dropout_range": [
+      0.2,
+      0.3
+    ],
+    "deadline_ms": 1000.0,
+    "bandwidth_mbps": [
+      5.0,
+      20.0
+    ],
+    "latency_ms": [
+      20.0,
+      120.0
+    ],
+    "edge_bandwidth_mbps": [
+      10.0,
+      40.0
+    ],
+    "edge_latency_ms": [
+      10.0,
+      60.0
+    ],
+    "edge_processing_ms": 5.0,
+    "edge_wait_fraction": 0.65,
+    "edge_quorum_fraction": 0.5,
+    "edge_wait_guard_ms": 5.0,
+    "topk_fraction": 0.1,
+    "fedprox_mu": 0.05,
+    "target_accuracy": 0.8,
+    "train_limit": 15000,
+    "test_limit": 3000,
+    "hafi_reputation": true,
+    "reputation_power": 4.0,
+    "hafi_reputation_reference": "leave_one_out_median",
+    "hafi_cloud_weight_mode": "mass",
+    "personalization_mix": 0.5,
+    "personalization_mode": "FedPer",
+    "client_noise_fraction": 0.0,
+    "client_noise_rate": 1.0,
+    "class_weighted_local_loss": false
+  },
+  "heterogeneous": {
+    "clients_per_modality": 6,
+    "alpha": 0.3,
+    "rounds": 30,
+    "svd_dim": 256,
+    "lr_by_modality": {
+      "MNIST": 0.06,
+      "ECG": 0.04,
+      "AG-News": 0.035
+    },
+    "ecg_class_weighted": true
+  },
+  "dataset_roots": {
+    "MNIST": "/kaggle/input/datasets/hojjatk/mnist-dataset",
+    "Fashion-MNIST": "/kaggle/input/datasets/zalando-research/fashionmnist",
+    "ECG": "/kaggle/input/datasets/shayanfazeli/heartbeat",
+    "AG-News": "/kaggle/input/datasets/amananandrai/ag-news-classification-dataset"
+  },
+  "datasets": {
+    "MNIST": {
+      "train_shape": [
+        15000,
+        784
+      ],
+      "test_shape": [
+        3000,
+        784
+      ],
+      "classes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "Fashion-MNIST": {
+      "train_shape": [
+        15000,
+        784
+      ],
+      "test_shape": [
+        3000,
+        784
+      ],
+      "classes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "ECG": {
+      "train_shape": [
+        12000,
+        187
+      ],
+      "test_shape": [
+        3000,
+        187
+      ],
+      "classes": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "AG-News": {
+      "train_shape": [
+        12000,
+        256
+      ],
+      "test_shape": [
+        3000,
+        256
+      ],
+      "classes": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "ab_fix_scope": "A+B fixes only; C/D statistical/protocol refinements remain for a later pass.",
+  "deadline_policies": [
+    "common_e2e",
+    "two_stage"
+  ],
+  "enabled_experiments": {
+    "main_benchmark": true,
+    "centralized": true,
+    "lr_tuning": true,
+    "dropout_sweep": true,
+    "network_stress": true,
+    "noniid_sweep": true,
+    "hafi_reputation_ablation": true,
+    "hafi_cloud_weight_ablation": true,
+    "reputation_power_sweep": true,
+    "heterogeneous": true,
+    "hetero_baseline": true,
+    "hetero_loss_ablation": true,
+    "hetero_augmentation_ablation": true
+  }
+}

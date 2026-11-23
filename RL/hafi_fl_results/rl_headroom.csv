@@ -1,0 +1,5 @@
+regime,base_algorithm,rand_acc_mean,oracle_acc_mean,headroom_pp,mean_delivery_frac,eligible
+Moderate_TopK,FedAvg,0.965,0.965,0.0,0.611111111111111,True
+Moderate_TopK,HAFI-FL,0.4716666666666667,0.4716666666666667,0.0,0.0,False
+Nominal_TightDeadline,FedAvg,1.0,1.0,0.0,1.0,True
+Nominal_TightDeadline,HAFI-FL,1.0,1.0,0.0,0.6222222222222221,True

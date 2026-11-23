@@ -1,0 +1,15 @@
+dataset,algorithm,seed,rounds_to_target,final_primary_accuracy,final_global_test_accuracy,final_local_validation_accuracy,evaluation_basis,algorithm_lr
+Fashion-MNIST,FedAvg,11,1,1.0,1.0,1.0,global_test,0.05
+Fashion-MNIST,FedAvg TopK,11,2,1.0,1.0,1.0,global_test,0.1
+Fashion-MNIST,FedProx,11,1,1.0,1.0,1.0,global_test,0.05
+Fashion-MNIST,HAFI-FL,11,1,1.0,1.0,1.0,global_test,0.05
+Fashion-MNIST,HAFI-FL TopK,11,2,1.0,1.0,1.0,global_test,0.1
+Fashion-MNIST,Personalized-FL,11,2,1.0,1.0,1.0,global_test,0.05
+Fashion-MNIST,SCAFFOLD,11,1,1.0,1.0,1.0,global_test,0.05
+MNIST,FedAvg,11,1,1.0,1.0,1.0,global_test,0.05
+MNIST,FedAvg TopK,11,2,1.0,1.0,1.0,global_test,0.05
+MNIST,FedProx,11,1,1.0,1.0,1.0,global_test,0.05
+MNIST,HAFI-FL,11,1,1.0,1.0,1.0,global_test,0.05
+MNIST,HAFI-FL TopK,11,2,1.0,1.0,1.0,global_test,0.05
+MNIST,Personalized-FL,11,1,1.0,1.0,1.0,global_test,0.05
+MNIST,SCAFFOLD,11,1,1.0,1.0,1.0,global_test,0.05

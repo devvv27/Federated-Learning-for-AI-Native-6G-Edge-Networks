@@ -1,0 +1,15 @@
+dataset,algorithm,rounds_to_target_mean_reached,rounds_to_target_std_reached,n_reached,n_seeds,n_not_reached,fraction_reached
+Fashion-MNIST,FedAvg,1.0,,1,1,0,1.0
+Fashion-MNIST,FedAvg TopK,2.0,,1,1,0,1.0
+Fashion-MNIST,FedProx,1.0,,1,1,0,1.0
+Fashion-MNIST,HAFI-FL,1.0,,1,1,0,1.0
+Fashion-MNIST,HAFI-FL TopK,2.0,,1,1,0,1.0
+Fashion-MNIST,Personalized-FL,2.0,,1,1,0,1.0
+Fashion-MNIST,SCAFFOLD,1.0,,1,1,0,1.0
+MNIST,FedAvg,1.0,,1,1,0,1.0
+MNIST,FedAvg TopK,2.0,,1,1,0,1.0
+MNIST,FedProx,1.0,,1,1,0,1.0
+MNIST,HAFI-FL,1.0,,1,1,0,1.0
+MNIST,HAFI-FL TopK,2.0,,1,1,0,1.0
+MNIST,Personalized-FL,1.0,,1,1,0,1.0
+MNIST,SCAFFOLD,1.0,,1,1,0,1.0

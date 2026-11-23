@@ -1,0 +1,15 @@
+dataset,algorithm,primary_accuracy_mean,primary_accuracy_std,global_test_accuracy_mean,global_test_accuracy_std,local_val_accuracy_mean,local_val_accuracy_std,evaluation_basis,total_comm_bits_mean,total_comm_mb_mean,client_uplink_bits_mean,backhaul_bits_mean,cloud_facing_bits_mean,total_deadline_misses_mean,client_deadline_misses_mean,edge_e2e_deadline_misses_mean,mean_deadline_miss_rate,mean_participation_rate,mean_e2e_ms,cloud_message_count_mean,primary_accuracy_ci95_halfwidth,primary_accuracy_ci95_low,primary_accuracy_ci95_high,delta_vs_FedAvg_pp_mean,delta_vs_FedAvg_pp_std,cloud_facing_reduction_vs_FedAvg_pct,total_traffic_change_vs_FedAvg_pct,cloud_facing_reduction_vs_FedAvgTopK_pct
+Fashion-MNIST,FedAvg,1.0,,1.0,,1.0,,global_test,48854400.0,6.1068,48854400.0,0.0,48854400.0,0.0,0.0,0.0,0.0,1.0,221.65333704203363,30.0,,,,0.0,,0.0,0.0,
+Fashion-MNIST,FedAvg TopK,1.0,,1.0,,1.0,,global_test,7315620.0,0.9144525000000001,7315620.0,0.0,7315620.0,0.0,0.0,0.0,0.0,1.0,93.14997775059909,30.0,,,,0.0,,85.02566810768325,-85.02566810768325,0.0
+Fashion-MNIST,FedProx,1.0,,1.0,,1.0,,global_test,48854400.0,6.1068,48854400.0,0.0,48854400.0,0.0,0.0,0.0,0.0,1.0,221.65333704203363,30.0,,,,0.0,,0.0,0.0,
+Fashion-MNIST,HAFI-FL,1.0,,1.0,,1.0,,global_test,65139200.0,8.1424,48854400.0,16284800.0,16284800.0,0.0,0.0,0.0,0.0,1.0,392.30788125082233,10.0,,,,0.0,,66.66666666666667,33.33333333333333,
+Fashion-MNIST,HAFI-FL TopK,1.0,,1.0,,1.0,,global_test,9754160.0,1.2192699999999999,7315620.0,2438540.0,2438540.0,0.0,0.0,0.0,0.0,1.0,174.3158744139514,10.0,,,,0.0,,95.00855603589442,-80.03422414357765,66.66666666666667
+Fashion-MNIST,Personalized-FL,1.0,,1.0,,1.0,,global_test,48854400.0,6.1068,48854400.0,0.0,48854400.0,0.0,0.0,0.0,0.0,1.0,221.65333704203363,30.0,,,,0.0,,0.0,0.0,
+Fashion-MNIST,SCAFFOLD,1.0,,1.0,,1.0,,global_test,48854400.0,6.1068,48854400.0,0.0,48854400.0,0.0,0.0,0.0,0.0,1.0,221.65333704203363,30.0,,,,0.0,,0.0,0.0,
+MNIST,FedAvg,1.0,,1.0,,1.0,,global_test,48854400.0,6.1068,48854400.0,0.0,48854400.0,0.0,0.0,0.0,0.0,1.0,221.65333704203363,30.0,,,,0.0,,0.0,0.0,
+MNIST,FedAvg TopK,1.0,,1.0,,1.0,,global_test,7315620.0,0.9144525000000001,7315620.0,0.0,7315620.0,0.0,0.0,0.0,0.0,1.0,93.14997775059909,30.0,,,,0.0,,85.02566810768325,-85.02566810768325,0.0
+MNIST,FedProx,1.0,,1.0,,1.0,,global_test,48854400.0,6.1068,48854400.0,0.0,48854400.0,0.0,0.0,0.0,0.0,1.0,221.65333704203363,30.0,,,,0.0,,0.0,0.0,
+MNIST,HAFI-FL,1.0,,1.0,,1.0,,global_test,65139200.0,8.1424,48854400.0,16284800.0,16284800.0,0.0,0.0,0.0,0.0,1.0,392.30788125082233,10.0,,,,0.0,,66.66666666666667,33.33333333333333,
+MNIST,HAFI-FL TopK,1.0,,1.0,,1.0,,global_test,9754160.0,1.2192699999999999,7315620.0,2438540.0,2438540.0,0.0,0.0,0.0,0.0,1.0,174.3158744139514,10.0,,,,0.0,,95.00855603589442,-80.03422414357765,66.66666666666667
+MNIST,Personalized-FL,1.0,,1.0,,1.0,,global_test,48854400.0,6.1068,48854400.0,0.0,48854400.0,0.0,0.0,0.0,0.0,1.0,221.65333704203363,30.0,,,,0.0,,0.0,0.0,
+MNIST,SCAFFOLD,1.0,,1.0,,1.0,,global_test,48854400.0,6.1068,48854400.0,0.0,48854400.0,0.0,0.0,0.0,0.0,1.0,221.65333704203363,30.0,,,,0.0,,0.0,0.0,

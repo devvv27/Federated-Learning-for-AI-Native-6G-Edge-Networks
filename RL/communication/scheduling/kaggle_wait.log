@@ -1,0 +1,50 @@
+Waiting for dewangchoudhary/hafi-fl-rl-scheduling ...
+18:13 dewangchoudhary/hafi-fl-rl-scheduling has status "KernelWorkerStatus.RUNNING"
+18:18 dewangchoudhary/hafi-fl-rl-scheduling has status "KernelWorkerStatus.RUNNING"
+18:23 dewangchoudhary/hafi-fl-rl-scheduling has status "KernelWorkerStatus.RUNNING"
+18:28 dewangchoudhary/hafi-fl-rl-scheduling has status "KernelWorkerStatus.RUNNING"
+18:33 dewangchoudhary/hafi-fl-rl-scheduling has status "KernelWorkerStatus.RUNNING"
+18:38 dewangchoudhary/hafi-fl-rl-scheduling has status "KernelWorkerStatus.RUNNING"
+18:43 dewangchoudhary/hafi-fl-rl-scheduling has status "KernelWorkerStatus.RUNNING"
+18:48 dewangchoudhary/hafi-fl-rl-scheduling has status "KernelWorkerStatus.RUNNING"
+18:53 dewangchoudhary/hafi-fl-rl-scheduling has status "KernelWorkerStatus.RUNNING"
+18:58 dewangchoudhary/hafi-fl-rl-scheduling has status "KernelWorkerStatus.RUNNING"
+19:03 dewangchoudhary/hafi-fl-rl-scheduling has status "KernelWorkerStatus.RUNNING"
+19:08 dewangchoudhary/hafi-fl-rl-scheduling has status "KernelWorkerStatus.RUNNING"
+19:13 dewangchoudhary/hafi-fl-rl-scheduling has status "KernelWorkerStatus.RUNNING"
+19:18 dewangchoudhary/hafi-fl-rl-scheduling has status "KernelWorkerStatus.RUNNING"
+19:23 dewangchoudhary/hafi-fl-rl-scheduling has status "KernelWorkerStatus.RUNNING"
+19:28 dewangchoudhary/hafi-fl-rl-scheduling has status "KernelWorkerStatus.COMPLETE"
+Downloading partition_audit.csv to RL/communication/scheduling/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/5.75k [00:00<?, ?B/s]100%|##########| 5.75k/5.75k [00:00<00:00, 372kB/s]
+
+Output file downloaded to RL/communication/scheduling/kaggle_output.tmp\hafi_fl_results/partition_audit.csv
+Downloading rlcomm_SCH_manifest.json to RL/communication/scheduling/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/1.29k [00:00<?, ?B/s]100%|##########| 1.29k/1.29k [00:00<00:00, 82.7kB/s]
+
+Output file downloaded to RL/communication/scheduling/kaggle_output.tmp\hafi_fl_results/rlcomm_SCH_manifest.json
+Downloading rlcomm_SCH_paired.csv to RL/communication/scheduling/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/3.95k [00:00<?, ?B/s]100%|##########| 3.95k/3.95k [00:00<?, ?B/s]
+
+Output file downloaded to RL/communication/scheduling/kaggle_output.tmp\hafi_fl_results/rlcomm_SCH_paired.csv
+Downloading rlcomm_SCH_per_seed.csv to RL/communication/scheduling/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/37.0k [00:00<?, ?B/s]100%|##########| 37.0k/37.0k [00:00<00:00, 236kB/s]100%|##########| 37.0k/37.0k [00:00<00:00, 215kB/s]
+
+Output file downloaded to RL/communication/scheduling/kaggle_output.tmp\hafi_fl_results/rlcomm_SCH_per_seed.csv
+Downloading rlcomm_SCH_q_tables.csv to RL/communication/scheduling/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/36.0k [00:00<?, ?B/s]100%|##########| 36.0k/36.0k [00:00<00:00, 211kB/s]100%|##########| 36.0k/36.0k [00:00<00:00, 211kB/s]
+
+Output file downloaded to RL/communication/scheduling/kaggle_output.tmp\hafi_fl_results/rlcomm_SCH_q_tables.csv
+Downloading rlcomm_SCH_summary.csv to RL/communication/scheduling/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/3.78k [00:00<?, ?B/s]100%|##########| 3.78k/3.78k [00:00<?, ?B/s]
+
+Output file downloaded to RL/communication/scheduling/kaggle_output.tmp\hafi_fl_results/rlcomm_SCH_summary.csv
+Downloading rlcomm_SCH_training_curves.csv to RL/communication/scheduling/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/7.89k [00:00<?, ?B/s]100%|##########| 7.89k/7.89k [00:00<?, ?B/s]
+
+Output file downloaded to RL/communication/scheduling/kaggle_output.tmp\hafi_fl_results/rlcomm_SCH_training_curves.csv
+Kernel log downloaded to RL/communication/scheduling/kaggle_output.tmp\hafi-fl-rl-scheduling.log 
+Final status: dewangchoudhary/hafi-fl-rl-scheduling has status "KernelWorkerStatus.COMPLETE"
+Downloaded to RL/communication/scheduling/kaggle_output:
+hafi-fl-rl-scheduling.log
+hafi_fl_results

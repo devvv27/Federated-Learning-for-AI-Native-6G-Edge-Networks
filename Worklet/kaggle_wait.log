@@ -1,0 +1,216 @@
+Waiting for dewangchoudhary/hafi-fl-worklet ...
+22:25 dewangchoudhary/hafi-fl-worklet has status "KernelWorkerStatus.RUNNING"
+22:30 dewangchoudhary/hafi-fl-worklet has status "KernelWorkerStatus.RUNNING"
+22:35 dewangchoudhary/hafi-fl-worklet has status "KernelWorkerStatus.RUNNING"
+22:40 dewangchoudhary/hafi-fl-worklet has status "KernelWorkerStatus.RUNNING"
+22:45 dewangchoudhary/hafi-fl-worklet has status "KernelWorkerStatus.RUNNING"
+22:50 dewangchoudhary/hafi-fl-worklet has status "KernelWorkerStatus.COMPLETE"
+Downloading README_RESULTS.txt to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/3.74k [00:00<?, ?B/s]100%|##########| 3.74k/3.74k [00:00<?, ?B/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/README_RESULTS.txt
+Downloading ag_news_linear_sanity.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/159 [00:00<?, ?B/s]100%|##########| 159/159 [00:00<00:00, 185kB/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/ag_news_linear_sanity.csv
+Downloading centralized_baseline_per_seed.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/250 [00:00<?, ?B/s]100%|##########| 250/250 [00:00<?, ?B/s] 
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/centralized_baseline_per_seed.csv
+Downloading centralized_baseline_summary.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/118 [00:00<?, ?B/s]100%|##########| 118/118 [00:00<00:00, 114kB/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/centralized_baseline_summary.csv
+Downloading confusion_matrix_AG_News.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/107 [00:00<?, ?B/s]100%|##########| 107/107 [00:00<?, ?B/s] 
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/confusion_matrix_AG_News.csv
+Downloading confusion_matrix_ECG.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/136 [00:00<?, ?B/s]100%|##########| 136/136 [00:00<00:00, 40.2kB/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/confusion_matrix_ECG.csv
+Downloading confusion_matrix_MNIST.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/365 [00:00<?, ?B/s]100%|##########| 365/365 [00:00<00:00, 353kB/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/confusion_matrix_MNIST.csv
+Downloading convergence_per_seed.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/6.28k [00:00<?, ?B/s]100%|##########| 6.28k/6.28k [00:00<?, ?B/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/convergence_per_seed.csv
+Downloading convergence_summary.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/840 [00:00<?, ?B/s]100%|##########| 840/840 [00:00<?, ?B/s] 
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/convergence_summary.csv
+Downloading dropout_sweep.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/9.16k [00:00<?, ?B/s]100%|##########| 9.16k/9.16k [00:00<00:00, 1.12MB/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/dropout_sweep.csv
+Downloading dropout_sweep_per_seed.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/13.7k [00:00<?, ?B/s]100%|##########| 13.7k/13.7k [00:00<00:00, 882kB/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/dropout_sweep_per_seed.csv
+Downloading experiment_manifest.json to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/3.83k [00:00<?, ?B/s]100%|##########| 3.83k/3.83k [00:00<00:00, 4.49MB/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/experiment_manifest.json
+Downloading hafi_cloud_weight_ablation.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/855 [00:00<?, ?B/s]100%|##########| 855/855 [00:00<?, ?B/s] 
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/hafi_cloud_weight_ablation.csv
+Downloading hafi_cloud_weight_ablation_per_seed.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/1.27k [00:00<?, ?B/s]100%|##########| 1.27k/1.27k [00:00<?, ?B/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/hafi_cloud_weight_ablation_per_seed.csv
+Downloading hafi_reputation_ablation.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/5.31k [00:00<?, ?B/s]100%|##########| 5.31k/5.31k [00:00<00:00, 472kB/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/hafi_reputation_ablation.csv
+Downloading hafi_reputation_ablation_per_seed.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/12.5k [00:00<?, ?B/s]100%|##########| 12.5k/12.5k [00:00<00:00, 493kB/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/hafi_reputation_ablation_per_seed.csv
+Downloading hafi_reputation_power_per_seed.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/1.64k [00:00<?, ?B/s]100%|##########| 1.64k/1.64k [00:00<?, ?B/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/hafi_reputation_power_per_seed.csv
+Downloading hafi_reputation_power_sweep.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/812 [00:00<?, ?B/s]100%|##########| 812/812 [00:00<?, ?B/s] 
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/hafi_reputation_power_sweep.csv
+Downloading heterogeneous_augmentation_ablation.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/1.04k [00:00<?, ?B/s]100%|##########| 1.04k/1.04k [00:00<?, ?B/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/heterogeneous_augmentation_ablation.csv
+Downloading heterogeneous_augmentation_ablation_per_seed.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/1.62k [00:00<?, ?B/s]100%|##########| 1.62k/1.62k [00:00<00:00, 198kB/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/heterogeneous_augmentation_ablation_per_seed.csv
+Downloading heterogeneous_ecg_loss_ablation.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/1.04k [00:00<?, ?B/s]100%|##########| 1.04k/1.04k [00:00<00:00, 759kB/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/heterogeneous_ecg_loss_ablation.csv
+Downloading heterogeneous_ecg_loss_ablation_per_seed.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/1.61k [00:00<?, ?B/s]100%|##########| 1.61k/1.61k [00:00<?, ?B/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/heterogeneous_ecg_loss_ablation_per_seed.csv
+Downloading heterogeneous_multimodal_all_rounds.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/29.4k [00:00<?, ?B/s]100%|##########| 29.4k/29.4k [00:00<00:00, 225kB/s]100%|##########| 29.4k/29.4k [00:00<00:00, 225kB/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/heterogeneous_multimodal_all_rounds.csv
+Downloading heterogeneous_multimodal_summary.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/727 [00:00<?, ?B/s]100%|##########| 727/727 [00:00<?, ?B/s] 
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/heterogeneous_multimodal_summary.csv
+Downloading heterogeneous_per_modality_fedavg_per_seed.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/891 [00:00<?, ?B/s]100%|##########| 891/891 [00:00<?, ?B/s] 
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/heterogeneous_per_modality_fedavg_per_seed.csv
+Downloading heterogeneous_per_modality_fedavg_summary.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/424 [00:00<?, ?B/s]100%|##########| 424/424 [00:00<00:00, 107kB/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/heterogeneous_per_modality_fedavg_summary.csv
+Downloading heterogeneous_round_network.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/8.48k [00:00<?, ?B/s]100%|##########| 8.48k/8.48k [00:00<00:00, 1.22MB/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/heterogeneous_round_network.csv
+Downloading heterogeneous_sanity.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/1.23k [00:00<?, ?B/s]100%|##########| 1.23k/1.23k [00:00<?, ?B/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/heterogeneous_sanity.csv
+Downloading heterogeneous_shared_vs_independent_trunk.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/678 [00:00<?, ?B/s]100%|##########| 678/678 [00:00<?, ?B/s] 
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/heterogeneous_shared_vs_independent_trunk.csv
+Downloading homogeneous_final_summary.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/5.64k [00:00<?, ?B/s]100%|##########| 5.64k/5.64k [00:00<?, ?B/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/homogeneous_final_summary.csv
+Downloading learning_rate_tuning.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/968 [00:00<?, ?B/s]100%|##########| 968/968 [00:00<?, ?B/s] 
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/learning_rate_tuning.csv
+Downloading learning_rate_tuning_per_candidate.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/2.67k [00:00<?, ?B/s]100%|##########| 2.67k/2.67k [00:00<?, ?B/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/learning_rate_tuning_per_candidate.csv
+Downloading matched_traffic_controls.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/716 [00:00<?, ?B/s]100%|##########| 716/716 [00:00<00:00, 275kB/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/matched_traffic_controls.csv
+Downloading network_stress_sweep.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/15.3k [00:00<?, ?B/s]100%|##########| 15.3k/15.3k [00:00<00:00, 401kB/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/network_stress_sweep.csv
+Downloading network_stress_sweep_per_seed.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/24.7k [00:00<?, ?B/s]100%|##########| 24.7k/24.7k [00:00<00:00, 234kB/s]100%|##########| 24.7k/24.7k [00:00<00:00, 233kB/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/network_stress_sweep_per_seed.csv
+Downloading noniid_severity_sweep.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/2.53k [00:00<?, ?B/s]100%|##########| 2.53k/2.53k [00:00<00:00, 368kB/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/noniid_severity_sweep.csv
+Downloading noniid_severity_sweep_per_seed.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/5.11k [00:00<?, ?B/s]100%|##########| 5.11k/5.11k [00:00<?, ?B/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/noniid_severity_sweep_per_seed.csv
+Downloading paired_deltas_vs_fedavg.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/29.4k [00:00<?, ?B/s]100%|##########| 29.4k/29.4k [00:00<00:00, 226kB/s]100%|##########| 29.4k/29.4k [00:00<00:00, 225kB/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/paired_deltas_vs_fedavg.csv
+Downloading partition_audit.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/5.75k [00:00<?, ?B/s]100%|##########| 5.75k/5.75k [00:00<00:00, 2.93MB/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/partition_audit.csv
+Downloading Fashion_MNIST_convergence.png to Worklet/kaggle_output.tmp\hafi_fl_results/plots
+  0%|          | 0.00/174k [00:00<?, ?B/s]100%|##########| 174k/174k [00:00<00:00, 1.78MB/s]100%|##########| 174k/174k [00:00<00:00, 1.78MB/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/plots/Fashion_MNIST_convergence.png
+Downloading Fashion_MNIST_dropout.png to Worklet/kaggle_output.tmp\hafi_fl_results/plots
+  0%|          | 0.00/127k [00:00<?, ?B/s]100%|##########| 127k/127k [00:00<00:00, 223kB/s]100%|##########| 127k/127k [00:00<00:00, 223kB/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/plots/Fashion_MNIST_dropout.png
+Downloading Fashion_MNIST_network_stress.png to Worklet/kaggle_output.tmp\hafi_fl_results/plots
+  0%|          | 0.00/177k [00:00<?, ?B/s]100%|##########| 177k/177k [00:00<00:00, 1.45MB/s]100%|##########| 177k/177k [00:00<00:00, 1.45MB/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/plots/Fashion_MNIST_network_stress.png
+Downloading Fashion_MNIST_noniid.png to Worklet/kaggle_output.tmp\hafi_fl_results/plots
+  0%|          | 0.00/94.8k [00:00<?, ?B/s]100%|##########| 94.8k/94.8k [00:00<00:00, 325kB/s]100%|##########| 94.8k/94.8k [00:00<00:00, 324kB/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/plots/Fashion_MNIST_noniid.png
+Downloading MNIST_backhaul_bits.png to Worklet/kaggle_output.tmp\hafi_fl_results/plots
+  0%|          | 0.00/64.6k [00:00<?, ?B/s]100%|##########| 64.6k/64.6k [00:00<00:00, 266kB/s]100%|##########| 64.6k/64.6k [00:00<00:00, 265kB/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/plots/MNIST_backhaul_bits.png
+Downloading MNIST_convergence.png to Worklet/kaggle_output.tmp\hafi_fl_results/plots
+  0%|          | 0.00/145k [00:00<?, ?B/s]100%|##########| 145k/145k [00:00<00:00, 244kB/s]100%|##########| 145k/145k [00:00<00:00, 244kB/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/plots/MNIST_convergence.png
+Downloading MNIST_dropout.png to Worklet/kaggle_output.tmp\hafi_fl_results/plots
+  0%|          | 0.00/131k [00:00<?, ?B/s]100%|##########| 131k/131k [00:00<00:00, 244kB/s]100%|##########| 131k/131k [00:00<00:00, 237kB/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/plots/MNIST_dropout.png
+Downloading MNIST_network_stress.png to Worklet/kaggle_output.tmp\hafi_fl_results/plots
+  0%|          | 0.00/174k [00:00<?, ?B/s]100%|##########| 174k/174k [00:00<00:00, 246kB/s]100%|##########| 174k/174k [00:00<00:00, 246kB/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/plots/MNIST_network_stress.png
+Downloading MNIST_noniid.png to Worklet/kaggle_output.tmp\hafi_fl_results/plots
+  0%|          | 0.00/90.7k [00:00<?, ?B/s]100%|##########| 90.7k/90.7k [00:00<00:00, 1.02MB/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/plots/MNIST_noniid.png
+Downloading heterogeneous_convergence.png to Worklet/kaggle_output.tmp\hafi_fl_results/plots
+  0%|          | 0.00/116k [00:00<?, ?B/s]100%|##########| 116k/116k [00:00<00:00, 213kB/s]100%|##########| 116k/116k [00:00<00:00, 213kB/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/plots/heterogeneous_convergence.png
+Downloading report_facing_metrics.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/1.80k [00:00<?, ?B/s]100%|##########| 1.80k/1.80k [00:00<?, ?B/s]
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/report_facing_metrics.csv
+Downloading result_completeness_audit.csv to Worklet/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/698 [00:00<?, ?B/s]100%|##########| 698/698 [00:00<?, ?B/s] 
+
+Output file downloaded to Worklet/kaggle_output.tmp\hafi_fl_results/result_completeness_audit.csv
+Kernel log downloaded to Worklet/kaggle_output.tmp\hafi-fl-worklet.log 
+Final status: dewangchoudhary/hafi-fl-worklet has status "KernelWorkerStatus.COMPLETE"
+Downloaded to Worklet/kaggle_output:
+hafi-fl-worklet.log
+hafi_fl_results

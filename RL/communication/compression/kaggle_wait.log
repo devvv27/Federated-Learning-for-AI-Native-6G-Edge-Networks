@@ -1,0 +1,53 @@
+Waiting for dewangchoudhary/hafi-fl-rl-compression ...
+18:13 dewangchoudhary/hafi-fl-rl-compression has status "KernelWorkerStatus.RUNNING"
+18:18 dewangchoudhary/hafi-fl-rl-compression has status "KernelWorkerStatus.RUNNING"
+18:23 dewangchoudhary/hafi-fl-rl-compression has status "KernelWorkerStatus.RUNNING"
+18:28 dewangchoudhary/hafi-fl-rl-compression has status "KernelWorkerStatus.RUNNING"
+18:33 dewangchoudhary/hafi-fl-rl-compression has status "KernelWorkerStatus.RUNNING"
+18:38 dewangchoudhary/hafi-fl-rl-compression has status "KernelWorkerStatus.RUNNING"
+18:43 dewangchoudhary/hafi-fl-rl-compression has status "KernelWorkerStatus.RUNNING"
+18:48 dewangchoudhary/hafi-fl-rl-compression has status "KernelWorkerStatus.RUNNING"
+18:53 dewangchoudhary/hafi-fl-rl-compression has status "KernelWorkerStatus.RUNNING"
+18:58 dewangchoudhary/hafi-fl-rl-compression has status "KernelWorkerStatus.RUNNING"
+19:03 dewangchoudhary/hafi-fl-rl-compression has status "KernelWorkerStatus.RUNNING"
+19:08 dewangchoudhary/hafi-fl-rl-compression has status "KernelWorkerStatus.RUNNING"
+19:13 dewangchoudhary/hafi-fl-rl-compression has status "KernelWorkerStatus.RUNNING"
+19:18 dewangchoudhary/hafi-fl-rl-compression has status "KernelWorkerStatus.RUNNING"
+19:23 dewangchoudhary/hafi-fl-rl-compression has status "KernelWorkerStatus.RUNNING"
+19:28 dewangchoudhary/hafi-fl-rl-compression has status "KernelWorkerStatus.RUNNING"
+19:33 dewangchoudhary/hafi-fl-rl-compression has status "KernelWorkerStatus.RUNNING"
+19:39 dewangchoudhary/hafi-fl-rl-compression has status "KernelWorkerStatus.RUNNING"
+19:44 dewangchoudhary/hafi-fl-rl-compression has status "KernelWorkerStatus.COMPLETE"
+Downloading partition_audit.csv to RL/communication/compression/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/5.75k [00:00<?, ?B/s]100%|##########| 5.75k/5.75k [00:00<00:00, 2.93MB/s]
+
+Output file downloaded to RL/communication/compression/kaggle_output.tmp\hafi_fl_results/partition_audit.csv
+Downloading rlcomm_AC_manifest.json to RL/communication/compression/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/1.29k [00:00<?, ?B/s]100%|##########| 1.29k/1.29k [00:00<?, ?B/s]
+
+Output file downloaded to RL/communication/compression/kaggle_output.tmp\hafi_fl_results/rlcomm_AC_manifest.json
+Downloading rlcomm_AC_paired.csv to RL/communication/compression/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/3.86k [00:00<?, ?B/s]100%|##########| 3.86k/3.86k [00:00<?, ?B/s]
+
+Output file downloaded to RL/communication/compression/kaggle_output.tmp\hafi_fl_results/rlcomm_AC_paired.csv
+Downloading rlcomm_AC_per_seed.csv to RL/communication/compression/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/45.4k [00:00<?, ?B/s]100%|##########| 45.4k/45.4k [00:00<00:00, 729kB/s]
+
+Output file downloaded to RL/communication/compression/kaggle_output.tmp\hafi_fl_results/rlcomm_AC_per_seed.csv
+Downloading rlcomm_AC_q_tables.csv to RL/communication/compression/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/24.6k [00:00<?, ?B/s]100%|##########| 24.6k/24.6k [00:00<00:00, 243kB/s]
+
+Output file downloaded to RL/communication/compression/kaggle_output.tmp\hafi_fl_results/rlcomm_AC_q_tables.csv
+Downloading rlcomm_AC_summary.csv to RL/communication/compression/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/4.75k [00:00<?, ?B/s]100%|##########| 4.75k/4.75k [00:00<?, ?B/s]
+
+Output file downloaded to RL/communication/compression/kaggle_output.tmp\hafi_fl_results/rlcomm_AC_summary.csv
+Downloading rlcomm_AC_training_curves.csv to RL/communication/compression/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/7.77k [00:00<?, ?B/s]100%|##########| 7.77k/7.77k [00:00<?, ?B/s]
+
+Output file downloaded to RL/communication/compression/kaggle_output.tmp\hafi_fl_results/rlcomm_AC_training_curves.csv
+Kernel log downloaded to RL/communication/compression/kaggle_output.tmp\hafi-fl-rl-compression.log 
+Final status: dewangchoudhary/hafi-fl-rl-compression has status "KernelWorkerStatus.COMPLETE"
+Downloaded to RL/communication/compression/kaggle_output:
+hafi-fl-rl-compression.log
+hafi_fl_results

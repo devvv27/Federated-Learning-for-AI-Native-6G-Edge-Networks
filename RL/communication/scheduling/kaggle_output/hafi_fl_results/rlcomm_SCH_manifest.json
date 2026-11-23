@@ -1,0 +1,115 @@
+{
+ "part": "SCH",
+ "scenarios": {
+  "Nominal": {
+   "bandwidth_mbps": [
+    5.0,
+    20.0
+   ],
+   "latency_ms": [
+    20.0,
+    120.0
+   ],
+   "deadline_ms": 1000.0,
+   "edge_bandwidth_mbps": [
+    10.0,
+    40.0
+   ],
+   "edge_latency_ms": [
+    10.0,
+    60.0
+   ]
+  },
+  "Moderate": {
+   "bandwidth_mbps": [
+    2.0,
+    10.0
+   ],
+   "latency_ms": [
+    30.0,
+    150.0
+   ],
+   "deadline_ms": 350.0,
+   "edge_bandwidth_mbps": [
+    5.0,
+    20.0
+   ],
+   "edge_latency_ms": [
+    20.0,
+    100.0
+   ]
+  },
+  "Tight": {
+   "bandwidth_mbps": [
+    2.0,
+    10.0
+   ],
+   "latency_ms": [
+    30.0,
+    150.0
+   ],
+   "deadline_ms": 250.0,
+   "edge_bandwidth_mbps": [
+    5.0,
+    20.0
+   ],
+   "edge_latency_ms": [
+    20.0,
+    100.0
+   ]
+  }
+ },
+ "datasets": [
+  "MNIST",
+  "Fashion-MNIST"
+ ],
+ "train_seeds": [
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108
+ ],
+ "eval_seeds": [
+  201,
+  202,
+  203,
+  204,
+  205,
+  206,
+  207,
+  208,
+  209,
+  210
+ ],
+ "fractions": [
+  0.02,
+  0.05,
+  0.1,
+  0.25,
+  1.0
+ ],
+ "tau_max": 4,
+ "lambda": 0.3,
+ "gamma": 0.9,
+ "alpha": 0.15,
+ "epsilon": [
+  0.3,
+  0.05
+ ],
+ "csi_noise_sigma": 0.25,
+ "lr_map": {
+  "MNIST": {
+   "HAFI-FL": 0.2,
+   "HAFI-FL TopK": 0.2
+  },
+  "Fashion-MNIST": {
+   "HAFI-FL": 0.1,
+   "HAFI-FL TopK": 0.2
+  }
+ },
+ "base_model": "HAFI-FL TopK"
+}

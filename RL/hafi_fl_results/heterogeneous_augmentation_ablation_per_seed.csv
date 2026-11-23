@@ -1,0 +1,7 @@
+seed,image_augmentation,alpha,modality,accuracy,macro_f1,balanced_accuracy,min_class_recall
+11,False,0.05,AG-News,0.715,0.6264696884181431,0.715,0.0
+11,False,0.05,ECG,1.0,1.0,1.0,1.0
+11,False,0.05,MNIST,1.0,1.0,1.0,1.0
+11,True,0.05,AG-News,0.71,0.6213725818862377,0.71,0.0
+11,True,0.05,ECG,1.0,1.0,1.0,1.0
+11,True,0.05,MNIST,0.28,0.23155495351570687,0.28,0.0

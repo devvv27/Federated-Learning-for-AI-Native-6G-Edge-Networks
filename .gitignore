@@ -1,0 +1,14 @@
+# Secrets - never commit
+KaggleAccessToken.txt
+*access_token*
+kaggle.json
+.env
+
+# Kaggle datasets (~890 MB) - re-download with kagglehub / attach on Kaggle
+data/
+
+# Temporary files
+*.tmp/
+kaggle_output.tmp/
+__pycache__/
+.ipynb_checkpoints/

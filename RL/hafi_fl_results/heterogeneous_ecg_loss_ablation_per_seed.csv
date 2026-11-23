@@ -1,0 +1,7 @@
+seed,ecg_class_weighted,modality,accuracy,macro_f1,balanced_accuracy,min_class_recall
+11,False,AG-News,1.0,1.0,1.0,1.0
+11,False,ECG,1.0,1.0,1.0,1.0
+11,False,MNIST,1.0,1.0,1.0,1.0
+11,True,AG-News,1.0,1.0,1.0,1.0
+11,True,ECG,1.0,1.0,1.0,1.0
+11,True,MNIST,1.0,1.0,1.0,1.0

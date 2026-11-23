@@ -1,0 +1,4 @@
+modality,FedAvg_accuracy_mean,FedAvg_accuracy_std,FedAvg_macro_f1_mean,FedAvg_balanced_accuracy_mean,FedAvg_min_class_recall_mean
+AG-News,1.0,,1.0,1.0,1.0
+ECG,1.0,,1.0,1.0,1.0
+MNIST,1.0,,1.0,1.0,1.0

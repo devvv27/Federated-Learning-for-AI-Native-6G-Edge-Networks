@@ -1,0 +1,4 @@
+round,seed,active_clients,total_clients,dropout_rate,successful_access_clients,successful_e2e_clients,client_level_miss_rate,access_deadline_misses,edge_e2e_deadline_misses,successful_edges,partial_edges,client_uplink_bits,successful_client_uplink_bits,backhaul_bits,successful_backhaul_bits,total_communication_bits,cloud_message_count
+1,11,13,18,0.2777777777777778,13,13,0.0,0,0,2,0,10246336,10246336,4145344,4145344,14391680,2
+2,11,13,18,0.2777777777777778,13,13,0.0,0,0,2,0,10350240,10350240,4145344,4145344,14495584,2
+3,11,13,18,0.2777777777777778,13,13,0.0,0,0,2,0,9422848,9422848,4145344,4145344,13568192,2

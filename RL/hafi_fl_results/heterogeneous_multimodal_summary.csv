@@ -1,0 +1,4 @@
+modality,final_accuracy_mean,final_accuracy_std,macro_f1_mean,macro_f1_std,balanced_accuracy_mean,balanced_accuracy_std,min_class_recall_mean,min_class_recall_std,mean_successful_modality_clients
+AG-News,1.0,,1.0,,1.0,,1.0,,5.0
+ECG,1.0,,1.0,,1.0,,1.0,,4.0
+MNIST,1.0,,1.0,,1.0,,1.0,,4.0

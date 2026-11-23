@@ -1,0 +1,52 @@
+[{"stream_name":"stderr","time":8.074035969,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":8.074096333,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":9.267000225,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.26704879,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.267056439,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.267061962,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.069708743,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.069758061,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.06976364,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.069768022,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":14.795729625,"data":"Configuration loaded.\n"}
+,{"stream_name":"stdout","time":14.843769539,"data":"Loaders ready — no download code is used.\n"}
+,{"stream_name":"stdout","time":14.996410937,"data":"  MNIST         : /kaggle/input/datasets/hojjatk/mnist-dataset\n"}
+,{"stream_name":"stdout","time":14.996451058,"data":"  Fashion-MNIST : /kaggle/input/datasets/zalando-research/fashionmnist\n"}
+,{"stream_name":"stdout","time":14.99645482,"data":"  ECG           : /kaggle/input/datasets/shayanfazeli/heartbeat\n"}
+,{"stream_name":"stdout","time":14.99645808,"data":"  AG-News       : /kaggle/input/datasets/amananandrai/ag-news-classification-dataset\n"}
+,{"stream_name":"stdout","time":36.704612786,"data":"MNIST          train=(15000, 784) test=(3000, 784) classes=10 labels=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\n"}
+,{"stream_name":"stdout","time":36.704658552,"data":"Fashion-MNIST  train=(15000, 784) test=(3000, 784) classes=10 labels=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\n"}
+,{"stream_name":"stdout","time":36.704662601,"data":"ECG            train=(12000, 187) test=(3000, 187) classes=5 labels=[0, 1, 2, 3, 4]\n"}
+,{"stream_name":"stdout","time":36.704665818,"data":"AG-News        train=(12000, 256) test=(3000, 256) classes=4 labels=[0, 1, 2, 3]\n"}
+,{"stream_name":"stdout","time":36.996120947,"data":"Partition audit exported: (80, 16)\n"}
+,{"stream_name":"stdout","time":37.173931976,"data":"RL communication study: 3 scenarios x 2 datasets; 8 training episodes, 10 evaluation seeds\n"}
+,{"stream_name":"stdout","time":37.208059762,"data":"Policies defined.\n"}
+,{"stream_name":"stdout","time":37.270794021,"data":"run_hafi_comm defined.\n"}
+,{"stream_name":"stdout","time":41.973952921,"data":"[OK] fixed policies reproduce run_fl HAFI-FL TopK exactly (accuracy and bits)\n"}
+,{"stream_name":"stdout","time":42.374645195,"data":"[OK] skipping clients send zero bits\n"}
+,{"stream_name":"stdout","time":44.457818363,"data":"[OK] holding edges are forced to sync after 4 holds\n"}
+,{"stream_name":"stdout","time":44.457866409,"data":"[OK] untrained agents fall back to the worklet default\n"}
+,{"stream_name":"stdout","time":44.738013614,"data":"[OK] full-precision choice is charged full-model bits\n"}
+,{"stream_name":"stdout","time":492.042207172,"data":"[Nominal/MNIST] agents trained (447s)\n"}
+,{"stream_name":"stdout","time":1363.940952474,"data":"[Nominal/MNIST] evaluated 6 methods x 10 seeds (1319s)\n"}
+,{"stream_name":"stdout","time":1685.820955433,"data":"[Nominal/Fashion-MNIST] agents trained (1641s)\n"}
+,{"stream_name":"stdout","time":2240.707229,"data":"[Nominal/Fashion-MNIST] evaluated 6 methods x 10 seeds (2196s)\n"}
+,{"stream_name":"stdout","time":2662.788186253,"data":"[Moderate/MNIST] agents trained (2618s)\n"}
+,{"stream_name":"stdout","time":3461.632872332,"data":"[Moderate/MNIST] evaluated 6 methods x 10 seeds (3417s)\n"}
+,{"stream_name":"stdout","time":3760.247942939,"data":"[Moderate/Fashion-MNIST] agents trained (3715s)\n"}
+,{"stream_name":"stdout","time":4301.202513615,"data":"[Moderate/Fashion-MNIST] evaluated 6 methods x 10 seeds (4256s)\n"}
+,{"stream_name":"stdout","time":4652.448845064,"data":"[Tight/MNIST] agents trained (4607s)\n"}
+,{"stream_name":"stdout","time":5299.328409075,"data":"[Tight/MNIST] evaluated 6 methods x 10 seeds (5254s)\n"}
+,{"stream_name":"stdout","time":5541.21868345,"data":"[Tight/Fashion-MNIST] agents trained (5496s)\n"}
+,{"stream_name":"stdout","time":5987.664457534,"data":"[Tight/Fashion-MNIST] evaluated 6 methods x 10 seeds (5943s)\n"}
+,{"stream_name":"stdout","time":5987.664499169,"data":"Study finished in 5943 s; 360 evaluation runs\n"}
+,{"stream_name":"stdout","time":5987.881250882,"data":"Saved rlcomm_COM_*.csv (summary, paired, per_seed, training_curves, q_tables) and manifest\n"}
+,{"stream_name":"stderr","time":5991.949126582,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":5991.949171897,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":5992.157304918,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":5992.157335973,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":5993.10913724,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":5993.220459744,"data":"[NbConvertApp] Writing 145746 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":5996.462407258,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":5997.526719542,"data":"[NbConvertApp] Writing 723125 bytes to __results__.html\n"}
+]

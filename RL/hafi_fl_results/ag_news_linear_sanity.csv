@@ -1,0 +1,2 @@
+evaluation_repetitions,evaluation_type,accuracy,macro_f1,balanced_accuracy
+1,deterministic_single_fit,1.0,1.0,1.0

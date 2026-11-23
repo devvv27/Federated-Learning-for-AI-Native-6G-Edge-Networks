@@ -1,0 +1,55 @@
+Waiting for dewangchoudhary/hafi-fl-rl-adaptive-comm ...
+18:13 dewangchoudhary/hafi-fl-rl-adaptive-comm has status "KernelWorkerStatus.RUNNING"
+18:18 dewangchoudhary/hafi-fl-rl-adaptive-comm has status "KernelWorkerStatus.RUNNING"
+18:23 dewangchoudhary/hafi-fl-rl-adaptive-comm has status "KernelWorkerStatus.RUNNING"
+18:28 dewangchoudhary/hafi-fl-rl-adaptive-comm has status "KernelWorkerStatus.RUNNING"
+18:33 dewangchoudhary/hafi-fl-rl-adaptive-comm has status "KernelWorkerStatus.RUNNING"
+18:38 dewangchoudhary/hafi-fl-rl-adaptive-comm has status "KernelWorkerStatus.RUNNING"
+18:43 dewangchoudhary/hafi-fl-rl-adaptive-comm has status "KernelWorkerStatus.RUNNING"
+18:48 dewangchoudhary/hafi-fl-rl-adaptive-comm has status "KernelWorkerStatus.RUNNING"
+18:53 dewangchoudhary/hafi-fl-rl-adaptive-comm has status "KernelWorkerStatus.RUNNING"
+18:58 dewangchoudhary/hafi-fl-rl-adaptive-comm has status "KernelWorkerStatus.RUNNING"
+19:03 dewangchoudhary/hafi-fl-rl-adaptive-comm has status "KernelWorkerStatus.RUNNING"
+19:08 dewangchoudhary/hafi-fl-rl-adaptive-comm has status "KernelWorkerStatus.RUNNING"
+19:13 dewangchoudhary/hafi-fl-rl-adaptive-comm has status "KernelWorkerStatus.RUNNING"
+19:18 dewangchoudhary/hafi-fl-rl-adaptive-comm has status "KernelWorkerStatus.RUNNING"
+19:23 dewangchoudhary/hafi-fl-rl-adaptive-comm has status "KernelWorkerStatus.RUNNING"
+19:28 dewangchoudhary/hafi-fl-rl-adaptive-comm has status "KernelWorkerStatus.RUNNING"
+19:33 dewangchoudhary/hafi-fl-rl-adaptive-comm has status "KernelWorkerStatus.RUNNING"
+19:38 dewangchoudhary/hafi-fl-rl-adaptive-comm has status "KernelWorkerStatus.RUNNING"
+19:43 dewangchoudhary/hafi-fl-rl-adaptive-comm has status "KernelWorkerStatus.RUNNING"
+19:49 dewangchoudhary/hafi-fl-rl-adaptive-comm has status "KernelWorkerStatus.RUNNING"
+19:54 dewangchoudhary/hafi-fl-rl-adaptive-comm has status "KernelWorkerStatus.COMPLETE"
+Downloading partition_audit.csv to RL/communication/adaptive_comm/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/5.75k [00:00<?, ?B/s]100%|##########| 5.75k/5.75k [00:00<?, ?B/s]
+
+Output file downloaded to RL/communication/adaptive_comm/kaggle_output.tmp\hafi_fl_results/partition_audit.csv
+Downloading rlcomm_COM_manifest.json to RL/communication/adaptive_comm/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/1.29k [00:00<?, ?B/s]100%|##########| 1.29k/1.29k [00:00<?, ?B/s]
+
+Output file downloaded to RL/communication/adaptive_comm/kaggle_output.tmp\hafi_fl_results/rlcomm_COM_manifest.json
+Downloading rlcomm_COM_paired.csv to RL/communication/adaptive_comm/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/4.87k [00:00<?, ?B/s]100%|##########| 4.87k/4.87k [00:00<?, ?B/s]
+
+Output file downloaded to RL/communication/adaptive_comm/kaggle_output.tmp\hafi_fl_results/rlcomm_COM_paired.csv
+Downloading rlcomm_COM_per_seed.csv to RL/communication/adaptive_comm/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/45.7k [00:00<?, ?B/s]100%|##########| 45.7k/45.7k [00:00<00:00, 225kB/s]100%|##########| 45.7k/45.7k [00:00<00:00, 225kB/s]
+
+Output file downloaded to RL/communication/adaptive_comm/kaggle_output.tmp\hafi_fl_results/rlcomm_COM_per_seed.csv
+Downloading rlcomm_COM_q_tables.csv to RL/communication/adaptive_comm/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/53.4k [00:00<?, ?B/s]100%|##########| 53.4k/53.4k [00:00<00:00, 197kB/s]100%|##########| 53.4k/53.4k [00:00<00:00, 197kB/s]
+
+Output file downloaded to RL/communication/adaptive_comm/kaggle_output.tmp\hafi_fl_results/rlcomm_COM_q_tables.csv
+Downloading rlcomm_COM_summary.csv to RL/communication/adaptive_comm/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/4.74k [00:00<?, ?B/s]100%|##########| 4.74k/4.74k [00:00<?, ?B/s]
+
+Output file downloaded to RL/communication/adaptive_comm/kaggle_output.tmp\hafi_fl_results/rlcomm_COM_summary.csv
+Downloading rlcomm_COM_training_curves.csv to RL/communication/adaptive_comm/kaggle_output.tmp\hafi_fl_results
+  0%|          | 0.00/15.6k [00:00<?, ?B/s]100%|##########| 15.6k/15.6k [00:00<00:00, 336kB/s]
+
+Output file downloaded to RL/communication/adaptive_comm/kaggle_output.tmp\hafi_fl_results/rlcomm_COM_training_curves.csv
+Kernel log downloaded to RL/communication/adaptive_comm/kaggle_output.tmp\hafi-fl-rl-adaptive-comm.log 
+Final status: dewangchoudhary/hafi-fl-rl-adaptive-comm has status "KernelWorkerStatus.COMPLETE"
+Downloaded to RL/communication/adaptive_comm/kaggle_output:
+hafi-fl-rl-adaptive-comm.log
+hafi_fl_results

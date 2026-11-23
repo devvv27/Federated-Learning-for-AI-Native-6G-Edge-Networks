@@ -1,0 +1,81 @@
+{
+  "eval_seeds": [
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210
+  ],
+  "tune_seeds": [
+    11,
+    33,
+    55
+  ],
+  "k": 3,
+  "rounds": 40,
+  "frozen_regime": "Stragglers_300ms",
+  "eligible_pairs": [
+    [
+      "Moderate_TopK",
+      "HAFI-FL TopK"
+    ],
+    [
+      "Noisy30_Nominal",
+      "FedAvg"
+    ],
+    [
+      "Noisy30_Nominal",
+      "HAFI-FL"
+    ],
+    [
+      "Stragglers_300ms",
+      "FedAvg"
+    ],
+    [
+      "Stragglers_300ms",
+      "HAFI-FL"
+    ]
+  ],
+  "num_clients": 40,
+  "stage_b_reference": "OracleSelector (cheating upper bound)",
+  "frozen_regime_cfg": {
+    "bandwidth_mbps": [
+      5.0,
+      20.0
+    ],
+    "latency_ms": [
+      20.0,
+      120.0
+    ],
+    "deadline_ms": 300.0,
+    "edge_bandwidth_mbps": [
+      10.0,
+      40.0
+    ],
+    "edge_latency_ms": [
+      10.0,
+      60.0
+    ],
+    "link_model": "persistent",
+    "num_clients": 40,
+    "selector_k": 3
+  },
+  "bandit_d": 10,
+  "floor_rounds": 10,
+  "gymnasium_available": true,
+  "tests_passed": 12,
+  "tests_failed": [],
+  "packages": {
+    "numpy": "2.1.3",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "gymnasium": "1.2.0"
+  },
+  "python": "3.13.18",
+  "note": "selector=None reproduces legacy benchmark exactly (T9)"
+}

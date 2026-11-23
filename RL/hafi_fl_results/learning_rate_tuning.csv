@@ -1,0 +1,15 @@
+dataset,algorithm,candidate_lr,seed,rounds,local_validation_accuracy,final_primary_accuracy
+Fashion-MNIST,FedAvg,0.05,11,2,1.0,1.0
+Fashion-MNIST,FedAvg TopK,0.1,11,2,1.0,1.0
+Fashion-MNIST,FedProx,0.05,11,2,1.0,1.0
+Fashion-MNIST,HAFI-FL,0.05,11,2,1.0,1.0
+Fashion-MNIST,HAFI-FL TopK,0.1,11,2,1.0,0.995
+Fashion-MNIST,Personalized-FL,0.05,11,2,1.0,1.0
+Fashion-MNIST,SCAFFOLD,0.05,11,2,1.0,1.0
+MNIST,FedAvg,0.05,11,2,1.0,1.0
+MNIST,FedAvg TopK,0.05,11,2,1.0,0.995
+MNIST,FedProx,0.05,11,2,1.0,1.0
+MNIST,HAFI-FL,0.05,11,2,1.0,1.0
+MNIST,HAFI-FL TopK,0.05,11,2,1.0,0.98
+MNIST,Personalized-FL,0.05,11,2,1.0,1.0
+MNIST,SCAFFOLD,0.05,11,2,1.0,1.0

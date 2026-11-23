@@ -1,0 +1,10 @@
+round,modality,accuracy,macro_f1,balanced_accuracy,per_class_recall_mean,min_class_recall,active_modality_clients,successful_modality_clients,modality_deadline_misses,modality_augmentation,seed
+1,MNIST,0.995,0.9949968730456537,0.9949999999999999,0.9949999999999999,0.95,5,5,0,False,11
+1,ECG,0.83,0.8032187794817256,0.8300000000000001,0.8300000000000001,0.275,4,4,0,False,11
+1,AG-News,0.925,0.9254334886128365,0.9249999999999999,0.9249999999999999,0.84,4,4,0,False,11
+2,MNIST,1.0,1.0,1.0,1.0,1.0,5,5,0,False,11
+2,ECG,1.0,1.0,1.0,1.0,1.0,3,3,0,False,11
+2,AG-News,1.0,1.0,1.0,1.0,1.0,5,5,0,False,11
+3,MNIST,1.0,1.0,1.0,1.0,1.0,4,4,0,False,11
+3,ECG,1.0,1.0,1.0,1.0,1.0,4,4,0,False,11
+3,AG-News,1.0,1.0,1.0,1.0,1.0,5,5,0,False,11

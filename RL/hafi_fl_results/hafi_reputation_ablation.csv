@@ -1,0 +1,37 @@
+dataset,noise_condition,algorithm,reputation,final_accuracy_mean,final_accuracy_std,total_comm_bits_mean,mean_reputation,mean_reputation_clean,mean_reputation_corrupted,corrupted_clients_mean,edge_partial_mean,edge_miss_mean,n_seeds
+Fashion-MNIST,15pct_corrupted_clients,FedAvg,not_applicable,0.99,,29312640.0,,,,0.0,0.0,0.0,1
+Fashion-MNIST,15pct_corrupted_clients,FedAvg TopK,not_applicable,1.0,,4389372.0,,,,0.0,0.0,0.0,1
+Fashion-MNIST,15pct_corrupted_clients,HAFI-FL,reputation_off,0.99,,39083520.0,0.75,0.75,0.75,0.0,0.0,0.0,1
+Fashion-MNIST,15pct_corrupted_clients,HAFI-FL,reputation_on,1.0,,39083520.0,0.684845431849942,0.6844877706383917,0.6873490603307923,0.0,0.0,0.0,1
+Fashion-MNIST,15pct_corrupted_clients,HAFI-FL TopK,reputation_off,0.995,,5852496.0,0.75,0.75,0.75,0.0,0.0,0.0,1
+Fashion-MNIST,15pct_corrupted_clients,HAFI-FL TopK,reputation_on,1.0,,5852496.0,0.6888117436525268,0.6889983960493616,0.687505176874684,0.0,0.0,0.0,1
+Fashion-MNIST,20pct_corrupted_clients,FedAvg,not_applicable,0.995,,29312640.0,,,,1.0,0.0,0.0,1
+Fashion-MNIST,20pct_corrupted_clients,FedAvg TopK,not_applicable,1.0,,4389372.0,,,,1.0,0.0,0.0,1
+Fashion-MNIST,20pct_corrupted_clients,HAFI-FL,reputation_off,0.995,,39083520.0,0.75,0.75,0.75,1.0,0.0,0.0,1
+Fashion-MNIST,20pct_corrupted_clients,HAFI-FL,reputation_on,1.0,,39083520.0,0.6741320646379763,0.6845099986492859,0.6429982626040467,1.0,0.0,0.0,1
+Fashion-MNIST,20pct_corrupted_clients,HAFI-FL TopK,reputation_off,0.995,,5852496.0,0.75,0.75,0.75,1.0,0.0,0.0,1
+Fashion-MNIST,20pct_corrupted_clients,HAFI-FL TopK,reputation_on,1.0,,5852496.0,0.6793824574685395,0.690541311390121,0.6459058957037953,1.0,0.0,0.0,1
+Fashion-MNIST,clean,FedAvg,not_applicable,1.0,,29312640.0,,,,0.0,0.0,0.0,1
+Fashion-MNIST,clean,FedAvg TopK,not_applicable,1.0,,4389372.0,,,,0.0,0.0,0.0,1
+Fashion-MNIST,clean,HAFI-FL,reputation_off,1.0,,39083520.0,0.75,0.75,,0.0,0.0,0.0,1
+Fashion-MNIST,clean,HAFI-FL,reputation_on,1.0,,39083520.0,0.7037761305032899,0.7037761305032899,,0.0,0.0,0.0,1
+Fashion-MNIST,clean,HAFI-FL TopK,reputation_off,1.0,,5852496.0,0.75,0.75,,0.0,0.0,0.0,1
+Fashion-MNIST,clean,HAFI-FL TopK,reputation_on,1.0,,5852496.0,0.7075694559024028,0.7075694559024028,,0.0,0.0,0.0,1
+MNIST,15pct_corrupted_clients,FedAvg,not_applicable,1.0,,29312640.0,,,,0.0,0.0,0.0,1
+MNIST,15pct_corrupted_clients,FedAvg TopK,not_applicable,0.985,,4389372.0,,,,0.0,0.0,0.0,1
+MNIST,15pct_corrupted_clients,HAFI-FL,reputation_off,1.0,,39083520.0,0.75,0.75,0.75,0.0,0.0,0.0,1
+MNIST,15pct_corrupted_clients,HAFI-FL,reputation_on,1.0,,39083520.0,0.6806366180915429,0.6786712866683723,0.694393938053737,0.0,0.0,0.0,1
+MNIST,15pct_corrupted_clients,HAFI-FL TopK,reputation_off,0.955,,5852496.0,0.75,0.75,0.75,0.0,0.0,0.0,1
+MNIST,15pct_corrupted_clients,HAFI-FL TopK,reputation_on,0.98,,5852496.0,0.6861468696167407,0.6849687169828841,0.694393938053737,0.0,0.0,0.0,1
+MNIST,20pct_corrupted_clients,FedAvg,not_applicable,1.0,,29312640.0,,,,1.0,0.0,0.0,1
+MNIST,20pct_corrupted_clients,FedAvg TopK,not_applicable,0.985,,4389372.0,,,,1.0,0.0,0.0,1
+MNIST,20pct_corrupted_clients,HAFI-FL,reputation_off,1.0,,39083520.0,0.75,0.75,0.75,1.0,0.0,0.0,1
+MNIST,20pct_corrupted_clients,HAFI-FL,reputation_on,1.0,,39083520.0,0.668426997774151,0.6757872524081802,0.6463462338720632,1.0,0.0,0.0,1
+MNIST,20pct_corrupted_clients,HAFI-FL TopK,reputation_off,0.955,,5852496.0,0.75,0.75,0.75,1.0,0.0,0.0,1
+MNIST,20pct_corrupted_clients,HAFI-FL TopK,reputation_on,0.98,,5852496.0,0.6750296929019661,0.6834320073824962,0.6498227494603759,1.0,0.0,0.0,1
+MNIST,clean,FedAvg,not_applicable,1.0,,29312640.0,,,,0.0,0.0,0.0,1
+MNIST,clean,FedAvg TopK,not_applicable,1.0,,4389372.0,,,,0.0,0.0,0.0,1
+MNIST,clean,HAFI-FL,reputation_off,1.0,,39083520.0,0.75,0.75,,0.0,0.0,0.0,1
+MNIST,clean,HAFI-FL,reputation_on,1.0,,39083520.0,0.6981520447325555,0.6981520447325555,,0.0,0.0,0.0,1
+MNIST,clean,HAFI-FL TopK,reputation_off,0.995,,5852496.0,0.75,0.75,,0.0,0.0,0.0,1
+MNIST,clean,HAFI-FL TopK,reputation_on,1.0,,5852496.0,0.6956601464719644,0.6956601464719644,,0.0,0.0,0.0,1

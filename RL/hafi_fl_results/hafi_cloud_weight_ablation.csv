@@ -1,0 +1,7 @@
+dataset,cloud_weight_mode,final_accuracy_mean,final_accuracy_std,rounds_to_80_mean,rounds_to_80_std,n_reached,n_seeds,total_comm_bits_mean,cloud_facing_bits_mean,edge_miss_rate_mean,mean_selected_edge_fraction,n_not_reached
+Fashion-MNIST,mass,1.0,,1.0,,1,1,39083520.0,9770880.0,0.0,1.0,0
+Fashion-MNIST,mass_trust,1.0,,1.0,,1,1,39083520.0,9770880.0,0.0,1.0,0
+Fashion-MNIST,trust,1.0,,1.0,,1,1,39083520.0,9770880.0,0.0,1.0,0
+MNIST,mass,1.0,,1.0,,1,1,39083520.0,9770880.0,0.0,1.0,0
+MNIST,mass_trust,1.0,,1.0,,1,1,39083520.0,9770880.0,0.0,1.0,0
+MNIST,trust,1.0,,1.0,,1,1,39083520.0,9770880.0,0.0,1.0,0

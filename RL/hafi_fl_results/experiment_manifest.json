@@ -1,0 +1,208 @@
+{
+  "final_seeds": [
+    11
+  ],
+  "sweep_seeds": [
+    11
+  ],
+  "algorithms": [
+    "FedAvg",
+    "FedAvg TopK",
+    "FedProx",
+    "SCAFFOLD",
+    "Personalized-FL",
+    "HAFI-FL",
+    "HAFI-FL TopK"
+  ],
+  "lr_grid": [
+    0.05,
+    0.1,
+    0.2
+  ],
+  "selected_lr_map": {
+    "Fashion-MNIST": {
+      "FedAvg": 0.05,
+      "FedAvg TopK": 0.1,
+      "FedProx": 0.05,
+      "HAFI-FL": 0.05,
+      "HAFI-FL TopK": 0.1,
+      "Personalized-FL": 0.05,
+      "SCAFFOLD": 0.05
+    },
+    "MNIST": {
+      "FedAvg": 0.05,
+      "FedAvg TopK": 0.05,
+      "FedProx": 0.05,
+      "HAFI-FL": 0.05,
+      "HAFI-FL TopK": 0.05,
+      "Personalized-FL": 0.05,
+      "SCAFFOLD": 0.05
+    }
+  },
+  "cfg": {
+    "num_clients": 8,
+    "edge_clusters": 2,
+    "rounds": 5,
+    "local_epochs": 1,
+    "batch_size": 64,
+    "lr": 0.2,
+    "hidden": 64,
+    "alpha": 0.18,
+    "dropout_range": [
+      0.2,
+      0.3
+    ],
+    "deadline_ms": 1000.0,
+    "bandwidth_mbps": [
+      5.0,
+      20.0
+    ],
+    "latency_ms": [
+      20.0,
+      120.0
+    ],
+    "edge_bandwidth_mbps": [
+      10.0,
+      40.0
+    ],
+    "edge_latency_ms": [
+      10.0,
+      60.0
+    ],
+    "edge_processing_ms": 5.0,
+    "edge_wait_fraction": 0.65,
+    "edge_quorum_fraction": 0.5,
+    "edge_wait_guard_ms": 5.0,
+    "topk_fraction": 0.1,
+    "fedprox_mu": 0.05,
+    "target_accuracy": 0.8,
+    "train_limit": 600,
+    "test_limit": 200,
+    "hafi_reputation": true,
+    "reputation_power": 4.0,
+    "hafi_reputation_reference": "leave_one_out_median",
+    "hafi_cloud_weight_mode": "mass",
+    "personalization_mix": 0.5,
+    "personalization_mode": "FedPer",
+    "client_noise_fraction": 0.0,
+    "client_noise_rate": 1.0,
+    "class_weighted_local_loss": false
+  },
+  "heterogeneous": {
+    "clients_per_modality": 6,
+    "alpha": 0.3,
+    "rounds": 3,
+    "svd_dim": 256,
+    "lr_by_modality": {
+      "MNIST": 0.06,
+      "ECG": 0.04,
+      "AG-News": 0.035
+    },
+    "ecg_class_weighted": true
+  },
+  "dataset_roots": {
+    "MNIST": null,
+    "Fashion-MNIST": null,
+    "ECG": null,
+    "AG-News": null
+  },
+  "datasets": {
+    "MNIST": {
+      "train_shape": [
+        600,
+        784
+      ],
+      "test_shape": [
+        200,
+        784
+      ],
+      "classes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "Fashion-MNIST": {
+      "train_shape": [
+        600,
+        784
+      ],
+      "test_shape": [
+        200,
+        784
+      ],
+      "classes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "ECG": {
+      "train_shape": [
+        600,
+        187
+      ],
+      "test_shape": [
+        200,
+        187
+      ],
+      "classes": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "AG-News": {
+      "train_shape": [
+        600,
+        256
+      ],
+      "test_shape": [
+        200,
+        256
+      ],
+      "classes": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "ab_fix_scope": "A+B fixes only; C/D statistical/protocol refinements remain for a later pass.",
+  "deadline_policies": [
+    "common_e2e",
+    "two_stage"
+  ],
+  "enabled_experiments": {
+    "main_benchmark": true,
+    "centralized": true,
+    "lr_tuning": true,
+    "dropout_sweep": true,
+    "network_stress": true,
+    "noniid_sweep": true,
+    "hafi_reputation_ablation": true,
+    "hafi_cloud_weight_ablation": true,
+    "reputation_power_sweep": true,
+    "heterogeneous": true,
+    "hetero_baseline": true,
+    "hetero_loss_ablation": true,
+    "hetero_augmentation_ablation": true
+  }
+}

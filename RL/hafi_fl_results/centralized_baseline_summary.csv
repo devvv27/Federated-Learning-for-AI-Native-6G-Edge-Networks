@@ -1,0 +1,3 @@
+dataset,mean,std
+Fashion-MNIST,1.0,
+MNIST,1.0,

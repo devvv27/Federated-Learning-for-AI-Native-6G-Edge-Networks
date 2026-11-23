@@ -1,0 +1,3 @@
+dataset,seed,centralized_accuracy
+MNIST,11,1.0
+Fashion-MNIST,11,1.0

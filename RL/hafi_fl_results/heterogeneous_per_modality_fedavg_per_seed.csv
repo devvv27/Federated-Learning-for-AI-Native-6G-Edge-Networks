@@ -1,0 +1,4 @@
+modality,seed,final_accuracy,macro_f1,balanced_accuracy,min_class_recall,lr,epochs,hidden
+MNIST,11,1.0,1.0,1.0,1.0,0.06,2,64
+ECG,11,1.0,1.0,1.0,1.0,0.04,2,64
+AG-News,11,1.0,1.0,1.0,1.0,0.035,2,64

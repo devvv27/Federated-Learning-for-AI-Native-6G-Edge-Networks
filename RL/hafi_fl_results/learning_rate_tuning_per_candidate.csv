@@ -1,0 +1,43 @@
+dataset,algorithm,candidate_lr,seed,rounds,local_validation_accuracy,final_primary_accuracy
+MNIST,FedAvg,0.05,11,2,1.0,1.0
+MNIST,FedAvg,0.1,11,2,1.0,1.0
+MNIST,FedAvg,0.2,11,2,1.0,1.0
+MNIST,FedAvg TopK,0.05,11,2,1.0,0.995
+MNIST,FedAvg TopK,0.1,11,2,1.0,1.0
+MNIST,FedAvg TopK,0.2,11,2,1.0,1.0
+MNIST,FedProx,0.05,11,2,1.0,1.0
+MNIST,FedProx,0.1,11,2,1.0,1.0
+MNIST,FedProx,0.2,11,2,1.0,1.0
+MNIST,SCAFFOLD,0.05,11,2,1.0,1.0
+MNIST,SCAFFOLD,0.1,11,2,1.0,1.0
+MNIST,SCAFFOLD,0.2,11,2,1.0,1.0
+MNIST,Personalized-FL,0.05,11,2,1.0,1.0
+MNIST,Personalized-FL,0.1,11,2,1.0,1.0
+MNIST,Personalized-FL,0.2,11,2,1.0,1.0
+MNIST,HAFI-FL,0.05,11,2,1.0,1.0
+MNIST,HAFI-FL,0.1,11,2,1.0,1.0
+MNIST,HAFI-FL,0.2,11,2,1.0,1.0
+MNIST,HAFI-FL TopK,0.05,11,2,1.0,0.98
+MNIST,HAFI-FL TopK,0.1,11,2,1.0,0.995
+MNIST,HAFI-FL TopK,0.2,11,2,1.0,1.0
+Fashion-MNIST,FedAvg,0.05,11,2,1.0,1.0
+Fashion-MNIST,FedAvg,0.1,11,2,1.0,1.0
+Fashion-MNIST,FedAvg,0.2,11,2,1.0,1.0
+Fashion-MNIST,FedAvg TopK,0.05,11,2,0.9589783281733746,0.985
+Fashion-MNIST,FedAvg TopK,0.1,11,2,1.0,1.0
+Fashion-MNIST,FedAvg TopK,0.2,11,2,1.0,1.0
+Fashion-MNIST,FedProx,0.05,11,2,1.0,1.0
+Fashion-MNIST,FedProx,0.1,11,2,1.0,1.0
+Fashion-MNIST,FedProx,0.2,11,2,1.0,1.0
+Fashion-MNIST,SCAFFOLD,0.05,11,2,1.0,1.0
+Fashion-MNIST,SCAFFOLD,0.1,11,2,1.0,1.0
+Fashion-MNIST,SCAFFOLD,0.2,11,2,0.9428104575163399,0.925
+Fashion-MNIST,Personalized-FL,0.05,11,2,1.0,1.0
+Fashion-MNIST,Personalized-FL,0.1,11,2,1.0,1.0
+Fashion-MNIST,Personalized-FL,0.2,11,2,1.0,1.0
+Fashion-MNIST,HAFI-FL,0.05,11,2,1.0,1.0
+Fashion-MNIST,HAFI-FL,0.1,11,2,1.0,1.0
+Fashion-MNIST,HAFI-FL,0.2,11,2,1.0,1.0
+Fashion-MNIST,HAFI-FL TopK,0.05,11,2,0.9341673169053671,0.965
+Fashion-MNIST,HAFI-FL TopK,0.1,11,2,1.0,0.995
+Fashion-MNIST,HAFI-FL TopK,0.2,11,2,1.0,1.0

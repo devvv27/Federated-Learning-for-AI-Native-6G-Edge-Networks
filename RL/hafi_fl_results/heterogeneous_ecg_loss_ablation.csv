@@ -1,0 +1,7 @@
+modality,ecg_class_weighted,accuracy_mean,accuracy_std,macro_f1_mean,macro_f1_std,balanced_accuracy_mean,balanced_accuracy_std,min_class_recall_mean,n_seeds
+AG-News,False,1.0,,1.0,,1.0,,1.0,1
+AG-News,True,1.0,,1.0,,1.0,,1.0,1
+ECG,False,1.0,,1.0,,1.0,,1.0,1
+ECG,True,1.0,,1.0,,1.0,,1.0,1
+MNIST,False,1.0,,1.0,,1.0,,1.0,1
+MNIST,True,1.0,,1.0,,1.0,,1.0,1

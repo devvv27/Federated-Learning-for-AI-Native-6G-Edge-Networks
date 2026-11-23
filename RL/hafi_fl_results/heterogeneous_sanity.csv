@@ -1,0 +1,4 @@
+modality,input_dim,classes,train_samples,test_samples,mean_final_accuracy,std_final_accuracy,mean_macro_f1,std_macro_f1,mean_balanced_accuracy,std_balanced_accuracy,mean_min_class_recall,diagnostic_macro_f1_seed1,diagnostic_balanced_accuracy_seed1,min_class_recall_seed1,matched_fedavg_accuracy,matched_fedavg_macro_f1,accuracy_gap_vs_matched_fedavg_pp,shared_parameters,adapter_parameters,head_parameters
+MNIST,784,10,600,200,1.0,,1.0,,1.0,,1.0,1.0,1.0,1.0,1.0,1.0,0.0,3136,37680,650
+ECG,187,5,600,200,1.0,,1.0,,1.0,,1.0,1.0,1.0,1.0,1.0,1.0,0.0,3136,9024,325
+AG-News,256,4,600,200,1.0,,1.0,,1.0,,1.0,1.0,1.0,1.0,1.0,1.0,0.0,3136,12336,260

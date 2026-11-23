@@ -1,0 +1,7 @@
+modality,image_augmentation,accuracy_mean,accuracy_std,macro_f1_mean,macro_f1_std,balanced_accuracy_mean,balanced_accuracy_std,min_class_recall_mean,n_seeds
+AG-News,False,0.715,,0.6264696884181431,,0.715,,0.0,1
+AG-News,True,0.71,,0.6213725818862377,,0.71,,0.0,1
+ECG,False,1.0,,1.0,,1.0,,1.0,1
+ECG,True,1.0,,1.0,,1.0,,1.0,1
+MNIST,False,1.0,,1.0,,1.0,,1.0,1
+MNIST,True,0.28,,0.23155495351570687,,0.28,,0.0,1

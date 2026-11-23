@@ -1,0 +1,6 @@
+regime,base_algorithm
+Moderate_TopK,HAFI-FL TopK
+Noisy30_Nominal,FedAvg
+Noisy30_Nominal,HAFI-FL
+Stragglers_300ms,FedAvg
+Stragglers_300ms,HAFI-FL

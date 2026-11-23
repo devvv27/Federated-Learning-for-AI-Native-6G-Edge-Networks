@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FL Network Simulator — HAFI-FL Communication Model</title>
+<style>
+  :root {
+    --bg: #0f1117; --panel: #1a1d27; --border: #2a2e3a; --text: #d4d8e0;
+    --accent: #5b9dff; --accent2: #4ac2a8; --warn: #f0a040; --err: #e85d5d;
+    --ok: #5dd47a; --muted: #7a7e8a; --link: #5b9dff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); padding: 16px; min-height: 100vh;
+  }
+  h1 { font-size: 18px; margin-bottom: 4px; color: var(--accent); }
+  h2 { font-size: 14px; margin: 12px 0 6px; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+  .subtitle { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+  .disclaimer {
+    background: #2a2018; border: 1px solid var(--warn); color: var(--warn);
+    padding: 8px 12px; border-radius: 4px; font-size: 12px; margin-bottom: 12px;
+  }
+  .layout { display: grid; grid-template-columns: 280px 1fr; gap: 12px; }
+  .controls { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 12px; }
+  .controls label { display: block; font-size: 11px; color: var(--muted); margin: 8px 0 2px; }
+  .controls select, .controls input[type=number], .controls input[type=range] {
+    width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+    border-radius: 3px; padding: 4px 6px; font-size: 12px;
+  }
+  .controls input[type=range] { padding: 0; }
+  .btn {
+    background: var(--accent); color: #fff; border: none; border-radius: 3px;
+    padding: 6px 14px; font-size: 12px; cursor: pointer; margin: 2px;
+  }
+  .btn:hover { opacity: 0.85; }
+  .btn.secondary { background: var(--border); }
+  .btn.warn { background: var(--warn); }
+  .viz {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 6px;
+    padding: 12px; min-height: 400px; position: relative; overflow: hidden;
+  }
+  #canvas { width: 100%; height: 420px; display: block; }
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+  .metric {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 4px;
+    padding: 6px 8px; font-size: 11px;
+  }
+  .metric .val { font-size: 16px; font-weight: bold; color: var(--accent); }
+  .metric.ok .val { color: var(--ok); }
+  .metric.err .val { color: var(--err); }
+  .metric.warn .val { color: var(--warn); }
+  .tabs { display: flex; gap: 2px; margin-bottom: 8px; }
+  .tab {
+    background: var(--border); color: var(--muted); border: none; border-radius: 3px 3px 0 0;
+    padding: 4px 12px; font-size: 12px; cursor: pointer;
+  }
+  .tab.active { background: var(--panel); color: var(--accent); }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  table { width: 100%; border-collapse: collapse; font-size: 11px; }
+  th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: normal; font-size: 10px; text-transform: uppercase; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .round-log {
+    max-height: 300px; overflow-y: auto; font-family: 'Consolas', monospace;
+    font-size: 11px; line-height: 1.5; background: var(--bg); border-radius: 4px;
+    padding: 8px; border: 1px solid var(--border);
+  }
+  .round-log .round { color: var(--accent); }
+  .round-log .miss { color: var(--err); }
+  .round-log .ok { color: var(--ok); }
+  .round-log .warn { color: var(--warn); }
+  .client-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 8px; }
+  .client-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 3px;
+    padding: 4px; font-size: 10px; text-align: center;
+  }
+  .client-card .id { font-weight: bold; color: var(--accent); }
+  .client-card .bw { color: var(--ok); }
+  .client-card .lat { color: var(--warn); }
+  .client-card.dropped { opacity: 0.4; }
+  .client-card.invited { border-color: var(--accent); }
+  .footer { margin-top: 12px; font-size: 11px; color: var(--muted); }
+  .file-input { font-size: 11px; color: var(--muted); margin-top: 8px; }
+  .preset-btn { display: inline-block; margin: 2px; }
+  .checkbox-row { display: flex; align-items: center; gap: 6px; margin: 4px 0; }
+  .checkbox-row input { width: auto; }
+  .checkbox-row label { margin: 0; }
+  .rl-panel { background: linear-gradient(135deg,#171d2b,#121620); border: 1px solid #33405a; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+  .rl-title { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  .rl-title h2 { margin:0; border:0; color:#8db9ff; font-size:17px; }
+  .rl-title p { color:var(--muted); font-size:11px; }
+  .rl-grid { display:grid; grid-template-columns:1.15fr 1fr 1fr; gap:10px; margin-top:12px; }
+  .rl-card { background:rgba(15,17,23,.72); border:1px solid var(--border); border-radius:7px; padding:10px; }
+  .rl-card h3 { font-size:12px; color:var(--accent2); margin-bottom:8px; }
+  .rl-stat-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; }
+  .rl-stat { background:#171d2b; border-radius:4px; padding:6px; font-size:10px; color:var(--muted); }
+  .rl-stat strong { display:block; color:var(--text); font-size:16px; margin-top:2px; }
+  .rl-actions { display:flex; flex-wrap:wrap; gap:4px; margin-top:8px; }
+  .rl-actions .btn { flex:1; min-width:90px; }
+  .rl-network { position:relative; height:180px; margin:4px 0 8px; }
+  .rl-node { position:absolute; width:64px; height:64px; border-radius:50%; display:grid; place-items:center; text-align:center; font-size:10px; font-weight:700; color:#0f1117; z-index:2; }
+  .rl-node.clients { left:2%; top:55px; background:#70a9ff; }
+  .rl-node.edge { left:43%; top:55px; background:#53d2b7; }
+  .rl-node.cloud { right:2%; top:55px; background:#f0b65a; }
+  .rl-line { position:absolute; top:86px; height:3px; background:#3c4d6c; }
+  .rl-line.a { left:17%; width:25%; } .rl-line.b { left:58%; width:25%; }
+  .rl-packet { position:absolute; top:79px; left:7%; width:16px; height:16px; border-radius:50%; background:#fff; box-shadow:0 0 12px #fff; opacity:0; z-index:3; }
+  .rl-packet.go { animation:rl-go 1.2s ease-in-out; } .rl-packet.back { animation:rl-back 1.2s ease-in-out; }
+  @keyframes rl-go { 0%{left:7%;opacity:1} 45%{left:47%;opacity:1} 100%{left:87%;opacity:1} }
+  @keyframes rl-back { 0%{left:87%;opacity:1} 45%{left:47%;opacity:1} 100%{left:7%;opacity:1} }
+  .rl-caption { position:absolute; bottom:5px; width:100%; text-align:center; color:var(--muted); font-size:10px; }
+  .rl-clients { display:grid; grid-template-columns:repeat(5,1fr); gap:4px; margin-top:8px; }
+  .rl-client { background:#171d2b; border:1px solid var(--border); border-radius:4px; padding:5px 2px; text-align:center; font-size:10px; color:var(--muted); }
+  .rl-client.selected { border-color:var(--ok); color:var(--ok); box-shadow:0 0 8px rgba(93,212,122,.25); }
+  .rl-client.dropped { opacity:.35; text-decoration:line-through; }
+  .rl-qbar { height:7px; background:#252c3b; border-radius:4px; overflow:hidden; margin-top:6px; }
+  .rl-qbar span { display:block; height:100%; width:0; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:width .3s; }
+  .rl-log { max-height:105px; overflow:auto; font:10px/1.5 Consolas,monospace; color:var(--muted); border-top:1px solid var(--border); padding-top:6px; margin-top:8px; }
+  .rl-log div { color:var(--accent2); }
+  @media(max-width:900px){.rl-grid{grid-template-columns:1fr 1fr}.rl-grid .rl-card:last-child{grid-column:1/-1}}
+  @media(max-width:560px){.rl-grid{grid-template-columns:1fr}.rl-grid .rl-card:last-child{grid-column:auto}}
+  .addon-grid { display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:10px; margin-top:10px; }
+  .addon-card { background:rgba(15,17,23,.72); border:1px solid var(--border); border-radius:7px; padding:10px; }
+  .addon-card h3 { font-size:12px; color:var(--accent2); margin-bottom:8px; }
+  .addon-card canvas { width:100%; height:130px; background:#121620; border-radius:4px; }
+  .addon-list { font-size:11px; line-height:1.7; color:var(--muted); }
+  .addon-list strong { color:var(--text); float:right; }
+  .addon-toolbar { display:flex; flex-wrap:wrap; gap:4px; margin-top:8px; }
+  .addon-toolbar .btn { flex:1; min-width:110px; }
+  @media(max-width:900px){.addon-grid{grid-template-columns:1fr 1fr}.addon-grid .addon-card:first-child{grid-column:1/-1}}
+  @media(max-width:560px){.addon-grid{grid-template-columns:1fr}.addon-grid .addon-card:first-child{grid-column:auto}}
+</style>
+</head>
+<body>
+
+<h1>FL Network Simulator</h1>
+<p class="subtitle">HAFI-FL communication model — clients → edge → cloud. Models communication only; does not predict accuracy.</p>
+<div class="disclaimer">
+  ⚠ This page models <strong>communication only</strong> — latency, bandwidth, deadlines, delivery. It does not compute model
+  accuracy and must not present invented accuracy numbers. Round rules match the notebook (S1).
+</div>
+
+<section class="rl-panel">
+  <div class="rl-title">
+    <div><h2>HAFI-FL RL Control Room</h2><p>Contextual bandit selects clients; the network simulator shows the resulting client → edge → cloud round.</p></div>
+    <span class="metric ok"><span>Policy</span><div class="val">Client selection</div></span>
+  </div>
+  <div class="rl-grid">
+    <div class="rl-card">
+      <h3>RL controller</h3>
+      <div class="rl-stat-grid">
+        <div class="rl-stat">RL rounds<strong id="rlRound">0</strong></div>
+        <div class="rl-stat">Reward<strong id="rlReward">—</strong></div>
+        <div class="rl-stat">Selected<strong id="rlSelected">0 / 0</strong></div>
+        <div class="rl-stat">Q-states<strong id="rlStates">0</strong></div>
+      </div>
+      <div class="rl-actions">
+        <button class="btn" onclick="runRlRound()">▶ RL round</button>
+        <button class="btn secondary" onclick="runRlExperiment()">⏩ 20 rounds</button>
+        <button class="btn secondary" onclick="replayNotebookRound()">↻ Notebook round</button>
+        <button class="btn secondary" onclick="resetRl()">↺ Reset RL</button>
+      </div>
+      <p style="font-size:10px;color:var(--muted);margin-top:8px">Exploration epsilon: <span id="rlEpsilon">0.20</span></p>
+      <label style="font-size:10px;color:var(--muted)">Policy
+        <select id="rlPolicy" style="width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);padding:4px">
+          <option value="linucb">LinUCB-style score</option>
+          <option value="thompson">Thompson-style score</option>
+          <option value="random">Random baseline</option>
+          <option value="power">Power-of-choice</option>
+        </select>
+      </label>
+      <div class="rl-qbar"><span id="rlQBar"></span></div>
+      <div class="rl-log" id="rlLog"></div>
+    </div>
+    <div class="rl-card">
+      <h3>Live communication</h3>
+      <div class="rl-network">
+        <div class="rl-line a"></div><div class="rl-line b"></div><div class="rl-packet" id="rlPacket"></div>
+        <div class="rl-node clients">Clients<br><small>observations</small></div>
+        <div class="rl-node edge">Edge<br><small>aggregate</small></div>
+        <div class="rl-node cloud">Cloud<br><small>reward / Q</small></div>
+        <div class="rl-caption" id="rlCaption">Waiting for an RL round</div>
+      </div>
+      <div class="rl-stat-grid">
+        <div class="rl-stat">Packets<strong id="rlPackets">0</strong></div>
+        <div class="rl-stat">Round latency<strong id="rlLatency">—</strong></div>
+        <div class="rl-stat">Accepted updates<strong id="rlUpdates">0</strong></div>
+        <div class="rl-stat">Reward signal<strong id="rlSignal">—</strong></div>
+      </div>
+    </div>
+    <div class="rl-card">
+      <h3>Client selection and edge state</h3>
+      <div id="rlClientGrid" class="rl-clients"></div>
+      <p id="rlDecision" style="font-size:11px;color:var(--text);margin-top:9px">The policy is ready. Run a round to select clients.</p>
+      <div class="rl-stat-grid" style="margin-top:9px">
+        <div class="rl-stat">Delivered<strong id="rlDelivered">0</strong></div>
+        <div class="rl-stat">Miss rate<strong id="rlMissRate">0%</strong></div>
+        <div class="rl-stat">Edge 0<strong id="rlEdge0">idle</strong></div>
+        <div class="rl-stat">Cloud update<strong id="rlCloud">idle</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="addon-grid">
+  <div class="addon-card">
+    <h3>RL learning and network trends</h3>
+    <canvas id="rlChart" width="620" height="180"></canvas>
+    <div class="addon-toolbar">
+      <button class="btn secondary" onclick="exportDashboardState()">Download replay JSON</button>
+      <button class="btn secondary" onclick="downloadRlCsv()">Download RL CSV</button>
+    </div>
+  </div>
+  <div class="addon-card">
+    <h3>Reward breakdown</h3>
+    <div class="addon-list">
+      Delivery reward <strong id="rewardDelivery">—</strong><br>
+      Latency penalty <strong id="rewardLatency">—</strong><br>
+      Dropout penalty <strong id="rewardDropout">—</strong><br>
+      Communication cost <strong id="rewardCost">—</strong><br>
+      Total reward <strong id="rewardTotal">—</strong>
+    </div>
+    <h3 style="margin-top:10px">Fairness</h3>
+    <div class="addon-list">
+      Jain index <strong id="fairnessJain">—</strong><br>
+      Most selected <strong id="fairnessBest">—</strong><br>
+      Starved clients <strong id="fairnessStarved">—</strong>
+    </div>
+  </div>
+  <div class="addon-card">
+    <h3>Live bridge and timeline</h3>
+    <div class="addon-list">
+      Bridge status <strong id="bridgeStatus">offline</strong><br>
+      Notebook rounds <strong id="bridgeRounds">—</strong><br>
+      Last source <strong id="bridgeSource">browser</strong>
+    </div>
+    <div id="rlTimeline" class="rl-log" style="max-height:120px"></div>
+  </div>
+  <div class="addon-card">
+    <h3>Notebook evaluation package</h3>
+    <div class="addon-list">
+      Package <strong id="packageRunId">—</strong><br>
+      Policy runtime <strong id="packagePolicyRuntime">—</strong><br>
+      RL regime <strong id="packageRegime">—</strong><br>
+      Evaluation seeds <strong id="packageSeeds">—</strong>
+    </div>
+    <div id="packageSummary" class="rl-log" style="max-height:120px;margin-top:8px"></div>
+    <button class="btn secondary" onclick="downloadEvaluationReport()">Download evaluation JSON</button>
+  </div>
+</section>
+
+<div class="layout">
+  <!-- ── Controls ─────────────────────────────────────────────────────── -->
+  <div class="controls">
+    <h2>Presets</h2>
+    <div id="presets"></div>
+
+    <h2>Topology</h2>
+    <label>Number of clients</label>
+    <input type="number" id="nClients" value="20" min="4" max="40">
+    <label>Number of edges</label>
+    <input type="number" id="nEdges" value="4" min="1" max="8">
+
+    <h2>Algorithm</h2>
+    <label>Topology mode</label>
+    <select id="topology">
+      <option value="flat">Flat (FedAvg: client → cloud)</option>
+      <option value="hafi" selected>HAFI-FL (client → edge → cloud)</option>
+    </select>
+    <label>Payload</label>
+    <select id="payload">
+      <option value="full">Full precision</option>
+      <option value="topk10">Top-K 10%</option>
+      <option value="topk05">Top-K 5%</option>
+    </select>
+
+    <h2>Invitation</h2>
+    <label>Selection mode</label>
+    <select id="invitationMode">
+      <option value="all">All active clients</option>
+      <option value="k3">k=3 per edge (selector)</option>
+      <option value="k2">k=2 per edge</option>
+    </select>
+
+    <h2>Simulation</h2>
+    <label>Speed (ms per round visual)</label>
+    <input type="range" id="speed" min="200" max="3000" value="800" step="100">
+    <span id="speedVal">800ms</span>
+    <label>Seed</label>
+    <input type="number" id="seed" value="42">
+    <label>Deadlines</label>
+    <div class="checkbox-row"><input type="checkbox" id="enableDeadline" checked><label for="enableDeadline">Enforce deadline</label></div>
+    <label>Dropout rate</label>
+    <input type="range" id="dropoutRate" min="0" max="0.8" value="0.25" step="0.05">
+    <span id="dropoutVal">25%</span>
+    <label>Edge outage (edge id, or -1 for none)</label>
+    <input type="number" id="edgeOutage" value="-1" min="-1">
+
+    <h2>Actions</h2>
+    <button class="btn" onclick="runOneRound()">▶ Run 1 round</button>
+    <button class="btn" onclick="runSweep()">⏩ Run 40 rounds</button>
+    <button class="btn secondary" onclick="resetSim()">↺ Reset</button>
+    <button class="btn warn" onclick="stopSim()">⏹ Stop</button>
+
+    <h2>Parity Test (S2)</h2>
+    <label>Load notebook trace JSON</label>
+    <input type="file" id="traceFile" accept=".json" class="file-input">
+    <button class="btn secondary" onclick="runParityTest()">Verify parity</button>
+    <label>Load notebook dashboard package</label>
+    <input type="file" id="dashboardFile" accept=".json" class="file-input">
+  </div>
+
+  <!-- ── Main viz ─────────────────────────────────────────────────────── -->
+  <div>
+    <div class="viz">
+      <canvas id="canvas"></canvas>
+    </div>
+    <div class="metrics" id="metrics"></div>
+
+    <h2>Round Timeline</h2>
+    <div class="round-log" id="roundLog"></div>
+
+    <h2>Comparison Table</h2>
+    <table id="compareTable">
+      <thead><tr>
+        <th>Metric</th><th class="num">Flat (FedAvg)</th><th class="num">HAFI-FL</th>
+      </tr></thead>
+      <tbody id="compareBody"></tbody>
+    </table>
+
+    <h2>Client Inspector</h2>
+    <div class="client-grid" id="clientGrid"></div>
+  </div>
+</div>
+
+<div class="footer">
+  <p><strong>S1 Rule compliance:</strong> upload_time = latency + bits/bandwidth. HAFI edge wait budget =
+     deadline − estimated_backhaul − processing − guard. Quorum = 50% of arrived. Edge fires after last on-time
+     update. Full client→edge→cloud trip must fit one deadline.</p>
+  <p><strong>S2:</strong> Load a parity trace exported from the notebook and verify identical delivered sets.</p>
+  <p><strong>S3 (optional):</strong> Selector invitation replay and theta-weight panel — not yet implemented.</p>
+  <p><strong>S4:</strong> This page models communication only and says so.</p>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════════════════════════════
+// FL Network Simulator — single-file vanilla JS, no dependencies
+// Round rules match the notebook (S1). Communication model only (S4).
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── Presets (match notebook STRESS_SCENARIOS) ────────────────────────────────
+const PRESETS = {
+  Nominal:   { bw: [5,20],   lat: [20,120],  deadline: 1000, ebw: [10,40], elat: [10,60]  },
+  Moderate:  { bw: [2,10],   lat: [30,150],  deadline: 350,  ebw: [5,20],  elat: [20,100] },
+  Congested: { bw: [0.5,5],  lat: [50,200],  deadline: 150,  ebw: [1,8],   elat: [30,150] },
+};
+
+let currentPreset = 'Nominal';
+let sim = null;
+let running = false;
+let timerId = null;
+
+// ── Deterministic RNG (matches numpy default_rng with seed) ───────────────────
+class RNG {
+  constructor(seed) {
+    // Use a simple xorshift + uniform; good enough for visual parity,
+    // but for EXACT parity with numpy we rely on the exported trace (S2).
+    this.state = BigInt(seed) || 1n;
+  }
+  _next() {
+    this.state ^= this.state << 13n;
+    this.state ^= this.state >> 7n;
+    this.state ^= this.state << 17n;
+    return Number(this.state & 0xFFFFFFFFn) / 0x100000000;
+  }
+  uniform(lo, hi) { return lo + (hi - lo) * this._next(); }
+  choice(n, k) {
+    const idx = Array.from({length: n}, (_, i) => i);
+    for (let i = idx.length - 1; i > 0; i--) {
+      const j = Math.floor(this._next() * (i + 1));
+      [idx[i], idx[j]] = [idx[j], idx[i]];
+    }
+    return idx.slice(0, k).sort((a, b) => a - b);
+  }
+}
+
+// ── Topology state ───────────────────────────────────────────────────────────
+function buildSim() {
+  const nClients = parseInt(document.getElementById('nClients').value);
+  const nEdges   = parseInt(document.getElementById('nEdges').value);
+  const seed     = parseInt(document.getElementById('seed').value);
+  const p        = PRESETS[currentPreset];
+  const topology = document.getElementById('topology').value;
+  const payload  = document.getElementById('payload').value;
+  const invMode  = document.getElementById('invitationMode').value;
+  const dropout  = parseFloat(document.getElementById('dropoutRate').value);
+  const edgeOut  = parseInt(document.getElementById('edgeOutage').value);
+  const enableDL = document.getElementById('enableDeadline').checked;
+  const deadline = enableDL ? p.deadline : 1e9;
+
+  const rng = new RNG(seed);
+  // Assign clients to edges (round-robin by index)
+  const edgeOf = [];
+  for (let i = 0; i < nClients; i++) edgeOf.push(i % nEdges);
+
+  // Model bits: a small MLP has ~50k params → full_bits = 50000*32 = 1.6M bits
+  const fullBits = 50000 * 32;
+  let bitsPerUpdate = fullBits;
+  if (payload === 'topk10') bitsPerUpdate = Math.ceil(fullBits * 0.10) * (32 + 17);
+  if (payload === 'topk05') bitsPerUpdate = Math.ceil(fullBits * 0.05) * (32 + 17);
+
+  return {
+    nClients, nEdges, seed, deadline, topology, payload, invMode, dropout, edgeOut,
+    rng, edgeOf, bitsPerUpdate, fullBits,
+    p,
+    round: 0,
+    history: [],          // per-round results
+    clients: [],           // per-client state
+    edges: new Array(nEdges).fill(null).map(() => ({ delivered: 0, attempts: 0 })),
+  };
+}
+
+// ── Draw the topology ────────────────────────────────────────────────────────
+function drawTopology() {
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width = canvas.offsetWidth * 2;
+  const h = canvas.height = 420 * 2;
+  ctx.scale(2, 2);
+  ctx.clearRect(0, 0, w / 2, h / 2);
+
+  if (!sim) return;
+  const W = w / 2, H = h / 2;
+  const cloudX = W / 2, cloudY = 40;
+  const edgeSpacing = W / (sim.nEdges + 1);
+  const edgeY = H / 2;
+  const clientY = H - 50;
+  const clientsPerEdge = {};
+  for (let c = 0; c < sim.nClients; c++) {
+    const e = sim.edgeOf[c];
+    clientsPerEdge[e] = (clientsPerEdge[e] || 0) + 1;
+  }
+  const edgeClientCount = {};
+  const clientPos = [];
+  for (let c = 0; c < sim.nClients; c++) {
+    const e = sim.edgeOf[c];
+    edgeClientCount[e] = (edgeClientCount[e] || 0) + 1;
+    const nInEdge = clientsPerEdge[e];
+    const idx = edgeClientCount[e] - 1;
+    const ex = edgeSpacing * (e + 1);
+    const spread = 60;
+    const cx = ex + (idx - (nInEdge - 1) / 2) * (spread / Math.max(nInEdge, 1));
+    clientPos.push({ x: cx, y: clientY, edge: e });
+  }
+
+  // Draw links
+  ctx.strokeStyle = '#2a2e3a'; ctx.lineWidth = 1;
+  for (let c = 0; c < sim.nClients; c++) {
+    const cp = clientPos[c];
+    if (sim.topology === 'flat') {
+      ctx.beginPath(); ctx.moveTo(cp.x, cp.y); ctx.lineTo(cloudX, cloudY); ctx.stroke();
+    } else {
+      const ex = edgeSpacing * (sim.edgeOf[c] + 1);
+      ctx.beginPath(); ctx.moveTo(cp.x, cp.y); ctx.lineTo(ex, edgeY); ctx.stroke();
+    }
+  }
+  if (sim.topology === 'hafi') {
+    for (let e = 0; e < sim.nEdges; e++) {
+      const ex = edgeSpacing * (e + 1);
+      ctx.strokeStyle = (e === sim.edgeOut) ? '#e85d5d' : '#4a4e5a';
+      ctx.lineWidth = (e === sim.edgeOut) ? 2 : 1;
+      ctx.beginPath(); ctx.moveTo(ex, edgeY); ctx.lineTo(cloudX, cloudY); ctx.stroke();
+    }
+  }
+
+  // Draw cloud
+  ctx.fillStyle = '#5b9dff'; ctx.strokeStyle = '#5b9dff';
+  ctx.beginPath(); ctx.arc(cloudX, cloudY, 22, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#0f1117'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('Cloud', cloudX, cloudY + 4);
+
+  // Draw edges
+  if (sim.topology === 'hafi') {
+    for (let e = 0; e < sim.nEdges; e++) {
+      const ex = edgeSpacing * (e + 1);
+      ctx.fillStyle = (e === sim.edgeOut) ? '#e85d5d' : '#4ac2a8';
+      ctx.beginPath(); ctx.arc(ex, edgeY, 14, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0f1117'; ctx.font = '10px sans-serif';
+      ctx.fillText('E' + e, ex, edgeY + 3);
+    }
+  }
+
+  // Draw clients
+  for (let c = 0; c < sim.nClients; c++) {
+    const cp = clientPos[c];
+    const dropped = sim.clients[c] && sim.clients[c].dropped;
+    const invited = sim.clients[c] && sim.clients[c].invited;
+    ctx.fillStyle = dropped ? '#3a2a2a' : (invited ? '#5dd47a' : '#7a7e8a');
+    ctx.strokeStyle = invited ? '#5b9dff' : '#2a2e3a';
+    ctx.lineWidth = invited ? 2 : 1;
+    ctx.beginPath(); ctx.arc(cp.x, cp.y, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#7a7e8a'; ctx.font = '8px sans-serif';
+    ctx.fillText('C' + c, cp.x, cp.y + 18);
+  }
+}
+
+// ── Simulate one round (S1 rules) ────────────────────────────────────────────
+function simulateRound(simState) {
+  const s = simState;
+  const p = s.p;
+  const rng = s.rng;
+  const round = s.round;
+
+  // 1. Draw per-client link realisations for this round
+  const clientLinks = [];
+  for (let c = 0; c < s.nClients; c++) {
+    clientLinks.push({
+      bw:  rng.uniform(p.bw[0], p.bw[1]),
+      lat: rng.uniform(p.lat[0], p.lat[1]),
+    });
+  }
+  // Edge links
+  const edgeLinks = [];
+  for (let e = 0; e < s.nEdges; e++) {
+    edgeLinks.push({
+      bw:  rng.uniform(p.ebw[0], p.ebw[1]),
+      lat: rng.uniform(p.elat[0], p.elat[1]),
+    });
+  }
+
+  // 2. Dropout mask (independent of selection — P3/D5)
+  const nDrop = Math.round(s.nClients * s.dropout);
+  const droppedSet = new Set(rng.choice(s.nClients, nDrop));
+  const activeClients = [];
+  for (let c = 0; c < s.nClients; c++) {
+    if (!droppedSet.has(c)) activeClients.push(c);
+  }
+
+  // 3. Invitation (selection)
+  let invited = [...activeClients];
+  if (s.invMode === 'k3' || s.invMode === 'k2') {
+    const k = s.invMode === 'k3' ? 3 : 2;
+    invited = [];
+    const byEdge = {};
+    for (const c of activeClients) {
+      const e = s.edgeOf[c];
+      if (!byEdge[e]) byEdge[e] = [];
+      byEdge[e].push(c);
+    }
+    for (const e in byEdge) {
+      const cands = byEdge[e];
+      const nPick = Math.min(k, cands.length);
+      const picked = rng.choice(cands.length, nPick).map(i => cands[i]);
+      invited.push(...picked);
+    }
+  }
+
+  // 4. Upload time = latency + bits/bandwidth (S1)
+  const uploads = [];
+  for (const c of invited) {
+    const link = clientLinks[c];
+    const txMs = link.lat + (s.bitsPerUpdate / (link.bw * 1e6)) * 1000;
+    uploads.push({ cid: c, txMs, bw: link.bw, lat: link.lat, edge: s.edgeOf[c] });
+  }
+
+  // 5. Flat vs HAFI delivery
+  let flatDelivered = [], hafiDelivered = [], edgeStates = [];
+  let flatBits = 0, hafiBits = 0;
+
+  // Flat: client → cloud directly
+  for (const u of uploads) {
+    if (u.txMs <= s.deadline) {
+      flatDelivered.push(u.cid);
+      flatBits += s.bitsPerUpdate;
+    }
+  }
+
+  // HAFI: client → edge → cloud
+  if (s.topology === 'hafi') {
+    const byEdge = {};
+    for (const u of uploads) {
+      if (u.edge === s.edgeOut) continue;  // edge outage
+      if (!byEdge[u.edge]) byEdge[u.edge] = [];
+      byEdge[u.edge].push(u);
+    }
+    for (const eStr in byEdge) {
+      const e = parseInt(eStr);
+      const group = byEdge[e];
+      if (group.length === 0) continue;
+      s.edges[e].attempts++;
+
+      // Estimated backhaul (using edge link for this round)
+      const el = edgeLinks[e];
+      const estBackhaulMs = el.lat + (s.bitsPerUpdate / (el.bw * 1e6)) * 1000;
+      // S1: edge wait budget = deadline − backhaul − processing − guard
+      const processing = 5.0, guard = 5.0;
+      const waitBudget = Math.max(0, s.deadline - estBackhaulMs - processing - guard);
+
+      // Arrived: clients whose txMs <= waitBudget
+      const arrived = group.filter(u => u.txMs <= waitBudget);
+      // Quorum is a fraction of invited edge clients, not arrived clients.
+      const quorum = Math.max(1, Math.ceil(0.5 * group.length));
+      const quorumMet = arrived.length >= quorum;
+
+      // Edge fires after last on-time update
+      const accessMax = arrived.length ? Math.max(...arrived.map(u => u.txMs)) : Infinity;
+      const backhaulMs = el.lat + (s.bitsPerUpdate / (el.bw * 1e6)) * 1000;
+      const e2eMs = accessMax + backhaulMs + processing;
+
+      const edgeOk = quorumMet && arrived.length > 0 && e2eMs <= s.deadline;
+      edgeStates.push({
+        edge: e, arrived: arrived.length, total: group.length,
+        quorumMet, e2eMs, delivered: edgeOk,
+      });
+
+      if (edgeOk) {
+        s.edges[e].delivered++;
+        for (const u of arrived) {
+          hafiDelivered.push(u.cid);
+          hafiBits += s.bitsPerUpdate;
+        }
+      }
+    }
+  }
+
+  // 6. Record per-client state
+  for (let c = 0; c < s.nClients; c++) {
+    if (!s.clients[c]) s.clients[c] = { dropped: false, invited: false, deliveries: 0 };
+    s.clients[c].dropped = droppedSet.has(c);
+    s.clients[c].invited = invited.includes(c);
+    if (flatDelivered.includes(c) || hafiDelivered.includes(c)) s.clients[c].deliveries++;
+  }
+
+  // 7. Round result
+  const result = {
+    round: round + 1,
+    nInvited: invited.length,
+    nDropped: droppedSet.size,
+    flatDelivered: flatDelivered.length,
+    hafiDelivered: hafiDelivered.length,
+    flatBits, hafiBits,
+    flatMissRate: 1 - flatDelivered.length / Math.max(invited.length, 1),
+    hafiMissRate: 1 - hafiDelivered.length / Math.max(invited.length, 1),
+    edgeStates,
+    invited,
+    droppedSet: [...droppedSet].sort((a, b) => a - b),
+    links: clientLinks,
+  };
+  s.history.push(result);
+  s.round++;
+  return result;
+}
+
+// ── Metrics display ──────────────────────────────────────────────────────────
+function updateMetrics(result) {
+  const div = document.getElementById('metrics');
+  const cls = (v, threshold) => v >= threshold ? 'ok' : (v >= threshold * 0.5 ? 'warn' : 'err');
+  div.innerHTML = `
+    <div class="metric"><span>Round</span><div class="val">${result.round}</div></div>
+    <div class="metric ${cls(result.flatDelivered, 10)}"><span>Flat delivered</span><div class="val">${result.flatDelivered}</div></div>
+    <div class="metric ${cls(result.hafiDelivered, 8)}"><span>HAFI delivered</span><div class="val">${result.hafiDelivered}</div></div>
+    <div class="metric warn"><span>Flat miss rate</span><div class="val">${(result.flatMissRate*100).toFixed(0)}%</div></div>
+    <div class="metric warn"><span>HAFI miss rate</span><div class="val">${(result.hafiMissRate*100).toFixed(0)}%</div></div>
+    <div class="metric"><span>Flat bits</span><div class="val">${(result.flatBits/1e6).toFixed(2)}M</div></div>
+    <div class="metric"><span>HAFI bits</span><div class="val">${(result.hafiBits/1e6).toFixed(2)}M</div></div>
+    <div class="metric"><span>Invited</span><div class="val">${result.nInvited}</div></div>
+  `;
+}
+
+// ── Round log ────────────────────────────────────────────────────────────────
+function logRound(result) {
+  const log = document.getElementById('roundLog');
+  const edgeStr = result.edgeStates.map(es =>
+    `E${es.edge}: ${es.arrived}/${es.total} arrived ${es.quorumMet ? '✓q' : '✗q'} e2e=${es.e2eMs.toFixed(0)}ms ${es.delivered ? '✓' : '✗'}`
+  ).join(' | ');
+  const line = document.createElement('div');
+  line.innerHTML = `<span class="round">R${result.round}</span> ` +
+    `invited=${result.nInvited} dropped=${result.nDropped} ` +
+    `<span class="ok">flat=${result.flatDelivered}</span> ` +
+    `<span class="${result.hafiDelivered > 0 ? 'ok' : 'miss'}">hafi=${result.hafiDelivered}</span> ` +
+    `<span class="warn">${edgeStr}</span>`;
+  log.appendChild(line);
+  log.scrollTop = log.scrollHeight;
+}
+
+// ── Comparison table ─────────────────────────────────────────────────────────
+function updateCompareTable() {
+  if (!sim || sim.history.length === 0) return;
+  const h = sim.history;
+  const sum = (arr) => arr.reduce((a, b) => a + b, 0);
+  const flatDel = sum(h.map(r => r.flatDelivered));
+  const hafiDel = sum(h.map(r => r.hafiDelivered));
+  const flatBits = sum(h.map(r => r.flatBits));
+  const hafiBits = sum(h.map(r => r.hafiBits));
+  const flatMiss = h.map(r => r.flatMissRate).reduce((a, b) => a + b, 0) / h.length;
+  const hafiMiss = h.map(r => r.hafiMissRate).reduce((a, b) => a + b, 0) / h.length;
+  document.getElementById('compareBody').innerHTML = `
+    <tr><td>Rounds simulated</td><td class="num">${h.length}</td><td class="num">${h.length}</td></tr>
+    <tr><td>Total delivered (client-rounds)</td><td class="num">${flatDel}</td><td class="num">${hafiDel}</td></tr>
+    <tr><td>Total bits transmitted</td><td class="num">${(flatBits/1e6).toFixed(1)}M</td><td class="num">${(hafiBits/1e6).toFixed(1)}M</td></tr>
+    <tr><td>Mean miss rate</td><td class="num">${(flatMiss*100).toFixed(1)}%</td><td class="num">${(hafiMiss*100).toFixed(1)}%</td></tr>
+    <tr><td>Cloud-facing bits</td><td class="num">${(flatBits/1e6).toFixed(1)}M</td><td class="num">${(hafiBits/1e6).toFixed(1)}M</td></tr>
+  `;
+}
+
+// ── Client inspector ─────────────────────────────────────────────────────────
+function updateClientInspector() {
+  if (!sim) return;
+  const grid = document.getElementById('clientGrid');
+  let html = '';
+  for (let c = 0; c < sim.nClients; c++) {
+    const cl = sim.clients[c] || { dropped: false, invited: false, deliveries: 0 };
+    const lastLink = sim.history.length > 0 ? sim.history[sim.history.length - 1].links[c] : null;
+    html += `<div class="client-card ${cl.dropped ? 'dropped' : ''} ${cl.invited ? 'invited' : ''}">
+      <div class="id">C${c}</div>
+      <div>E${sim.edgeOf[c]}</div>
+      ${lastLink ? `<div class="bw">${lastLink.bw.toFixed(1)}Mb/s</div><div class="lat">${lastLink.lat.toFixed(0)}ms</div>` : ''}
+      <div>del:${cl.deliveries || 0}</div>
+      ${cl.dropped ? '<div class="miss">DROP</div>' : (cl.invited ? '<div class="ok">INV</div>' : '<div>-</div>')}
+    </div>`;
+  }
+  grid.innerHTML = html;
+}
+
+// ── Animation ────────────────────────────────────────────────────────────────
+function animatePackets(result) {
+  // Simple visual: redraw topology with animated dots along links
+  // For brevity, just redraw the static topology with current state
+  drawTopology();
+  updateClientInspector();
+}
+
+// ── Control actions ──────────────────────────────────────────────────────────
+function runOneRound() {
+  if (!sim) sim = buildSim();
+  const result = simulateRound(sim);
+  updateMetrics(result);
+  logRound(result);
+  updateCompareTable();
+  animatePackets(result);
+}
+
+function runSweep() {
+  if (!sim) sim = buildSim();
+  running = true;
+  let count = 0;
+  const speed = parseInt(document.getElementById('speed').value);
+  const step = () => {
+    if (!running || count >= 40) { running = false; return; }
+    runOneRound();
+    count++;
+    timerId = setTimeout(step, speed);
+  };
+  step();
+}
+
+function resetSim() {
+  stopSim();
+  sim = buildSim();
+  document.getElementById('roundLog').innerHTML = '';
+  drawTopology();
+  updateClientInspector();
+}
+
+function stopSim() {
+  running = false;
+  if (timerId) { clearTimeout(timerId); timerId = null; }
+}
+
+// ── Presets ──────────────────────────────────────────────────────────────────
+function buildPresetButtons() {
+  const div = document.getElementById('presets');
+  div.innerHTML = '';
+  for (const name in PRESETS) {
+    const btn = document.createElement('button');
+    btn.className = 'btn secondary preset-btn';
+    btn.textContent = name;
+    if (name === currentPreset) btn.style.background = 'var(--accent)';
+    btn.onclick = () => {
+      currentPreset = name;
+      document.getElementById('seed').value = 42;
+      buildPresetButtons();
+      resetSim();
+    };
+    div.appendChild(btn);
+  }
+}
+
+// ── S2: Parity test ──────────────────────────────────────────────────────────
+let loadedTrace = null;
+
+document.getElementById('traceFile').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      loadedTrace = JSON.parse(ev.target.result);
+      console.log('Trace loaded:', loadedTrace);
+    } catch (err) {
+      alert('Invalid JSON: ' + err.message);
+    }
+  };
+  reader.readAsText(file);
+});
+
+document.getElementById('dashboardFile').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      const state = JSON.parse(ev.target.result);
+      if (state.schema_version < 1 || !state.parity_trace || !state.parity_trace['HAFI-FL']) {
+        throw new Error('Unsupported dashboard package or missing HAFI-FL trace.');
+      }
+      loadedDashboardState = state;
+      updatePackageMetadata(state);
+      loadedTrace = state.parity_trace;
+      const meta = state.parity_trace['HAFI-FL'].meta;
+      rl.n = meta.n_clients; rl.edges = meta.n_edges; rl.replayIndex = 0;
+      rlLog(`Loaded notebook package: ${state.source_notebook || 'dashboard_state.json'}`);
+      document.getElementById('rlDecision').textContent = 'Notebook package loaded. Replay a notebook round.';
+    } catch (err) {
+      loadedDashboardState = null;
+      alert('Invalid dashboard package: ' + err.message);
+    }
+  };
+  reader.readAsText(file);
+});
+
+function replayNotebookRound() {
+  if (rl.busy) return;
+  if (!loadedDashboardState) { alert('Load dashboard_state.json exported by the notebook first.'); return; }
+  const trace = loadedDashboardState.parity_trace['HAFI-FL'];
+  const item = trace.rounds[rl.replayIndex % trace.rounds.length];
+  const selected = item.active_clients.slice();
+  const delivered = (item.notebook_flat_delivered || []).slice();
+  const links = item.client_bandwidth_mbps.map((bw, c) => ({ bw, lat: item.client_latency_ms[c] }));
+  rl.n = trace.meta.n_clients; rl.edges = trace.meta.n_edges; rl.round = item.round; rl.replayIndex++;
+  rlRenderClients(selected, item.dropped_clients || [], links);
+  const missRate = 1 - delivered.length / Math.max(selected.length, 1);
+  const reward = delivered.length / Math.max(selected.length, 1);
+  updateRlAddons({round:item.round, selected, delivered:delivered.length, reward, delivery:reward, latencyPenalty:missRate, dropoutPenalty:0, cost:1, source:'notebook'});
+  document.getElementById('rlRound').textContent = `${item.round} (notebook)`;
+  document.getElementById('rlReward').textContent = reward.toFixed(3);
+  document.getElementById('rlSelected').textContent = `${selected.length} / ${selected.length}`;
+  document.getElementById('rlStates').textContent = 'replay';
+  document.getElementById('rlQBar').style.width = Math.round(reward * 100) + '%';
+  document.getElementById('rlDelivered').textContent = delivered.length;
+  document.getElementById('rlMissRate').textContent = Math.round(missRate * 100) + '%';
+  document.getElementById('rlSignal').textContent = 'notebook trace';
+  document.getElementById('rlDecision').textContent = `Replaying notebook HAFI-FL round ${item.round}; delivered clients are ground truth from the export.`;
+  document.getElementById('rlCloud').textContent = 'trace replay';
+  rlLog(`Notebook R${item.round}: active=${selected.length}, delivered=${delivered.length}`);
+  rlPacket('go', 'Notebook trace: clients -> edge -> cloud', () => {
+    rl.updates += delivered.length; document.getElementById('rlUpdates').textContent = rl.updates;
+    rlPacket('back', 'Notebook trace: cloud policy response', () => {});
+  });
+}
+
+// ── S1 rule (matches notebook) ─────────────────────────────────────────────────
+// upload_time_ms = latency_ms + (bits / (bandwidth_mbps*1e6))*1000
+function s1UploadMs(latency_ms, bandwidth_mbps, bits) {
+  return latency_ms + (bits / (bandwidth_mbps * 1e6)) * 1000;
+}
+
+function runParityTest() {
+  if (!loadedTrace) { alert('Load a trace JSON first.'); return; }
+  const report = [];
+  let totalMismatches = 0, totalRounds = 0;
+  for (const topoKey of ['FedAvg', 'HAFI-FL']) {
+    const trace = loadedTrace[topoKey];
+    if (!trace) continue;
+    const fullBits = trace.meta.full_bits;
+    const topkFrac = (trace.meta.topk_fraction && trace.meta.topk_fraction < 1)
+                     ? trace.meta.topk_fraction : 1;
+    const bits = fullBits * topkFrac;
+    const deadline = trace.meta.deadline_ms;
+    const hasGT = trace.rounds.some(rt => rt.notebook_flat_delivered !== undefined);
+    let roundMismatches = 0, roundsChecked = 0;
+    for (let r = 0; r < trace.rounds.length; r++) {
+      const rt = trace.rounds[r];
+      const active = rt.active_clients;
+      // Recompute the flat delivered set with the S1 upload-time rule (same as the notebook).
+      const htmlDelivered = active.filter(c =>
+        s1UploadMs(rt.client_latency_ms[c], rt.client_bandwidth_mbps[c], bits) <= deadline
+      ).sort((a, b) => a - b);
+      if (hasGT && rt.notebook_flat_delivered) {
+        const gt = rt.notebook_flat_delivered.slice().sort((a, b) => a - b);
+        const same = (gt.length === htmlDelivered.length &&
+                      gt.every((v, i) => v === htmlDelivered[i]));
+        if (!same) roundMismatches++;
+        roundsChecked++;
+      }
+    }
+    totalMismatches += roundMismatches;
+    totalRounds += roundsChecked;
+    const status = !hasGT ? 'no ground truth (old trace) — recomputed S1 only'
+                          : (roundMismatches === 0 ? `PASS — ${roundsChecked} rounds match` : `FAIL — ${roundMismatches}/${roundsChecked} mismatch`);
+    report.push(`${topoKey}: ${status}`);
+  }
+  const verdict = totalRounds > 0
+    ? (totalMismatches === 0 ? '✅ PARITY OK' : `❌ PARITY FAIL (${totalMismatches} mismatched rounds)`)
+    : '⚠ no notebook ground truth found in this trace';
+  alert('Parity test S2:\n' + report.join('\n') +
+        '\n\n' + verdict +
+        '\n\nS1 rule verified: upload_time_ms = latency + bits/bandwidth.');
+}
+
+// ?? RL client selection dashboard ????????????????????????????????????????????
+const rl = { round: 0, q: new Map(), packets: 0, updates: 0, epsilon: 0.20, n: 20, edges: 4, busy: false, experimentRemaining: 0, replayIndex: 0, history: [], selectionCounts: [] };
+let loadedDashboardState = null;
+let dashboardSocket = null;
+function rlJain(values) {
+  const total = values.reduce((a, b) => a + b, 0), squared = values.reduce((a, b) => a + b * b, 0);
+  return squared ? (total * total) / (values.length * squared) : 1;
+}
+function updateRlAddons(row) {
+  rl.history.push(row);
+  const counts = rl.selectionCounts.length === rl.n ? rl.selectionCounts : Array(rl.n).fill(0);
+  row.selected.forEach(c => { counts[c]++; }); rl.selectionCounts = counts;
+  document.getElementById('rewardDelivery').textContent = row.delivery.toFixed(3);
+  document.getElementById('rewardLatency').textContent = '-' + row.latencyPenalty.toFixed(3);
+  document.getElementById('rewardDropout').textContent = '-' + row.dropoutPenalty.toFixed(3);
+  document.getElementById('rewardCost').textContent = '-' + row.cost.toFixed(3);
+  document.getElementById('rewardTotal').textContent = row.reward.toFixed(3);
+  document.getElementById('fairnessJain').textContent = rlJain(counts).toFixed(3);
+  const max = Math.max(...counts), best = counts.indexOf(max);
+  document.getElementById('fairnessBest').textContent = max ? `C${best} (${max})` : '—';
+  document.getElementById('fairnessStarved').textContent = counts.filter(v => v === 0).length;
+  const line = document.createElement('div'); line.textContent = `R${row.round}: ${row.source || 'browser'} reward=${row.reward.toFixed(3)}`;
+  document.getElementById('rlTimeline').prepend(line);
+  drawRlChart();
+}
+function updatePackageMetadata(state) {
+  const policy = state.policy || {};
+  const seeds = (state.experiment && state.experiment.seeds && state.experiment.seeds.rl_eval) || (state.rl_manifest && state.rl_manifest.eval_seeds) || [];
+  document.getElementById('packageRunId').textContent = state.run_id || 'local package';
+  document.getElementById('packagePolicyRuntime').textContent = policy.runtime || 'trace replay';
+  document.getElementById('packageRegime').textContent = policy.active_regime || 'not frozen';
+  document.getElementById('packageSeeds').textContent = seeds.length || '—';
+  const rows = (state.evaluation && state.evaluation.homogeneous_final_summary) || [];
+  const summary = document.getElementById('packageSummary');
+  summary.innerHTML = '';
+  rows.slice(0, 6).forEach(row => {
+    const line = document.createElement('div');
+    const accuracy = row.primary_accuracy_mean || row.final_accuracy || '—';
+    line.textContent = `${row.dataset || 'dataset'} / ${row.algorithm || 'algorithm'}: accuracy ${Number(accuracy).toFixed ? Number(accuracy).toFixed(3) : accuracy}`;
+    summary.appendChild(line);
+  });
+  if (!rows.length) summary.textContent = 'No benchmark summary found.';
+}
+function drawRlChart() {
+  const canvas = document.getElementById('rlChart'), ctx = canvas.getContext('2d');
+  const w = canvas.width, h = canvas.height; ctx.clearRect(0, 0, w, h);
+  ctx.strokeStyle = '#2a2e3a'; ctx.lineWidth = 1; for (let i = 1; i < 5; i++) { const y = i * h / 5; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+  if (!rl.history.length) return;
+  const max = Math.max(1, ...rl.history.map(r => Math.abs(r.reward))), step = w / Math.max(rl.history.length - 1, 1);
+  [['reward','#5b9dff'],['delivery','#5dd47a']].forEach(([key,color]) => {
+    ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.beginPath();
+    rl.history.forEach((row, i) => { const val = row[key] || 0, x = i * step, y = h / 2 - (val / max) * (h * .42); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke();
+  });
+}
+function exportDashboardState() {
+  const blob = new Blob([JSON.stringify({schema_version:1, source:'browser_rl', rounds:rl.history}, null, 2)], {type:'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'dashboard_replay.json'; a.click(); URL.revokeObjectURL(a.href);
+}
+function downloadRlCsv() {
+  const lines = ['round,source,reward,delivery,latency_penalty,dropout_penalty,cost,selected,delivered'];
+  rl.history.forEach(r => lines.push([r.round,r.source || 'browser',r.reward,r.delivery,r.latencyPenalty,r.dropoutPenalty,r.cost,r.selected.length,r.delivered].join(',')));
+  const blob = new Blob([lines.join('\n')], {type:'text/csv'}), a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'rl_round_metrics.csv'; a.click(); URL.revokeObjectURL(a.href);
+}
+function downloadEvaluationReport() {
+  if (!loadedDashboardState) { alert('Load the notebook dashboard package first.'); return; }
+  const report = {
+    schema_version: loadedDashboardState.schema_version,
+    run_id: loadedDashboardState.run_id || null,
+    experiment: loadedDashboardState.experiment || null,
+    policy: loadedDashboardState.policy || loadedDashboardState.rl_manifest || null,
+    evaluation: loadedDashboardState.evaluation || loadedDashboardState.result_summaries || null
+  };
+  const blob = new Blob([JSON.stringify(report, null, 2)], {type:'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'hafi_fl_evaluation_report.json'; a.click(); URL.revokeObjectURL(a.href);
+}
+function connectLiveBridge() {
+  if (location.protocol === 'file:') {
+    document.getElementById('bridgeStatus').textContent = 'file mode';
+    return;
+  }
+  try {
+    dashboardSocket = new WebSocket(`ws://${location.hostname}:8766`);
+    dashboardSocket.onopen = () => { document.getElementById('bridgeStatus').textContent = 'connected'; };
+    dashboardSocket.onclose = () => { document.getElementById('bridgeStatus').textContent = 'offline'; };
+    dashboardSocket.onerror = () => { document.getElementById('bridgeStatus').textContent = 'error'; };
+    dashboardSocket.onmessage = event => {
+      try {
+        const state = JSON.parse(event.data);
+        if (!state.parity_trace || !state.parity_trace['HAFI-FL']) return;
+        loadedDashboardState = state; loadedTrace = state.parity_trace; updatePackageMetadata(state);
+        rl.n = state.parity_trace['HAFI-FL'].meta.n_clients;
+        rl.edges = state.parity_trace['HAFI-FL'].meta.n_edges; rl.replayIndex = 0;
+        document.getElementById('bridgeRounds').textContent = state.parity_trace['HAFI-FL'].rounds.length;
+        document.getElementById('bridgeSource').textContent = 'notebook live';
+        document.getElementById('rlDecision').textContent = 'Live notebook package received. Replay a notebook round.';
+      } catch (error) {
+        document.getElementById('bridgeStatus').textContent = 'invalid data';
+      }
+    };
+  } catch (error) {
+    document.getElementById('bridgeStatus').textContent = 'offline';
+  }
+}
+function rlState(bw, latency, dropout) { return `${Math.round(bw)}:${Math.round(latency)}:${Math.round(dropout * 10)}`; }
+function rlValues(state) {
+  if (!rl.q.has(state) || rl.q.get(state).length !== rl.n) rl.q.set(state, Array.from({length: rl.n}, () => 0));
+  return rl.q.get(state);
+}
+function rlSelect(state, candidates, k) {
+  const values = rlValues(state), policy = document.getElementById('rlPolicy').value;
+  if (policy === 'random' || Math.random() < rl.epsilon) return candidates.slice().sort(() => Math.random() - .5).slice(0, k);
+  if (policy === 'thompson') return candidates.slice().sort((a, b) => (values[b] + Math.random()) - (values[a] + Math.random())).slice(0, k);
+  if (policy === 'power') return candidates.slice().sort((a, b) => values[b] - values[a]).slice(0, Math.min(k + 1, candidates.length)).slice(0, k);
+  return candidates.slice().sort((a, b) => values[b] - values[a]).slice(0, k);
+}
+function rlLog(text) { const log = document.getElementById('rlLog'), row = document.createElement('div'); row.textContent = text; log.prepend(row); while (log.children.length > 8) log.removeChild(log.lastChild); }
+function rlRenderClients(selected, dropped, links) { const grid = document.getElementById('rlClientGrid'); grid.innerHTML = ''; for (let c = 0; c < rl.n; c++) { const card = document.createElement('div'); card.className = 'rl-client ' + (selected.includes(c) ? 'selected ' : '') + (dropped.includes(c) ? 'dropped' : ''); card.innerHTML = `<b>C${c}</b><br>E${c % rl.edges}<br>${links[c].bw.toFixed(1)} Mb/s`; grid.appendChild(card); } }
+function rlPacket(direction, caption, callback) { const packet = document.getElementById('rlPacket'); packet.classList.remove('go', 'back'); void packet.offsetWidth; packet.classList.add(direction); packet.style.opacity = '1'; document.getElementById('rlCaption').textContent = caption; rl.packets++; document.getElementById('rlPackets').textContent = rl.packets; document.getElementById('rlLatency').textContent = '1.2 s'; setTimeout(() => { packet.style.opacity = '0'; if (callback) callback(); }, 1200); }
+function runRlRound() {
+  if (rl.busy) return; rl.busy = true; rl.round++;
+  rl.n = parseInt(document.getElementById('nClients').value) || 20;
+  rl.edges = parseInt(document.getElementById('nEdges').value) || 4;
+  const preset = PRESETS[currentPreset], dropout = parseFloat(document.getElementById('dropoutRate').value);
+  const deadline = document.getElementById('enableDeadline').checked ? preset.deadline : Infinity;
+  const payload = document.getElementById('payload').value;
+  const fullBits = 50000 * 32;
+  const bits = payload === 'topk10' ? Math.ceil(fullBits * .10) * 49 :
+    (payload === 'topk05' ? Math.ceil(fullBits * .05) * 49 : fullBits);
+  const links = Array.from({length: rl.n}, () => ({bw: preset.bw[0] + Math.random() * (preset.bw[1] - preset.bw[0]), lat: preset.lat[0] + Math.random() * (preset.lat[1] - preset.lat[0])}));
+  const dropped = Array.from({length: rl.n}, (_, i) => i).filter(() => Math.random() < dropout), candidates = Array.from({length: rl.n}, (_, i) => i).filter(i => !dropped.includes(i));
+  const state = rlState(links.reduce((a, x) => a + x.bw, 0) / rl.n, links.reduce((a, x) => a + x.lat, 0) / rl.n, dropout), selected = rlSelect(state, candidates, Math.max(1, Math.ceil(candidates.length * .5)));
+  const txTimes = selected.map(c => links[c].lat + bits / (links[c].bw * 1e6) * 1000);
+  const delivered = selected.filter((c, i) => txTimes[i] <= deadline);
+  const reward = selected.reduce((sum, c, i) => sum + (txTimes[i] <= deadline ? 1 - txTimes[i] / Math.max(deadline, 1) : -1), 0) / Math.max(selected.length, 1);
+  const values = rlValues(state); selected.forEach(c => { values[c] += .2 * (reward - values[c]); });
+  const missRate = 1 - delivered.length / Math.max(selected.length, 1);
+  const delivery = delivered.length / Math.max(selected.length, 1);
+  const latencyPenalty = txTimes.reduce((sum, value) => sum + Math.min(value / Math.max(deadline, 1), 1), 0) / Math.max(txTimes.length, 1);
+  const dropoutPenalty = dropped.length / Math.max(rl.n, 1);
+  const cost = bits / fullBits;
+  updateRlAddons({round:rl.round, selected, delivered:delivered.length, reward, delivery, latencyPenalty, dropoutPenalty, cost, source:'browser'});
+  rlRenderClients(selected, dropped, links); document.getElementById('rlRound').textContent = rl.round; document.getElementById('rlReward').textContent = reward.toFixed(3); document.getElementById('rlSelected').textContent = `${selected.length} / ${candidates.length}`; document.getElementById('rlStates').textContent = rl.q.size; document.getElementById('rlQBar').style.width = Math.min(100, Math.max(0, reward * 100)) + '%'; document.getElementById('rlDelivered').textContent = delivered.length; document.getElementById('rlMissRate').textContent = Math.round(missRate * 100) + '%'; document.getElementById('rlSignal').textContent = reward > .1 ? 'positive' : 'weak'; document.getElementById('rlDecision').textContent = `Policy selected ${selected.map(c => 'C' + c).join(', ')} from ${candidates.length} available clients.`; document.getElementById('rlEdge0').textContent = `${selected.filter(c => c % rl.edges === 0).length} updates`; document.getElementById('rlCloud').textContent = 'waiting'; rlLog(`R${rl.round}: selected=${selected.length}, delivered=${delivered.length}, reward=${reward.toFixed(3)}`);
+  rlPacket('go', 'Clients -> Edge: selected model updates', () => {
+    rl.updates += delivered.length; document.getElementById('rlUpdates').textContent = rl.updates;
+    document.getElementById('rlCloud').textContent = 'Q updated';
+    rlPacket('back', 'Cloud -> Edge -> Clients: policy broadcast', () => {
+      if (rl.experimentRemaining > 0) {
+        rl.experimentRemaining--;
+        setTimeout(() => { rl.busy = false; runRlRound(); }, 50);
+      } else {
+        rl.busy = false;
+      }
+    });
+  });
+}
+function runRlExperiment() { if (rl.busy) return; rl.experimentRemaining = 19; runRlRound(); }
+function resetRl() { rl.round = 0; rl.q.clear(); rl.packets = 0; rl.updates = 0; rl.busy = false; rl.experimentRemaining = 0; rl.replayIndex = 0; rl.history = []; rl.selectionCounts = []; document.getElementById('rlRound').textContent = '0'; document.getElementById('rlReward').textContent = '?'; document.getElementById('rlStates').textContent = '0'; document.getElementById('rlPackets').textContent = '0'; document.getElementById('rlUpdates').textContent = '0'; document.getElementById('rlDelivered').textContent = '0'; document.getElementById('rlCloud').textContent = 'idle'; document.getElementById('rlLog').innerHTML = ''; document.getElementById('rlTimeline').innerHTML = ''; document.getElementById('rlDecision').textContent = 'The policy is ready. Run a round to select clients.'; drawRlChart(); }
+
+// ── Speed display ────────────────────────────────────────────────────────────
+document.getElementById('speed').addEventListener('input', (e) => {
+  document.getElementById('speedVal').textContent = e.target.value + 'ms';
+});
+document.getElementById('dropoutRate').addEventListener('input', (e) => {
+  document.getElementById('dropoutVal').textContent = Math.round(e.target.value * 100) + '%';
+});
+
+// ── Init ─────────────────────────────────────────────────────────────────────
+resetRl();
+drawRlChart();
+connectLiveBridge();
+buildPresetButtons();
+sim = buildSim();
+drawTopology();
+updateClientInspector();
+console.log('FL Network Simulator initialized. S1 rules: upload = lat + bits/bw. Communication model only (S4).');
+</script>
+
+</body>
+</html>

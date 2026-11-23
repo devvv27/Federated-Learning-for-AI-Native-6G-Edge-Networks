@@ -1,0 +1,7 @@
+dataset,cloud_weight_mode,seed,final_accuracy,rounds_to_80,total_comm_bits,cloud_facing_bits,edge_miss_rate,mean_selected_edge_fraction
+MNIST,mass,11,1.0,1,39083520,9770880,0.0,1.0
+MNIST,trust,11,1.0,1,39083520,9770880,0.0,1.0
+MNIST,mass_trust,11,1.0,1,39083520,9770880,0.0,1.0
+Fashion-MNIST,mass,11,1.0,1,39083520,9770880,0.0,1.0
+Fashion-MNIST,trust,11,1.0,1,39083520,9770880,0.0,1.0
+Fashion-MNIST,mass_trust,11,1.0,1,39083520,9770880,0.0,1.0
