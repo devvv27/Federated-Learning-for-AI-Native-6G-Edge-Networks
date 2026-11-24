@@ -1,7 +1,7 @@
 {
  "id": "dewangchoudhary/hafi-fl-rl-compression",
  "title": "HAFI-FL RL Compression",
- "code_file": "hafi_fl_rl_compression.ipynb",
+ "code_file": "compression.ipynb",
  "language": "python",
  "kernel_type": "notebook",
  "is_private": true,

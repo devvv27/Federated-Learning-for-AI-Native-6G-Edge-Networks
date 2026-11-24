@@ -1,7 +1,7 @@
 {
   "id": "dewangchoudhary/hafi-fl-worklet",
   "title": "HAFI-FL Worklet",
-  "code_file": "hafi_fl_worklet.ipynb",
+  "code_file": "worklet.ipynb",
   "language": "python",
   "kernel_type": "notebook",
   "is_private": true,

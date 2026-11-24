@@ -1,7 +1,7 @@
 {
  "id": "dewangchoudhary/hafi-fl-rl-scheduling",
  "title": "HAFI-FL RL Scheduling",
- "code_file": "hafi_fl_rl_scheduling.ipynb",
+ "code_file": "scheduling.ipynb",
  "language": "python",
  "kernel_type": "notebook",
  "is_private": true,

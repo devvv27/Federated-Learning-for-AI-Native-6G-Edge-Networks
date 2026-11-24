@@ -125,11 +125,11 @@ def run_notebook(notebook):
     command = [
         "jupyter", "nbconvert", "--to", "notebook", "--execute",
         str(notebook), "--output", str(output.name),
-        "--output-dir", str(notebook.parent),
+        "--output-dir", str(ROOT),
         "--ExecutePreprocessor.timeout=600",
         "--ExecutePreprocessor.allow_errors=False",
     ]
-    subprocess.run(command, cwd=notebook.parent, check=True)
+    subprocess.run(command, cwd=ROOT, check=True)
 
 
 def main():
@@ -140,7 +140,7 @@ def main():
     args = parser.parse_args()
 
     if args.run_notebook:
-        run_notebook(ROOT / "hafi_fl_rl_client_selection.ipynb")
+        run_notebook(ROOT.parent / "client_selection" / "client_selection.ipynb")
 
     http = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
     threading.Thread(target=http.serve_forever, daemon=True).start()
@@ -149,7 +149,7 @@ def main():
         async with websockets.serve(websocket_handler, "127.0.0.1", args.ws_port):
             await watcher()
 
-    print(f"Dashboard: http://127.0.0.1:{args.port}/fl_network_simulator.html")
+    print(f"Dashboard: http://127.0.0.1:{args.port}/simulator.html")
     print(f"WebSocket: ws://127.0.0.1:{args.ws_port}")
     asyncio.run(serve())
 
