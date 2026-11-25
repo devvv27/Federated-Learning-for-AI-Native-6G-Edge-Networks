@@ -74,7 +74,7 @@ Comparison: **FedAvg → HAFI-FL TopK**.
 
 Things to know:
 - **Plain HAFI-FL (without TopK) fails on the Moderate network** (about 16% accuracy). Its full-size updates cannot make two trips inside 350 ms. On busy networks, HAFI-FL should always be used with TopK.
-- On the Congested network every method fails (10% is the same as random guessing). If each hop gets its own deadline instead of one shared deadline, HAFI-FL TopK still reaches **88.5% (MNIST) and 74.2% (Fashion-MNIST)** there, while every other method stays near 10–37%.
+- On the Congested network every method fails (10% is the same as random guessing). If each hop gets its own deadline instead of one shared deadline, HAFI-FL TopK still reaches **88.4% (MNIST) and 74.2% (Fashion-MNIST)** there, while every other method stays near 10–37%.
 
 ## 3. Devices dropping out
 

@@ -1,0 +1,14 @@
+experiment,observed_records,expected_records,missing_records,unexpected_excess_records,complete
+homogeneous_per_seed_round_rows,2800,2800,0,0,True
+dropout_summary_cells,70,70,0,0,True
+dropout_per_seed_rows,210,210,0,0,True
+network_stress_per_seed_rows,150,150,0,0,True
+noniid_per_seed_rows,90,90,0,0,True
+reputation_ablation_per_seed_rows,108,108,0,0,True
+reputation_power_per_seed_rows,18,18,0,0,True
+cloud_weight_ablation_per_seed_rows,18,18,0,0,True
+heterogeneous_round_rows,270,270,0,0,True
+heterogeneous_per_modality_fedavg_rows,9,9,0,0,True
+heterogeneous_loss_ablation_rows,18,18,0,0,True
+heterogeneous_augmentation_ablation_rows,18,18,0,0,True
+heterogeneous_trunk_ablation_rows,3,3,0,0,True

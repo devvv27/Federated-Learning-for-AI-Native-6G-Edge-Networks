@@ -1,114 +1,114 @@
-[{"stream_name":"stderr","time":8.649911052,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
-,{"stream_name":"stderr","time":8.649980342,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
-,{"stream_name":"stderr","time":8.649988323,"data":"0.00s - to python to disable frozen modules.\n"}
-,{"stream_name":"stderr","time":8.649993026,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
-,{"stream_name":"stderr","time":9.403522054,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
-,{"stream_name":"stderr","time":9.403557083,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
-,{"stream_name":"stderr","time":9.403563214,"data":"0.00s - to python to disable frozen modules.\n"}
-,{"stream_name":"stderr","time":9.403567597,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
-,{"stream_name":"stdout","time":13.789483426,"data":"Configuration loaded.\n"}
-,{"stream_name":"stdout","time":13.844522739,"data":"Loaders ready — no download code is used.\n"}
-,{"stream_name":"stdout","time":13.990214471,"data":"  MNIST         : /kaggle/input/datasets/hojjatk/mnist-dataset\n"}
-,{"stream_name":"stdout","time":13.990253428,"data":"  Fashion-MNIST : /kaggle/input/datasets/zalando-research/fashionmnist\n"}
-,{"stream_name":"stdout","time":13.990266086,"data":"  ECG           : /kaggle/input/datasets/shayanfazeli/heartbeat\n"}
-,{"stream_name":"stdout","time":13.990269488,"data":"  AG-News       : /kaggle/input/datasets/amananandrai/ag-news-classification-dataset\n"}
-,{"stream_name":"stdout","time":34.932268947,"data":"MNIST          train=(15000, 784) test=(3000, 784) classes=10 labels=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\n"}
-,{"stream_name":"stdout","time":34.932308477,"data":"Fashion-MNIST  train=(15000, 784) test=(3000, 784) classes=10 labels=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\n"}
-,{"stream_name":"stdout","time":34.932339512,"data":"ECG            train=(12000, 187) test=(3000, 187) classes=5 labels=[0, 1, 2, 3, 4]\n"}
-,{"stream_name":"stdout","time":34.932343923,"data":"AG-News        train=(12000, 256) test=(3000, 256) classes=4 labels=[0, 1, 2, 3]\n"}
-,{"stream_name":"stdout","time":35.349091346,"data":"Partition audit exported: (80, 16)\n"}
-,{"stream_name":"stdout","time":95.298005448,"data":"Frozen LR map: {'Fashion-MNIST': {'FedAvg': 0.1, 'FedAvg TopK': 0.2, 'FedProx': 0.2, 'HAFI-FL': 0.1, 'HAFI-FL TopK': 0.2, 'Personalized-FL': 0.2, 'SCAFFOLD': 0.1}, 'MNIST': {'FedAvg': 0.2, 'FedAvg TopK': 0.2, 'FedProx': 0.2, 'HAFI-FL': 0.2, 'HAFI-FL TopK': 0.2, 'Personalized-FL': 0.2, 'SCAFFOLD': 0.2}}\n"}
-,{"stream_name":"stdout","time":95.485958948,"data":"MNIST          seed=11 FedAvg\n"}
-,{"stream_name":"stdout","time":100.927838491,"data":"MNIST          seed=11 FedAvg TopK\n"}
-,{"stream_name":"stdout","time":111.355554338,"data":"MNIST          seed=11 FedProx\n"}
-,{"stream_name":"stdout","time":117.132787013,"data":"MNIST          seed=11 SCAFFOLD\n"}
-,{"stream_name":"stdout","time":123.237754521,"data":"MNIST          seed=11 Personalized-FL\n"}
-,{"stream_name":"stdout","time":137.329174475,"data":"MNIST          seed=11 HAFI-FL\n"}
-,{"stream_name":"stdout","time":146.56751451,"data":"MNIST          seed=11 HAFI-FL TopK\n"}
-,{"stream_name":"stdout","time":161.880041355,"data":"MNIST          seed=22 FedAvg\n"}
-,{"stream_name":"stdout","time":167.11126607,"data":"MNIST          seed=22 FedAvg TopK\n"}
-,{"stream_name":"stdout","time":177.391450971,"data":"MNIST          seed=22 FedProx\n"}
-,{"stream_name":"stdout","time":183.300477656,"data":"MNIST          seed=22 SCAFFOLD\n"}
-,{"stream_name":"stdout","time":189.335599454,"data":"MNIST          seed=22 Personalized-FL\n"}
-,{"stream_name":"stdout","time":203.699315153,"data":"MNIST          seed=22 HAFI-FL\n"}
-,{"stream_name":"stdout","time":212.875906027,"data":"MNIST          seed=22 HAFI-FL TopK\n"}
-,{"stream_name":"stdout","time":227.923133654,"data":"MNIST          seed=33 FedAvg\n"}
-,{"stream_name":"stdout","time":233.387299384,"data":"MNIST          seed=33 FedAvg TopK\n"}
-,{"stream_name":"stdout","time":243.766383283,"data":"MNIST          seed=33 FedProx\n"}
-,{"stream_name":"stdout","time":249.551003813,"data":"MNIST          seed=33 SCAFFOLD\n"}
-,{"stream_name":"stdout","time":255.595220374,"data":"MNIST          seed=33 Personalized-FL\n"}
-,{"stream_name":"stdout","time":269.712943756,"data":"MNIST          seed=33 HAFI-FL\n"}
-,{"stream_name":"stdout","time":278.946190603,"data":"MNIST          seed=33 HAFI-FL TopK\n"}
-,{"stream_name":"stdout","time":294.179563509,"data":"MNIST          seed=44 FedAvg\n"}
-,{"stream_name":"stdout","time":299.483181792,"data":"MNIST          seed=44 FedAvg TopK\n"}
-,{"stream_name":"stdout","time":309.846500451,"data":"MNIST          seed=44 FedProx\n"}
-,{"stream_name":"stdout","time":315.81220345,"data":"MNIST          seed=44 SCAFFOLD\n"}
-,{"stream_name":"stdout","time":321.988026147,"data":"MNIST          seed=44 Personalized-FL\n"}
-,{"stream_name":"stdout","time":336.027388189,"data":"MNIST          seed=44 HAFI-FL\n"}
-,{"stream_name":"stdout","time":345.118194171,"data":"MNIST          seed=44 HAFI-FL TopK\n"}
-,{"stream_name":"stdout","time":360.248836747,"data":"MNIST          seed=55 FedAvg\n"}
-,{"stream_name":"stdout","time":365.525242746,"data":"MNIST          seed=55 FedAvg TopK\n"}
-,{"stream_name":"stdout","time":375.640225884,"data":"MNIST          seed=55 FedProx\n"}
-,{"stream_name":"stdout","time":381.408895928,"data":"MNIST          seed=55 SCAFFOLD\n"}
-,{"stream_name":"stdout","time":387.218230886,"data":"MNIST          seed=55 Personalized-FL\n"}
-,{"stream_name":"stdout","time":401.258175783,"data":"MNIST          seed=55 HAFI-FL\n"}
-,{"stream_name":"stdout","time":410.217780938,"data":"MNIST          seed=55 HAFI-FL TopK\n"}
-,{"stream_name":"stdout","time":425.134759111,"data":"Fashion-MNIST  seed=11 FedAvg\n"}
-,{"stream_name":"stdout","time":430.459099866,"data":"Fashion-MNIST  seed=11 FedAvg TopK\n"}
-,{"stream_name":"stdout","time":436.63011816,"data":"Fashion-MNIST  seed=11 FedProx\n"}
-,{"stream_name":"stdout","time":442.589904292,"data":"Fashion-MNIST  seed=11 SCAFFOLD\n"}
-,{"stream_name":"stdout","time":448.440716533,"data":"Fashion-MNIST  seed=11 Personalized-FL\n"}
-,{"stream_name":"stdout","time":462.873551038,"data":"Fashion-MNIST  seed=11 HAFI-FL\n"}
-,{"stream_name":"stdout","time":472.188659241,"data":"Fashion-MNIST  seed=11 HAFI-FL TopK\n"}
-,{"stream_name":"stdout","time":482.866666752,"data":"Fashion-MNIST  seed=22 FedAvg\n"}
-,{"stream_name":"stdout","time":488.019506577,"data":"Fashion-MNIST  seed=22 FedAvg TopK\n"}
-,{"stream_name":"stdout","time":494.095906319,"data":"Fashion-MNIST  seed=22 FedProx\n"}
-,{"stream_name":"stdout","time":499.672282853,"data":"Fashion-MNIST  seed=22 SCAFFOLD\n"}
-,{"stream_name":"stdout","time":505.55385921,"data":"Fashion-MNIST  seed=22 Personalized-FL\n"}
-,{"stream_name":"stdout","time":519.569538024,"data":"Fashion-MNIST  seed=22 HAFI-FL\n"}
-,{"stream_name":"stdout","time":528.660092543,"data":"Fashion-MNIST  seed=22 HAFI-FL TopK\n"}
-,{"stream_name":"stdout","time":539.791085218,"data":"Fashion-MNIST  seed=33 FedAvg\n"}
-,{"stream_name":"stdout","time":545.440905808,"data":"Fashion-MNIST  seed=33 FedAvg TopK\n"}
-,{"stream_name":"stdout","time":551.489888705,"data":"Fashion-MNIST  seed=33 FedProx\n"}
-,{"stream_name":"stdout","time":557.159072167,"data":"Fashion-MNIST  seed=33 SCAFFOLD\n"}
-,{"stream_name":"stdout","time":563.234576041,"data":"Fashion-MNIST  seed=33 Personalized-FL\n"}
-,{"stream_name":"stdout","time":577.480518917,"data":"Fashion-MNIST  seed=33 HAFI-FL\n"}
-,{"stream_name":"stdout","time":586.896451246,"data":"Fashion-MNIST  seed=33 HAFI-FL TopK\n"}
-,{"stream_name":"stdout","time":597.77711559,"data":"Fashion-MNIST  seed=44 FedAvg\n"}
-,{"stream_name":"stdout","time":603.290971829,"data":"Fashion-MNIST  seed=44 FedAvg TopK\n"}
-,{"stream_name":"stdout","time":609.623623998,"data":"Fashion-MNIST  seed=44 FedProx\n"}
-,{"stream_name":"stdout","time":615.746192557,"data":"Fashion-MNIST  seed=44 SCAFFOLD\n"}
-,{"stream_name":"stdout","time":621.81247361,"data":"Fashion-MNIST  seed=44 Personalized-FL\n"}
-,{"stream_name":"stdout","time":635.989076792,"data":"Fashion-MNIST  seed=44 HAFI-FL\n"}
-,{"stream_name":"stdout","time":645.496983441,"data":"Fashion-MNIST  seed=44 HAFI-FL TopK\n"}
-,{"stream_name":"stdout","time":656.99757988,"data":"Fashion-MNIST  seed=55 FedAvg\n"}
-,{"stream_name":"stdout","time":662.423556799,"data":"Fashion-MNIST  seed=55 FedAvg TopK\n"}
-,{"stream_name":"stdout","time":668.297714669,"data":"Fashion-MNIST  seed=55 FedProx\n"}
-,{"stream_name":"stdout","time":674.237057326,"data":"Fashion-MNIST  seed=55 SCAFFOLD\n"}
-,{"stream_name":"stdout","time":680.12000815,"data":"Fashion-MNIST  seed=55 Personalized-FL\n"}
-,{"stream_name":"stdout","time":694.728219832,"data":"Fashion-MNIST  seed=55 HAFI-FL\n"}
-,{"stream_name":"stdout","time":704.115981394,"data":"Fashion-MNIST  seed=55 HAFI-FL TopK\n"}
-,{"stream_name":"stdout","time":3269.759071835,"data":"Heterogeneous HAFI-FL seed=11\n"}
-,{"stream_name":"stdout","time":3284.340514769,"data":"Heterogeneous HAFI-FL seed=33\n"}
-,{"stream_name":"stdout","time":3298.321696232,"data":"Heterogeneous HAFI-FL seed=55\n"}
-,{"stream_name":"stdout","time":3584.445735806,"data":"All internal correctness checks passed.\n"}
-,{"stream_name":"stderr","time":3594.060710109,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
-,{"stream_name":"stderr","time":3594.060755653,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
-,{"stream_name":"stderr","time":3594.252111142,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
-,{"stream_name":"stderr","time":3594.252157495,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
-,{"stream_name":"stderr","time":3595.153389372,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
-,{"stream_name":"stderr","time":3595.328154487,"data":"[NbConvertApp] Writing 1409132 bytes to __notebook__.ipynb\n"}
-,{"stream_name":"stderr","time":3598.506403634,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
-,{"stream_name":"stderr","time":3599.790676158,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
-,{"stream_name":"stderr","time":3599.790744052,"data":"[NbConvertApp] Making directory __results___files\n"}
-,{"stream_name":"stderr","time":3599.791160283,"data":"[NbConvertApp] Making directory __results___files\n"}
-,{"stream_name":"stderr","time":3599.791478331,"data":"[NbConvertApp] Making directory __results___files\n"}
-,{"stream_name":"stderr","time":3599.791772153,"data":"[NbConvertApp] Making directory __results___files\n"}
-,{"stream_name":"stderr","time":3599.791992079,"data":"[NbConvertApp] Making directory __results___files\n"}
-,{"stream_name":"stderr","time":3599.792178948,"data":"[NbConvertApp] Making directory __results___files\n"}
-,{"stream_name":"stderr","time":3599.792496796,"data":"[NbConvertApp] Making directory __results___files\n"}
-,{"stream_name":"stderr","time":3599.792681048,"data":"[NbConvertApp] Making directory __results___files\n"}
-,{"stream_name":"stderr","time":3599.793056169,"data":"[NbConvertApp] Making directory __results___files\n"}
-,{"stream_name":"stderr","time":3599.793182433,"data":"[NbConvertApp] Making directory __results___files\n"}
-,{"stream_name":"stderr","time":3599.793510792,"data":"[NbConvertApp] Writing 999055 bytes to __results__.html\n"}
+[{"stream_name":"stderr","time":8.462105629,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.462162907,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.462170376,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.462174677,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.203070463,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.203107064,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.203112512,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.203117033,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":13.592566756,"data":"Configuration loaded.\n"}
+,{"stream_name":"stdout","time":13.646146999,"data":"Loaders ready — no download code is used.\n"}
+,{"stream_name":"stdout","time":13.792790408,"data":"  MNIST         : /kaggle/input/datasets/hojjatk/mnist-dataset\n"}
+,{"stream_name":"stdout","time":13.792828236,"data":"  Fashion-MNIST : /kaggle/input/datasets/zalando-research/fashionmnist\n"}
+,{"stream_name":"stdout","time":13.792832385,"data":"  ECG           : /kaggle/input/datasets/shayanfazeli/heartbeat\n"}
+,{"stream_name":"stdout","time":13.79283518,"data":"  AG-News       : /kaggle/input/datasets/amananandrai/ag-news-classification-dataset\n"}
+,{"stream_name":"stdout","time":33.683652635,"data":"MNIST          train=(15000, 784) test=(3000, 784) classes=10 labels=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\n"}
+,{"stream_name":"stdout","time":33.683694701,"data":"Fashion-MNIST  train=(15000, 784) test=(3000, 784) classes=10 labels=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\n"}
+,{"stream_name":"stdout","time":33.683701108,"data":"ECG            train=(12000, 187) test=(3000, 187) classes=5 labels=[0, 1, 2, 3, 4]\n"}
+,{"stream_name":"stdout","time":33.683705895,"data":"AG-News        train=(12000, 256) test=(3000, 256) classes=4 labels=[0, 1, 2, 3]\n"}
+,{"stream_name":"stdout","time":34.102181671,"data":"Partition audit exported: (80, 16)\n"}
+,{"stream_name":"stdout","time":89.404618397,"data":"Frozen LR map: {'Fashion-MNIST': {'FedAvg': 0.1, 'FedAvg TopK': 0.2, 'FedProx': 0.2, 'HAFI-FL': 0.1, 'HAFI-FL TopK': 0.2, 'Personalized-FL': 0.2, 'SCAFFOLD': 0.1}, 'MNIST': {'FedAvg': 0.2, 'FedAvg TopK': 0.2, 'FedProx': 0.2, 'HAFI-FL': 0.2, 'HAFI-FL TopK': 0.2, 'Personalized-FL': 0.2, 'SCAFFOLD': 0.2}}\n"}
+,{"stream_name":"stdout","time":89.592552806,"data":"MNIST          seed=11 FedAvg\n"}
+,{"stream_name":"stdout","time":94.578079309,"data":"MNIST          seed=11 FedAvg TopK\n"}
+,{"stream_name":"stdout","time":104.444006676,"data":"MNIST          seed=11 FedProx\n"}
+,{"stream_name":"stdout","time":109.730558709,"data":"MNIST          seed=11 SCAFFOLD\n"}
+,{"stream_name":"stdout","time":115.336684299,"data":"MNIST          seed=11 Personalized-FL\n"}
+,{"stream_name":"stdout","time":128.209818394,"data":"MNIST          seed=11 HAFI-FL\n"}
+,{"stream_name":"stdout","time":136.992655247,"data":"MNIST          seed=11 HAFI-FL TopK\n"}
+,{"stream_name":"stdout","time":151.687701888,"data":"MNIST          seed=22 FedAvg\n"}
+,{"stream_name":"stdout","time":156.423858587,"data":"MNIST          seed=22 FedAvg TopK\n"}
+,{"stream_name":"stdout","time":166.155042808,"data":"MNIST          seed=22 FedProx\n"}
+,{"stream_name":"stdout","time":171.435671166,"data":"MNIST          seed=22 SCAFFOLD\n"}
+,{"stream_name":"stdout","time":176.842549161,"data":"MNIST          seed=22 Personalized-FL\n"}
+,{"stream_name":"stdout","time":189.994192525,"data":"MNIST          seed=22 HAFI-FL\n"}
+,{"stream_name":"stdout","time":198.82757275,"data":"MNIST          seed=22 HAFI-FL TopK\n"}
+,{"stream_name":"stdout","time":213.468571591,"data":"MNIST          seed=33 FedAvg\n"}
+,{"stream_name":"stdout","time":218.272792706,"data":"MNIST          seed=33 FedAvg TopK\n"}
+,{"stream_name":"stdout","time":228.1510846,"data":"MNIST          seed=33 FedProx\n"}
+,{"stream_name":"stdout","time":233.566378255,"data":"MNIST          seed=33 SCAFFOLD\n"}
+,{"stream_name":"stdout","time":238.917179029,"data":"MNIST          seed=33 Personalized-FL\n"}
+,{"stream_name":"stdout","time":252.113819542,"data":"MNIST          seed=33 HAFI-FL\n"}
+,{"stream_name":"stdout","time":260.770459558,"data":"MNIST          seed=33 HAFI-FL TopK\n"}
+,{"stream_name":"stdout","time":275.472833221,"data":"MNIST          seed=44 FedAvg\n"}
+,{"stream_name":"stdout","time":280.227047692,"data":"MNIST          seed=44 FedAvg TopK\n"}
+,{"stream_name":"stdout","time":290.050636761,"data":"MNIST          seed=44 FedProx\n"}
+,{"stream_name":"stdout","time":295.494869002,"data":"MNIST          seed=44 SCAFFOLD\n"}
+,{"stream_name":"stdout","time":301.004714518,"data":"MNIST          seed=44 Personalized-FL\n"}
+,{"stream_name":"stdout","time":314.271955692,"data":"MNIST          seed=44 HAFI-FL\n"}
+,{"stream_name":"stdout","time":323.030968774,"data":"MNIST          seed=44 HAFI-FL TopK\n"}
+,{"stream_name":"stdout","time":337.719192977,"data":"MNIST          seed=55 FedAvg\n"}
+,{"stream_name":"stdout","time":342.667073558,"data":"MNIST          seed=55 FedAvg TopK\n"}
+,{"stream_name":"stdout","time":352.436719752,"data":"MNIST          seed=55 FedProx\n"}
+,{"stream_name":"stdout","time":357.5269263,"data":"MNIST          seed=55 SCAFFOLD\n"}
+,{"stream_name":"stdout","time":362.968054368,"data":"MNIST          seed=55 Personalized-FL\n"}
+,{"stream_name":"stdout","time":375.594142725,"data":"MNIST          seed=55 HAFI-FL\n"}
+,{"stream_name":"stdout","time":384.198851506,"data":"MNIST          seed=55 HAFI-FL TopK\n"}
+,{"stream_name":"stdout","time":398.54009145,"data":"Fashion-MNIST  seed=11 FedAvg\n"}
+,{"stream_name":"stdout","time":403.481305901,"data":"Fashion-MNIST  seed=11 FedAvg TopK\n"}
+,{"stream_name":"stdout","time":408.903032752,"data":"Fashion-MNIST  seed=11 FedProx\n"}
+,{"stream_name":"stdout","time":414.317614192,"data":"Fashion-MNIST  seed=11 SCAFFOLD\n"}
+,{"stream_name":"stdout","time":419.683092158,"data":"Fashion-MNIST  seed=11 Personalized-FL\n"}
+,{"stream_name":"stdout","time":432.734400145,"data":"Fashion-MNIST  seed=11 HAFI-FL\n"}
+,{"stream_name":"stdout","time":441.608469921,"data":"Fashion-MNIST  seed=11 HAFI-FL TopK\n"}
+,{"stream_name":"stdout","time":451.879555698,"data":"Fashion-MNIST  seed=22 FedAvg\n"}
+,{"stream_name":"stdout","time":456.614049866,"data":"Fashion-MNIST  seed=22 FedAvg TopK\n"}
+,{"stream_name":"stdout","time":462.248380376,"data":"Fashion-MNIST  seed=22 FedProx\n"}
+,{"stream_name":"stdout","time":467.507721924,"data":"Fashion-MNIST  seed=22 SCAFFOLD\n"}
+,{"stream_name":"stdout","time":473.139156881,"data":"Fashion-MNIST  seed=22 Personalized-FL\n"}
+,{"stream_name":"stdout","time":486.082766975,"data":"Fashion-MNIST  seed=22 HAFI-FL\n"}
+,{"stream_name":"stdout","time":494.682200468,"data":"Fashion-MNIST  seed=22 HAFI-FL TopK\n"}
+,{"stream_name":"stdout","time":505.160361923,"data":"Fashion-MNIST  seed=33 FedAvg\n"}
+,{"stream_name":"stdout","time":509.940539711,"data":"Fashion-MNIST  seed=33 FedAvg TopK\n"}
+,{"stream_name":"stdout","time":515.401647715,"data":"Fashion-MNIST  seed=33 FedProx\n"}
+,{"stream_name":"stdout","time":520.624037814,"data":"Fashion-MNIST  seed=33 SCAFFOLD\n"}
+,{"stream_name":"stdout","time":526.078994095,"data":"Fashion-MNIST  seed=33 Personalized-FL\n"}
+,{"stream_name":"stdout","time":538.82193096,"data":"Fashion-MNIST  seed=33 HAFI-FL\n"}
+,{"stream_name":"stdout","time":547.651591121,"data":"Fashion-MNIST  seed=33 HAFI-FL TopK\n"}
+,{"stream_name":"stdout","time":558.068608982,"data":"Fashion-MNIST  seed=44 FedAvg\n"}
+,{"stream_name":"stdout","time":562.941539131,"data":"Fashion-MNIST  seed=44 FedAvg TopK\n"}
+,{"stream_name":"stdout","time":568.502935699,"data":"Fashion-MNIST  seed=44 FedProx\n"}
+,{"stream_name":"stdout","time":573.871041287,"data":"Fashion-MNIST  seed=44 SCAFFOLD\n"}
+,{"stream_name":"stdout","time":579.211866412,"data":"Fashion-MNIST  seed=44 Personalized-FL\n"}
+,{"stream_name":"stdout","time":592.200053091,"data":"Fashion-MNIST  seed=44 HAFI-FL\n"}
+,{"stream_name":"stdout","time":600.841020147,"data":"Fashion-MNIST  seed=44 HAFI-FL TopK\n"}
+,{"stream_name":"stdout","time":611.479352656,"data":"Fashion-MNIST  seed=55 FedAvg\n"}
+,{"stream_name":"stdout","time":616.217614861,"data":"Fashion-MNIST  seed=55 FedAvg TopK\n"}
+,{"stream_name":"stdout","time":621.588183918,"data":"Fashion-MNIST  seed=55 FedProx\n"}
+,{"stream_name":"stdout","time":626.750176611,"data":"Fashion-MNIST  seed=55 SCAFFOLD\n"}
+,{"stream_name":"stdout","time":632.211027353,"data":"Fashion-MNIST  seed=55 Personalized-FL\n"}
+,{"stream_name":"stdout","time":644.971977296,"data":"Fashion-MNIST  seed=55 HAFI-FL\n"}
+,{"stream_name":"stdout","time":653.681177462,"data":"Fashion-MNIST  seed=55 HAFI-FL TopK\n"}
+,{"stream_name":"stdout","time":3077.162038616,"data":"Heterogeneous HAFI-FL seed=11\n"}
+,{"stream_name":"stdout","time":3089.54563455,"data":"Heterogeneous HAFI-FL seed=33\n"}
+,{"stream_name":"stdout","time":3102.877190978,"data":"Heterogeneous HAFI-FL seed=55\n"}
+,{"stream_name":"stdout","time":3364.157920868,"data":"All internal correctness checks passed.\n"}
+,{"stream_name":"stderr","time":3373.600704354,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3373.600742871,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3373.772530279,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3373.772556887,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3374.633836884,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":3374.804167356,"data":"[NbConvertApp] Writing 1409325 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":3378.000807251,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3379.298335096,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":3379.298370059,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":3379.298718968,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":3379.298903746,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":3379.299211379,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":3379.299349875,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":3379.299547198,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":3379.299747195,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":3379.299928886,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":3379.300097548,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":3379.300278944,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":3379.300520772,"data":"[NbConvertApp] Writing 999555 bytes to __results__.html\n"}
 ]
