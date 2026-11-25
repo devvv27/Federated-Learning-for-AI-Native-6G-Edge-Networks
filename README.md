@@ -133,6 +133,8 @@ HAFI-FL works well, but it runs on **fixed rules**: always send 10% of each upda
 
 Writing a hand-made rule for every possible situation is not practical. Reinforcement learning lets the system **learn these decisions from experience** and adjust them round by round to the conditions it sees, which is exactly the "who trains, when and how" job of the AI control layer above. The RL experiments run on top of the **same simulator** described above.
 
+So far, three RL agents running together send **about half the data** of plain HAFI-FL on busy networks, with the same or higher accuracy. Full tables are in [`RL/README.md`](RL/README.md).
+
 ## What's in this repo
 
 | Folder | Contents |
