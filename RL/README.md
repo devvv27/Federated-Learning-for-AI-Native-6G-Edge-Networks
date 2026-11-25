@@ -51,11 +51,17 @@ Every agent was tested on three simulated networks, from easy to hard. In each r
 
 | Scenario | MNIST | Fashion-MNIST |
 |---|---|---|
-| **Nominal** | Accuracy: 90.7% → 90.7%<br>Data: 23.1 → 23.0 MB (0%) | Accuracy: 79.3% → 73.2%<br>Data: 23.1 → 16.4 MB (−29%) |
-| **Moderate** | Accuracy: 90.6% → 87.4%<br>Data: 23.1 → 17.8 MB (−23%) | Accuracy: 79.2% → 71.2%<br>Data: 23.1 → 15.5 MB (−33%) |
-| **Tight** | Accuracy: 89.1% → 85.6%<br>Data: 21.9 → 15.6 MB (−29%) | Accuracy: 71.0% → 66.6%<br>Data: 21.9 → 15.0 MB (−31%) |
+| **Nominal** | Accuracy: 90.7% → 90.7%<br>Data: 23.1 → 23.1 MB (0%) | Accuracy: 79.3% → 79.3%<br>Data: 23.1 → 23.1 MB (0%) |
+| **Moderate** | Accuracy: 90.6% → 90.6%<br>Data: 23.1 → 23.1 MB (0%) | Accuracy: 79.2% → 79.1%<br>Data: 23.1 → 23.1 MB (0%) |
+| **Tight** | Accuracy: 89.1% → 88.6%<br>Data: 21.9 → 20.8 MB (−5%) | Accuracy: 71.0% → 71.2%<br>Data: 21.9 → 20.3 MB (−7%) |
 
-**Result: ❌ does not work yet.** It saves data, but only by skipping too many clients (about 4–6 every round, even on a good network), so the model learns less and accuracy drops by 3–8 points. The likely cause is a flaw in how the agent is rewarded, which we plan to fix.
+**Result: ➖ safe, small savings.** The agent now keeps the same accuracy as plain HAFI-FL everywhere. On good and busy networks it learns that sending is almost always worth it, so it changes nothing. Only on the Tight network does it skip about 1 client per round, when that client would probably miss the deadline anyway, saving 5–7% of the data.
+
+**What we fixed (version 2).** The first version lost 3–8 points of accuracy because it skipped 4–6 clients every round, even on a good network. Two things in its reward caused this:
+- A delivered update was worth 0.5 × the client's reputation. Clients with unusual data have low reputation, so for them sending looked almost no better than skipping.
+- All rewards were positive while the agent's table of scores started at 0, so whichever choice it happened to try more often early on built up a higher score and kept being picked.
+
+Now a delivered update is worth the same for every client, skipping costs more the longer an update is held back, and the rewards are shifted so the agent keeps trying both choices. The old results are kept in `archive/adaptive_comm_v1_results/`.
 
 ## 4. All three agents together
 
@@ -63,11 +69,13 @@ Every agent was tested on three simulated networks, from easy to hard. In each r
 
 | Scenario | MNIST | Fashion-MNIST |
 |---|---|---|
-| **Nominal** | Accuracy: 90.7% → 89.6%<br>Data: 23.1 → 15.9 MB (−31%) | Accuracy: 79.3% → 67.6%<br>Data: 23.1 → 12.1 MB (−48%) |
-| **Moderate** | Accuracy: 90.6% → 90.1%<br>Data: 23.1 → 9.4 MB (**−59%**) | Accuracy: 79.2% → 76.2%<br>Data: 23.1 → 9.4 MB (**−59%**) |
-| **Tight** | Accuracy: 89.1% → 90.6%<br>Data: 21.9 → 7.2 MB (**−67%**) | Accuracy: 71.0% → 76.4%<br>Data: 21.9 → 7.3 MB (**−67%**) |
+| **Nominal** | Accuracy: 90.7% → 90.5%<br>Data: 23.1 → 20.4 MB (−11%) | Accuracy: 79.3% → 78.0%<br>Data: 23.1 → 21.7 MB (−6%) |
+| **Moderate** | Accuracy: 90.6% → 90.6%<br>Data: 23.1 → 11.3 MB (**−51%**) | Accuracy: 79.2% → 78.6%<br>Data: 23.1 → 12.0 MB (**−48%**) |
+| **Tight** | Accuracy: 89.1% → 90.9%<br>Data: 21.9 → 11.3 MB (**−48%**) | Accuracy: 71.0% → 77.2%<br>Data: 21.9 → 9.7 MB (**−56%**) |
 
-**Result: ⚠️ mixed.** On the Tight network it is the best result overall: **two-thirds less data and higher accuracy**. On the good network it loses accuracy (up to 11.7 points on Fashion-MNIST), mainly because the adaptive communication agent skips too many clients.
+**Result: ✅ works.** On busy networks the three agents together send **about half the data**, with the same accuracy on the Moderate network and **higher accuracy on the Tight network (+1.8 and +6.2 points)**. On a good network it saves a little data and stays within about 1 point of plain HAFI-FL.
+
+With the first version of the adaptive communication agent, this combination lost up to 11.6 points on a good network. Fixing that agent removed the loss.
 
 ## Summary
 
@@ -75,8 +83,8 @@ Every agent was tested on three simulated networks, from easy to hard. In each r
 |---|---|---|
 | Compression | ✅ | About half the data on busy networks, same or better accuracy |
 | Scheduling | ✅ | 6–26% less cloud traffic at about the same accuracy |
-| Adaptive communication | ❌ | Saves data but loses accuracy; needs a fix |
-| All three together | ⚠️ | 59–67% less data on busy networks; loses accuracy on a good network |
+| Adaptive communication | ➖ | Same accuracy as plain HAFI-FL; small savings (5–7%) only on the Tight network |
+| All three together | ✅ | About half the data on busy networks, same or better accuracy |
 
 ## Where the files are
 

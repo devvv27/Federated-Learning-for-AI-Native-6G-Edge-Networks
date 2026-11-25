@@ -93,6 +93,8 @@
   1.0
  ],
  "tau_max": 4,
+ "com_skip_cost": 0.25,
+ "com_reward_version": 2,
  "lambda": 0.3,
  "gamma": 0.9,
  "alpha": 0.15,
