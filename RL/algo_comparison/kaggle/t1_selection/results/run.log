@@ -1,0 +1,110 @@
+[{"stream_name":"stderr","time":8.381858671,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":8.381911354,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":9.557129309,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.557160758,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.557167956,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.557172634,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.32250893,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.322569876,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.322576837,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.322581576,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.812234524,"data":"hafi_rl package written: 9 files\n"}
+,{"stream_name":"stdout","time":15.551394069,"data":"Phase 0 infrastructure defined: persistent links, Observation, SeedSequence, aggregate_round, LOO CE reward.\n"}
+,{"stream_name":"stdout","time":15.551464092,"data":"Selector suite defined: LinUCBSelector, ThompsonLinearSelector, RandomSelector, PowerOfChoiceSelector, OortSelector, FedCSSelector, UCB1NoContextSelector, LinUCBShuffledSelector, OracleSelector (reference only).\n"}
+,{"stream_name":"stdout","time":22.398424881,"data":"[13:42:19] track=T1 mode=full rounds=40 cpus=4 data={'MNIST': '/kaggle/input/datasets/hojjatk/mnist-dataset', 'Fashion-MNIST': '/kaggle/input/datasets/zalando-research/fashionmnist'}\n"}
+,{"stream_name":"stdout","time":22.434169696,"data":"[13:42:19] == T1 (client selection): 6 cells, learners ['DQN', 'DDQN', 'PPO', 'MAPPO', 'TabQ', 'TabQ-g0'] x 2 configs, 16 training episodes each\n"}
+,{"stream_name":"stdout","time":395.28913327,"data":"[13:48:32]   T1 train: 1/72 (6.2 min, ~441 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":397.00239214,"data":"[13:48:34]   T1 train: 3/72 (6.2 min, ~144 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":773.829624235,"data":"[13:54:51]   T1 train: 6/72 (12.5 min, ~138 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":1143.033681371,"data":"[14:01:00]   T1 train: 9/72 (18.7 min, ~131 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":1149.524368659,"data":"[14:01:06]   T1 train: 12/72 (18.8 min, ~94 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":1463.347396694,"data":"[14:06:20]   T1 train: 15/72 (24.0 min, ~91 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":1778.877459306,"data":"[14:11:36]   T1 train: 18/72 (29.3 min, ~88 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":2093.683210201,"data":"[14:16:50]   T1 train: 21/72 (34.5 min, ~84 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":2102.66636002,"data":"[14:16:59]   T1 train: 24/72 (34.7 min, ~69 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":2457.311730973,"data":"[14:22:54]   T1 train: 27/72 (40.6 min, ~68 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":2814.632476215,"data":"[14:28:51]   T1 train: 30/72 (46.5 min, ~65 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":3174.898957304,"data":"[14:34:52]   T1 train: 33/72 (52.5 min, ~62 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":3190.265287528,"data":"[14:35:07]   T1 train: 36/72 (52.8 min, ~53 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":3496.491207617,"data":"[14:40:13]   T1 train: 39/72 (57.9 min, ~49 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":3794.370139404,"data":"[14:45:11]   T1 train: 42/72 (62.9 min, ~45 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":4097.703640549,"data":"[14:50:14]   T1 train: 45/72 (67.9 min, ~41 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":4122.606488449,"data":"[14:50:39]   T1 train: 48/72 (68.3 min, ~34 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":4447.365817548,"data":"[14:56:04]   T1 train: 51/72 (73.7 min, ~30 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":4750.857835519,"data":"[15:01:08]   T1 train: 54/72 (78.8 min, ~26 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":5067.825741817,"data":"[15:06:25]   T1 train: 57/72 (84.1 min, ~22 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":5095.877498466,"data":"[15:06:53]   T1 train: 60/72 (84.6 min, ~17 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":5366.857870864,"data":"[15:11:24]   T1 train: 63/72 (89.1 min, ~13 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":5607.179246079,"data":"[15:15:24]   T1 train: 66/72 (93.1 min, ~8 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":5870.671516995,"data":"[15:19:47]   T1 train: 69/72 (97.5 min, ~4 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":5893.724919079,"data":"[15:20:10]   T1 train: 72/72 (97.9 min, ~0 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":5925.963690212,"data":"[15:20:43]   T1 validation: 1/570 (0.5 min, ~305 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":6121.616765699,"data":"[15:23:58]   T1 validation: 28/570 (3.8 min, ~73 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":6332.783432117,"data":"[15:27:30]   T1 validation: 56/570 (7.3 min, ~67 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":6545.359785019,"data":"[15:31:02]   T1 validation: 84/570 (10.9 min, ~63 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":6762.909139347,"data":"[15:34:40]   T1 validation: 112/570 (14.5 min, ~59 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":6952.393527595,"data":"[15:37:49]   T1 validation: 140/570 (17.6 min, ~54 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":7152.920604752,"data":"[15:41:10]   T1 validation: 168/570 (21.0 min, ~50 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":7328.218431541,"data":"[15:44:05]   T1 validation: 196/570 (23.9 min, ~46 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":7483.685125317,"data":"[15:46:40]   T1 validation: 224/570 (26.5 min, ~41 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":7648.621765775,"data":"[15:49:25]   T1 validation: 252/570 (29.2 min, ~37 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":7796.361357984,"data":"[15:51:53]   T1 validation: 280/570 (31.7 min, ~33 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":7930.343814061,"data":"[15:54:07]   T1 validation: 308/570 (33.9 min, ~29 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":8071.66251776,"data":"[15:56:28]   T1 validation: 336/570 (36.3 min, ~25 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":8229.453145506,"data":"[15:59:06]   T1 validation: 364/570 (38.9 min, ~22 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":8385.395650786,"data":"[16:01:42]   T1 validation: 392/570 (41.5 min, ~19 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":8513.173673842,"data":"[16:03:50]   T1 validation: 420/570 (43.7 min, ~16 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":8649.272199378,"data":"[16:06:06]   T1 validation: 448/570 (45.9 min, ~13 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":8793.277977708,"data":"[16:08:30]   T1 validation: 476/570 (48.3 min, ~10 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":8939.969471161,"data":"[16:10:57]   T1 validation: 504/570 (50.8 min, ~7 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":9066.0214014,"data":"[16:13:03]   T1 validation: 532/570 (52.9 min, ~4 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":9184.281290778,"data":"[16:15:01]   T1 validation: 560/570 (54.8 min, ~1 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":9226.659963292,"data":"[16:15:43]   T1 validation: 570/570 (55.5 min, ~0 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":9226.855199237,"data":"[16:15:44]   T1 validation winner: MAPPO (ties: ['LinUCB', 'Random-k (baseline)', 'Oort', 'TabQ', 'DDQN', 'DQN', 'PPO']); best RL candidate within margin: MAPPO\n"}
+,{"stream_name":"stdout","time":9260.362888875,"data":"[16:16:17]   T1 held-out: 1/840 (0.6 min, ~468 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":9597.62934153,"data":"[16:21:54]   T1 held-out: 42/840 (6.2 min, ~117 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":9888.788257739,"data":"[16:26:46]   T1 held-out: 84/840 (11.0 min, ~99 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":10215.043570064,"data":"[16:32:12]   T1 held-out: 126/840 (16.5 min, ~93 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":10466.910763903,"data":"[16:36:24]   T1 held-out: 168/840 (20.7 min, ~83 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":10826.198093381,"data":"[16:42:23]   T1 held-out: 210/840 (26.7 min, ~80 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":11106.073451038,"data":"[16:47:03]   T1 held-out: 252/840 (31.3 min, ~73 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":11420.562573222,"data":"[16:52:17]   T1 held-out: 294/840 (36.6 min, ~68 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":11665.463916433,"data":"[16:56:22]   T1 held-out: 336/840 (40.6 min, ~61 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":11981.475429306,"data":"[17:01:38]   T1 held-out: 378/840 (45.9 min, ~56 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":12220.627841925,"data":"[17:05:37]   T1 held-out: 420/840 (49.9 min, ~50 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":12491.937696939,"data":"[17:10:09]   T1 held-out: 462/840 (54.4 min, ~45 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":12689.205374149,"data":"[17:13:26]   T1 held-out: 504/840 (57.7 min, ~38 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":12946.598061689,"data":"[17:17:43]   T1 held-out: 546/840 (62.0 min, ~33 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":13162.103671979,"data":"[17:21:19]   T1 held-out: 588/840 (65.6 min, ~28 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":13403.317428845,"data":"[17:25:20]   T1 held-out: 630/840 (69.6 min, ~23 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":13641.246574688,"data":"[17:29:18]   T1 held-out: 672/840 (73.6 min, ~18 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":13853.291465777,"data":"[17:32:50]   T1 held-out: 714/840 (77.1 min, ~14 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":14078.828129995,"data":"[17:36:36]   T1 held-out: 756/840 (80.9 min, ~9 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":14286.004206784,"data":"[17:40:03]   T1 held-out: 798/840 (84.3 min, ~4 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":14473.809597745,"data":"[17:43:11]   T1 held-out: 840/840 (87.4 min, ~0 min left, 0 errors)\n"}
+,{"stream_name":"stdout","time":14500.559195464,"data":"Phase 0 infrastructure defined: persistent links, Observation, SeedSequence, aggregate_round, LOO CE reward.\n"}
+,{"stream_name":"stdout","time":14500.559249804,"data":"Selector suite defined: LinUCBSelector, ThompsonLinearSelector, RandomSelector, PowerOfChoiceSelector, OortSelector, FedCSSelector, UCB1NoContextSelector, LinUCBShuffledSelector, OracleSelector (reference only).\n"}
+,{"stream_name":"stdout","time":14500.559278413,"data":"Phase 0 infrastructure defined: persistent links, Observation, SeedSequence, aggregate_round, LOO CE reward.\n"}
+,{"stream_name":"stdout","time":14500.559283422,"data":"Selector suite defined: LinUCBSelector, ThompsonLinearSelector, RandomSelector, PowerOfChoiceSelector, OortSelector, FedCSSelector, UCB1NoContextSelector, LinUCBShuffledSelector, OracleSelector (reference only).\n"}
+,{"stream_name":"stdout","time":14500.559288778,"data":"Phase 0 infrastructure defined: persistent links, Observation, SeedSequence, aggregate_round, LOO CE reward.\n"}
+,{"stream_name":"stdout","time":14500.559293605,"data":"Selector suite defined: LinUCBSelector, ThompsonLinearSelector, RandomSelector, PowerOfChoiceSelector, OortSelector, FedCSSelector, UCB1NoContextSelector, LinUCBShuffledSelector, OracleSelector (reference only).\n"}
+,{"stream_name":"stdout","time":14500.559298738,"data":"Phase 0 infrastructure defined: persistent links, Observation, SeedSequence, aggregate_round, LOO CE reward.\n"}
+,{"stream_name":"stdout","time":14500.559303558,"data":"Selector suite defined: LinUCBSelector, ThompsonLinearSelector, RandomSelector, PowerOfChoiceSelector, OortSelector, FedCSSelector, UCB1NoContextSelector, LinUCBShuffledSelector, OracleSelector (reference only).\n"}
+,{"stream_name":"stdout","time":14500.76225192,"data":"Phase 0 infrastructure defined: persistent links, Observation, SeedSequence, aggregate_round, LOO CE reward.\n"}
+,{"stream_name":"stdout","time":14500.762302157,"data":"Selector suite defined: LinUCBSelector, ThompsonLinearSelector, RandomSelector, PowerOfChoiceSelector, OortSelector, FedCSSelector, UCB1NoContextSelector, LinUCBShuffledSelector, OracleSelector (reference only).\n"}
+,{"stream_name":"stdout","time":14500.762309779,"data":"Phase 0 infrastructure defined: persistent links, Observation, SeedSequence, aggregate_round, LOO CE reward.\n"}
+,{"stream_name":"stdout","time":14500.762314651,"data":"Selector suite defined: LinUCBSelector, ThompsonLinearSelector, RandomSelector, PowerOfChoiceSelector, OortSelector, FedCSSelector, UCB1NoContextSelector, LinUCBShuffledSelector, OracleSelector (reference only).\n"}
+,{"stream_name":"stdout","time":14500.762320379,"data":"Phase 0 infrastructure defined: persistent links, Observation, SeedSequence, aggregate_round, LOO CE reward.\n"}
+,{"stream_name":"stdout","time":14500.762324756,"data":"Selector suite defined: LinUCBSelector, ThompsonLinearSelector, RandomSelector, PowerOfChoiceSelector, OortSelector, FedCSSelector, UCB1NoContextSelector, LinUCBShuffledSelector, OracleSelector (reference only).\n"}
+,{"stream_name":"stdout","time":14500.762329496,"data":"Phase 0 infrastructure defined: persistent links, Observation, SeedSequence, aggregate_round, LOO CE reward.\n"}
+,{"stream_name":"stdout","time":14500.762334234,"data":"Selector suite defined: LinUCBSelector, ThompsonLinearSelector, RandomSelector, PowerOfChoiceSelector, OortSelector, FedCSSelector, UCB1NoContextSelector, LinUCBShuffledSelector, OracleSelector (reference only).\n"}
+,{"stream_name":"stdout","time":14501.120671164,"data":"[17:43:38] done in 241.4 min\n"}
+,{"stream_name":"stderr","time":14506.952654277,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":14506.952703157,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":14507.176637587,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":14507.176711623,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":14508.144881106,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":14508.246220894,"data":"[NbConvertApp] Writing 231569 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":14511.499559597,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":14512.230931371,"data":"[NbConvertApp] Writing 665738 bytes to __results__.html\n"}
+]

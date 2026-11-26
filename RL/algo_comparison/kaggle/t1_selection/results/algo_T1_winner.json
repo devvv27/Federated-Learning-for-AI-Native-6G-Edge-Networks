@@ -1,0 +1,30 @@
+{
+ "track": "T1",
+ "name": "client selection",
+ "baseline": "Random-k (baseline)",
+ "winner": "MAPPO",
+ "ties": [
+  "LinUCB",
+  "Random-k (baseline)",
+  "Oort",
+  "TabQ",
+  "DDQN",
+  "DQN",
+  "PPO"
+ ],
+ "winner_config": {
+  "lr": 0.001
+ },
+ "winner_config_index": 0,
+ "chosen_configs": {
+  "DQN": 0,
+  "DDQN": 1,
+  "PPO": 0,
+  "MAPPO": 0,
+  "TabQ": 1,
+  "TabQ-g0": 0
+ },
+ "best_rl_candidate_within_margin": "MAPPO",
+ "rule": "validation seeds [151, 152, 153, 154, 155]; equal weight per (scenario, dataset); eligible if accuracy >= baseline - 1.0 pp; lowest total communication; ties within 1% broken by higher validation accuracy",
+ "failures": []
+}
