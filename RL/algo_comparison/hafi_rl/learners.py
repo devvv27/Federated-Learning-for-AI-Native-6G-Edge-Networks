@@ -62,6 +62,9 @@ class _Base:
     def __init__(self, seed):
         self.rng = np.random.default_rng(seed); self.learning = False; self.eps = 0.0
         self.updates = 0; self.env_steps = 0
+        self.ctx = None   # v2: scenario context appended to every observation (pooled policies); None in v1
+    def _aug(self, x):
+        return x if self.ctx is None else np.concatenate([x, self.ctx])
     def end_round(self, info): pass
 
 
@@ -82,7 +85,7 @@ class DQNAgent(_Base):
     def _greedy(self, x, mask):
         q = self.net.forward(x[None])[0]; return int(np.argmax(np.where(mask, q, -np.inf)))
     def act(self, ent, obs):
-        x = self.featurize(obs); mask = self.mask_fn(obs)
+        x = self._aug(self.featurize(obs)); mask = self.mask_fn(obs)
         if self.learning and ent in self.pending:
             px, pa, pr = self.pending.pop(ent); self._push((px, pa, pr, x, mask, 0.0))
         if self.learning and self.rng.random() < self.eps: a = int(self.rng.choice(np.flatnonzero(mask)))
@@ -140,7 +143,7 @@ class PPOAgent(_Base):
         self.traj = {}; self.round_steps = []; self.prev = {'progress': 0.0, 'val_loss': 0.0, 'delivered_rate': 1.0}
         self.last = {}
     def act(self, ent, obs):
-        x = self.featurize(obs); mask = self.mask_fn(obs)
+        x = self._aug(self.featurize(obs)); mask = self.mask_fn(obs)
         p = _masked_softmax(self.pi.forward(x[None])[0], mask)
         a = int(self.rng.choice(len(p), p=p)) if self.learning else int(np.argmax(np.where(mask, p, -1.0)))
         self.env_steps += 1
@@ -327,3 +330,39 @@ class PPOSelect(_Base):
                 self.opt_pi.step(self.pi.params(), self.pi.backward(gS[:, None]))
                 vpred = self.vf.forward(Z[b])[:, 0]; gv = (self.vf_coef * 2.0 * (vpred - ret[b]) / len(b))[:, None]
                 self.opt_vf.step(self.vf.params(), self.vf.backward(gv)); self.updates += 1
+
+
+# ------------------------------------------------------------------------------------------------ v2: bandit for selection
+class LinTSSelect(_Base):
+    """Contextual combinatorial bandit for client selection (v2, Track 1): Thompson sampling on a shared Bayesian
+    linear model of a selected client's reward, r ~ theta . phi(x), with phi = [x, x^2] (x = client context + this
+    round's noisy CSI estimate + scenario context). Each edge samples one theta and takes the top-k scores; only selected
+    clients are observed (bandit feedback). Learns across training episodes; frozen evaluation uses the posterior mean.
+    gamma = 0 by construction: no bootstrapping across rounds."""
+    wants_csi = True
+    def __init__(self, v=0.2, lam=1.0, seed=0):
+        super().__init__(seed); self.v = v; self.lam = lam; self.A = None; self.b = None; self.mu = None; self.L = None; self.cur = {}
+    def _phi(self, vecs):
+        X = np.asarray(vecs, float)
+        if self.ctx is not None: X = np.column_stack([X, np.tile(self.ctx, (len(X), 1))])
+        return np.column_stack([X, X ** 2])
+    def _refresh(self):
+        self.mu = np.linalg.solve(self.A, self.b)
+        self.L = np.linalg.cholesky(np.linalg.inv(self.A) + 1e-12 * np.eye(len(self.b)))
+    def select(self, edge, cids, vecs, k):
+        P = self._phi(vecs)
+        if self.A is None:
+            d = P.shape[1]; self.A = self.lam * np.eye(d); self.b = np.zeros(d); self._refresh()
+        theta = self.mu + self.v * (self.L @ self.rng.standard_normal(len(self.mu))) if self.learning else self.mu
+        idx = list(np.argsort(-(P @ theta), kind='stable')[:k]); self.env_steps += 1
+        for i in idx: self.cur[cids[i]] = P[i]
+        return [cids[i] for i in idx]
+    def reward(self, cid, r):
+        if cid in self.cur:
+            phi = self.cur.pop(cid)
+            if self.learning: self.A += np.outer(phi, phi); self.b += float(r) * phi; self.updates += 1
+    def end_round(self, info):
+        if self.learning and self.A is not None: self._refresh()
+        self.cur = {}
+    def end_episode(self):
+        self.cur = {}

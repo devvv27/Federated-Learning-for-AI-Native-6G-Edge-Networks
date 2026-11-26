@@ -1,0 +1,22 @@
+{
+ "track": "T4",
+ "name": "edge sync/hold",
+ "baseline": "Always sync (baseline)",
+ "winner": "DDQN",
+ "ties": [],
+ "winner_config": {
+  "lr": 0.0003
+ },
+ "winner_config_index": 1,
+ "chosen_configs": {
+  "DQN": 1,
+  "DDQN": 1,
+  "PPO": 0,
+  "MAPPO": 0,
+  "TabQ": 0,
+  "TabQ-g0": 0
+ },
+ "best_rl_candidate_within_margin": "DDQN",
+ "rule": "validation seeds [151, 152, 153, 154, 155]; equal weight per (scenario, dataset); eligible if accuracy >= baseline - 1.0 pp; lowest total communication; ties within 1% broken by higher validation accuracy",
+ "failures": []
+}

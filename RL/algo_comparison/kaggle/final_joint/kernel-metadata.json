@@ -1,0 +1,20 @@
+{
+  "id": "saranjpalani/hafi-fl-rl-final-joint",
+  "title": "HAFI-FL RL Final Joint",
+  "code_file": "final_joint.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "hojjatk/mnist-dataset",
+    "zalando-research/fashionmnist",
+    "shayanfazeli/heartbeat",
+    "amananandrai/ag-news-classification-dataset"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

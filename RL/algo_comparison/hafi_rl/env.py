@@ -110,7 +110,13 @@ def run_hafi_comm(dataset_name, Xtr, ytr, Xte, yte, seed, cfg_overrides=None, ac
 
     for rnd in range(R):
         raw_active = schedule[rnd]['active']; nt = net[rnd]; progress = rnd / max(R - 1, 1)
-        # ---- 0. client selection (decided before the round's CSI estimates are drawn; uses only past measurements) ----
+        noise = lambda: float(np.exp(csi_rng.normal(0.0, RLC_CSI_NOISE)))
+        # With a selector, client CSI estimates are drawn for every available client *before* selection (selection
+        # consumes no CSI randomness, so the draw order is unchanged): the noise a client sees does not depend on who
+        # was picked (paired streams), and selectors that ask for it (`wants_csi`) can use this round's noisy estimate.
+        if sel is not None:
+            est_lat = {cid: nt['client_latency'][cid] * noise() for cid in raw_active}; est_bw = {cid: nt['client_bandwidth'][cid] / noise() for cid in raw_active}
+        # ---- 0. client selection (past measurements; plus this round's noisy CSI estimate for `wants_csi` selectors) ----
         sel_choice = {}
         if sel is None:
             active = raw_active
@@ -128,6 +134,9 @@ def run_hafi_comm(dataset_name, Xtr, ytr, Xte, yte, seed, cfg_overrides=None, ac
                 if not cands: continue
                 k = len(cands) if sel_k is None else min(int(sel_k), len(cands))
                 vecs = np.stack([_normalise_vec(_obs_to_vec(o, deadline)) for o in cands])
+                if getattr(sel, 'wants_csi', False):   # predicted access time from this round's noisy CSI, / deadline
+                    pc = [(est_lat[o.cid] + bits_of[RLC_DEFAULT_FRACTION] / max(est_bw[o.cid] * 1e6, 1.0) * 1000.0) / deadline for o in cands]
+                    vecs = np.column_stack([vecs, np.clip(pc, 0.0, 3.0) / 3.0])
                 chosen = list(sel.select(e, [o.cid for o in cands], vecs, k))
                 if len(chosen) != k or len(set(chosen)) != k or not set(chosen) <= {o.cid for o in cands}:
                     raise ValueError(f'selection violated the limit: edge {e} k={k} chosen={chosen}')
@@ -136,11 +145,8 @@ def run_hafi_comm(dataset_name, Xtr, ytr, Xte, yte, seed, cfg_overrides=None, ac
             active = [c for c in raw_active if c in picked]
         for c in active: selected_count[c] += 1
         # Channel-state estimates (noisy) used by every policy; the realised trace decides delivery.
-        noise = lambda: float(np.exp(csi_rng.normal(0.0, RLC_CSI_NOISE)))
-        # Without a selector this is the original draw order. With one, estimates are drawn for every available
-        # client, so the CSI noise a client sees does not depend on which clients a policy picked (paired streams).
-        csi_for = active if sel is None else raw_active
-        est_lat = {cid: nt['client_latency'][cid] * noise() for cid in csi_for}; est_bw = {cid: nt['client_bandwidth'][cid] / noise() for cid in csi_for}
+        if sel is None:   # the original draw order
+            est_lat = {cid: nt['client_latency'][cid] * noise() for cid in active}; est_bw = {cid: nt['client_bandwidth'][cid] / noise() for cid in active}
         est_elat = {e: nt['edge_latency'][e] * noise() for e in range(E)}; est_ebw = {e: nt['edge_bandwidth'][e] / noise() for e in range(E)}
         members = {e: [cid for cid in active if edges[cid] == e] for e in range(E)}
 

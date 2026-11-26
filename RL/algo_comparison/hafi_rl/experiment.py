@@ -280,8 +280,8 @@ def run_track(track, out, pool, smoke, log):
     report_track(track, test, compute, chosen_cfg, out, log)
     return win
 
-def report_track(track, test, compute, chosen_cfg, out, log):
-    base = TRACKS[track]['baseline']
+def report_track(track, test, compute, chosen_cfg, out, log, tag=None):
+    base = TRACKS[track]['baseline']; tag = tag or f'algo_{track}'
     summ = test.groupby(['scenario', 'dataset', 'method', 'role']).agg(
         n=('seed', 'count'), test_acc_mean=('final_test_accuracy', 'mean'), test_acc_std=('final_test_accuracy', 'std'),
         total_Mbit=('total_bits', lambda x: x.mean() / 1e6), cloud_Mbit=('cloud_facing_bits', lambda x: x.mean() / 1e6),
@@ -289,10 +289,10 @@ def report_track(track, test, compute, chosen_cfg, out, log):
         delivered_rate=('mean_delivered_rate', 'mean'), jain_delivered=('jain_delivered', 'mean'), mean_fraction=('mean_fraction', 'mean'),
         skipped_per_round=('skipped_per_round', 'mean'), held_per_round=('held_per_round', 'mean'), selected_per_round=('selected_per_round', 'mean'),
         eval_time_s=('eval_time_s', 'mean')).reset_index()
-    summ.to_csv(os.path.join(out, f'algo_{track}_heldout_summary.csv'), index=False)
-    pt = A.paired_table(test, base); pt.to_csv(os.path.join(out, f'algo_{track}_paired_vs_baseline.csv'), index=False)
+    summ.to_csv(os.path.join(out, f'{tag}_heldout_summary.csv'), index=False)
+    pt = A.paired_table(test, base); pt.to_csv(os.path.join(out, f'{tag}_paired_vs_baseline.csv'), index=False)
     rel = A.pareto(A.cell_relative(test, base, 'final_test_accuracy')); rel['role'] = rel.method.map(dict(zip(test.method, test.role)))
-    rel.to_csv(os.path.join(out, f'algo_{track}_heldout_relative.csv'), index=False)
+    rel.to_csv(os.path.join(out, f'{tag}_heldout_relative.csv'), index=False)
     # candidates head-to-head (aggregate, Holm within the family of 6 pairs)
     rows = []
     for i, a in enumerate(CANDIDATES):
@@ -306,10 +306,10 @@ def report_track(track, test, compute, chosen_cfg, out, log):
     h2h = pd.DataFrame(rows)
     if len(h2h):
         for m_, idx in h2h.groupby('metric').groups.items(): h2h.loc[idx, 'p_holm'] = A.holm(h2h.loc[idx, 'p_t'].fillna(1).values)
-    h2h.to_csv(os.path.join(out, f'algo_{track}_candidates_head_to_head.csv'), index=False)
+    h2h.to_csv(os.path.join(out, f'{tag}_candidates_head_to_head.csv'), index=False)
     if len(compute):
         comp = compute.copy(); comp['chosen'] = [chosen_cfg.get(m) == c for m, c in zip(comp.method, comp.config)]
-        comp.to_csv(os.path.join(out, f'algo_{track}_compute.csv'), index=False)
+        comp.to_csv(os.path.join(out, f'{tag}_compute.csv'), index=False)
     # exact reproduction of the existing deterministic policies (only meaningful with the real datasets)
     ref = pd.read_csv(os.path.join(os.path.dirname(__file__), 'reference', 'existing_deterministic_per_seed.csv'))
     rr = []
@@ -323,11 +323,12 @@ def report_track(track, test, compute, chosen_cfg, out, log):
                            'acc_new': r.final_test_accuracy, 'acc_old': r.final_accuracy, 'bits_new': r.total_bits, 'bits_old': r.total_bits_old,
                            'cloud_new': r.cloud_facing_bits, 'cloud_old': r.cloud_facing_bits_old,
                            'match': bool(abs(r.final_test_accuracy - r.final_accuracy) < 1e-9 and r.total_bits == r.total_bits_old and r.cloud_facing_bits == r.cloud_facing_bits_old)})
-    rr = pd.DataFrame(rr); rr.to_csv(os.path.join(out, f'algo_{track}_reproduction_check.csv'), index=False)
-    if len(rr): log(f'  {track} reproduction of existing deterministic results: {int(rr.match.sum())}/{len(rr)} per-seed rows match exactly')
-    plot_track(track, test, rel, out)
+    rr = pd.DataFrame(rr); rr.to_csv(os.path.join(out, f'{tag}_reproduction_check.csv'), index=False)
+    if len(rr): log(f'  {tag} reproduction of existing deterministic results: {int(rr.match.sum())}/{len(rr)} per-seed rows match exactly')
+    plot_track(track, test, rel, out, tag)
 
-def plot_track(track, test, rel, out):
+def plot_track(track, test, rel, out, tag=None):
+    tag = tag or f'algo_{track}'
     try:
         import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
     except Exception: return
@@ -340,7 +341,7 @@ def plot_track(track, test, rel, out):
     ax.axhline(-A.WINNER_MARGIN_PP, ls='--', lw=0.8, c='grey'); ax.axhline(0, lw=0.6, c='k'); ax.axvline(0, lw=0.6, c='k')
     ax.set_xlabel('total communication vs baseline (%)'); ax.set_ylabel('test accuracy vs baseline (pp)')
     ax.set_title(f'{track} {TRACKS[track]["name"]}: held-out seeds, mean over 6 cells'); fig.tight_layout()
-    fig.savefig(os.path.join(pdir, f'algo_{track}_pareto.png'), dpi=130); plt.close(fig)
+    fig.savefig(os.path.join(pdir, f'{tag}_pareto.png'), dpi=130); plt.close(fig)
 
 # ------------------------------------------------------------------------------------------------------- combination
 def run_combination(out, pool, policy_roots, smoke, log):

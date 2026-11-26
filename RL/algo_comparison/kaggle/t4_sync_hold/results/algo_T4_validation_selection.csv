@@ -1,0 +1,10 @@
+method,acc_delta_pp,comm_ratio,cloud_ratio,worst_cell_acc_delta_pp,n_cells,policy,within_margin,pareto_optimal,role,winner,tied_with_winner
+Periodic tau=4,-11.649999999999999,0.856225944205485,0.26618805070109186,-43.75,6,Periodic tau=4,False,True,heuristic,False,False
+Periodic tau=2,-7.218333333333334,0.9060001782870444,0.5221046417454602,-31.090000000000007,6,Periodic tau=2,False,True,heuristic,False,False
+TabQ,-3.666666666666666,0.9497772516403463,0.7407048730033274,-11.529999999999996,6,TabQ,False,True,tabular baseline,False,False
+DDQN,0.13333333333332975,0.9814423922603343,0.9120833333333334,-0.44000000000000705,6,DDQN,True,True,candidate,True,False
+TabQ-g0,-1.3266666666666629,0.9823874401837247,0.9064284259340574,-8.009999999999994,6,TabQ-g0,False,False,tabular baseline,False,False
+DQN,-0.06500000000000394,0.9936235708003518,0.9697916666666666,-0.23000000000001908,6,DQN,True,False,candidate,False,False
+PPO,0.01666666666666668,0.9994722955145119,0.9974999999999999,0.0,6,PPO,True,False,candidate,False,False
+MAPPO,0.0,1.0,1.0,0.0,6,MAPPO,True,False,candidate,False,False
+Always sync (baseline),0.0,1.0,1.0,0.0,6,Always sync (baseline),True,False,baseline,False,False

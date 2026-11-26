@@ -1,0 +1,9 @@
+method,acc_delta_pp,comm_ratio,cloud_ratio,worst_cell_acc_delta_pp,n_cells,policy,within_margin,pareto_optimal,role,winner,tied_with_winner
+Skip if late,-0.9116666666666662,0.8855255029048846,1.0560029163373439,-4.059999999999997,6,Skip if late,True,True,heuristic,True,False
+TabQ-g0,0.08500000000000174,0.9258645860563209,1.046528204677849,-1.1599999999999944,6,TabQ-g0,True,True,tabular baseline,False,False
+TabQ,-0.19166666666666407,0.9553642789946326,1.033453353239074,-1.8899999999999917,6,TabQ,True,False,tabular baseline,False,False
+DQN,0.21000000000000094,0.9760327395068126,1.0294502502854133,-0.539999999999996,6,DQN,True,True,candidate,False,False
+DDQN,0.1866666666666683,0.9856391265986383,1.017962979225823,-0.05999999999999339,6,DDQN,True,False,candidate,False,False
+MAPPO,0.5550000000000018,0.9915623648289403,1.011379936184538,0.0,6,MAPPO,True,True,candidate,False,False
+Always send (baseline),0.0,1.0,1.0,0.0,6,Always send (baseline),True,False,baseline,False,False
+PPO,0.0,1.0,1.0,0.0,6,PPO,True,False,candidate,False,False

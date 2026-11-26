@@ -1,0 +1,449 @@
+level,scenario,dataset,method,versus,metric,unit,n,mean,ci_lo,ci_hi,p_t,p_wilcoxon,p_holm
+cell,Moderate,Fashion-MNIST,DDQN,Always sync (baseline),final_test_accuracy,pp,10,-0.8166666666666685,-1.7799175579233415,0.14658422459000453,0.08734843314922605,0.01953125,1.0
+cell,Moderate,MNIST,DDQN,Always sync (baseline),final_test_accuracy,pp,10,0.2833333333333329,0.19828163149217598,0.3683850351744898,3.5563267455933416e-05,0.001953125,0.001707036837884804
+cell,Nominal,Fashion-MNIST,DDQN,Always sync (baseline),final_test_accuracy,pp,10,0.376666666666668,-0.8129450782504783,1.5662784115838144,0.4919927465390145,0.10546875,1.0
+cell,Nominal,MNIST,DDQN,Always sync (baseline),final_test_accuracy,pp,10,-0.06000000000000085,-0.1243772149260172,0.004377214926015498,0.06424208798950906,0.125,1.0
+cell,Tight,Fashion-MNIST,DDQN,Always sync (baseline),final_test_accuracy,pp,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,DDQN,Always sync (baseline),final_test_accuracy,pp,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DDQN,Always sync (baseline),final_test_accuracy,pp,10,-0.03611111111111141,-0.38524979214642985,0.313027569924207,0.8202414892171739,0.181640625,1.0
+cell,Moderate,Fashion-MNIST,DDQN,Always sync (baseline),total_bits,pct,10,-0.8576439258162306,-1.1839953307526228,-0.5312925208798385,0.0002167000623684494,0.001953125,0.004984101434474336
+cell,Moderate,MNIST,DDQN,Always sync (baseline),total_bits,pct,10,-1.466578457740121,-1.6056954907022543,-1.327461424777988,1.9140009415802316e-09,0.001953125,5.3592026364246484e-08
+cell,Nominal,Fashion-MNIST,DDQN,Always sync (baseline),total_bits,pct,10,-8.651505480195285,-8.963979286846275,-8.339031673544294,3.4008834172079557e-13,0.001953125,1.224318030194864e-11
+cell,Nominal,MNIST,DDQN,Always sync (baseline),total_bits,pct,10,-0.066157443715259,-0.13327748517175653,0.0009625977412385106,0.05272134920812681,0.125,1.0
+cell,Tight,Fashion-MNIST,DDQN,Always sync (baseline),total_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,DDQN,Always sync (baseline),total_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DDQN,Always sync (baseline),total_bits,pct,10,-1.8403142179111491,-1.9149305860423853,-1.765697849779913,9.605402837131848e-13,0.001953125,4.8027014185659236e-12
+cell,Moderate,Fashion-MNIST,DDQN,Always sync (baseline),cloud_facing_bits,pct,10,-4.064858490566038,-5.616971845049976,-2.5127451360820987,0.00022225394941764964,0.001953125,0.005111840836605942
+cell,Moderate,MNIST,DDQN,Always sync (baseline),cloud_facing_bits,pct,10,-6.941823899371068,-7.589567201863275,-6.29408059687886,1.6539696769523035e-09,0.001953125,4.6311150954664496e-08
+cell,Nominal,Fashion-MNIST,DDQN,Always sync (baseline),cloud_facing_bits,pct,10,-40.9375,-42.416607203031624,-39.458392796968376,3.4119012107961137e-13,0.001953125,1.1600464116706787e-11
+cell,Nominal,MNIST,DDQN,Always sync (baseline),cloud_facing_bits,pct,10,-0.3124999999999989,-0.6286460744956119,0.0036460744956142155,0.052177242798819065,0.125,0.9913676131775623
+cell,Tight,Fashion-MNIST,DDQN,Always sync (baseline),cloud_facing_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,DDQN,Always sync (baseline),cloud_facing_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DDQN,Always sync (baseline),cloud_facing_bits,pct,10,-8.709447064989517,-9.069270327210251,-8.349623802768782,1.1369157591540469e-12,0.001953125,5.684578795770235e-12
+cell,Moderate,Fashion-MNIST,DDQN,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DDQN,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,DDQN,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,DDQN,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,DDQN,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,DDQN,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DDQN,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,DDQN,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DDQN,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,DDQN,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,DDQN,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,DDQN,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,DDQN,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DDQN,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,DDQN,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DDQN,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,DDQN,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,DDQN,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,DDQN,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,DDQN,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DDQN,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,DDQN,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DDQN,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,DDQN,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,DDQN,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,DDQN,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,DDQN,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DDQN,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,DDQN,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DDQN,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,DDQN,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,DDQN,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,DDQN,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,DDQN,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DDQN,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,DQN,Always sync (baseline),final_test_accuracy,pp,10,0.5533333333333375,-0.16009569329822682,1.2667623599649018,0.11323491983263721,0.193359375,1.0
+cell,Moderate,MNIST,DQN,Always sync (baseline),final_test_accuracy,pp,10,0.0700000000000017,0.013292675696887149,0.12670732430311626,0.020970546617929586,0.0234375,0.754939678245465
+cell,Nominal,Fashion-MNIST,DQN,Always sync (baseline),final_test_accuracy,pp,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,DQN,Always sync (baseline),final_test_accuracy,pp,10,-0.030000000000001137,-0.08995651728656247,0.029956517286560194,0.28693291899494255,0.5,1.0
+cell,Tight,Fashion-MNIST,DQN,Always sync (baseline),final_test_accuracy,pp,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,DQN,Always sync (baseline),final_test_accuracy,pp,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DQN,Always sync (baseline),final_test_accuracy,pp,10,0.09888888888888965,-0.01521994326243424,0.21299772104021353,0.08158819186810176,0.064453125,0.24476457560430528
+cell,Moderate,Fashion-MNIST,DQN,Always sync (baseline),total_bits,pct,10,-2.8668408111392316,-3.0961188035005676,-2.6375628187778957,4.1968103047196385e-10,0.001953125,1.3010111944630879e-08
+cell,Moderate,MNIST,DQN,Always sync (baseline),total_bits,pct,10,-0.3312011981821317,-0.522653503551202,-0.13974889281306133,0.003546378417873969,0.00390625,0.07802032519322732
+cell,Nominal,Fashion-MNIST,DQN,Always sync (baseline),total_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,DQN,Always sync (baseline),total_bits,pct,10,-0.0929980215031978,-0.24223116485721247,0.05623512185081686,0.19223097922700771,0.25,1.0
+cell,Tight,Fashion-MNIST,DQN,Always sync (baseline),total_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,DQN,Always sync (baseline),total_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DQN,Always sync (baseline),total_bits,pct,10,-0.5485066718040936,-0.6232236131176131,-0.4737897304905742,4.6476548309453496e-08,0.001953125,1.394296449283605e-07
+cell,Moderate,Fashion-MNIST,DQN,Always sync (baseline),cloud_facing_bits,pct,10,-13.570361635220127,-14.641807863695345,-12.49891540674491,3.7428494980586154e-10,0.001953125,1.1228548494175845e-08
+cell,Moderate,MNIST,DQN,Always sync (baseline),cloud_facing_bits,pct,10,-1.5625,-2.4628844148526547,-0.6621155851473451,0.0034808066034859434,0.00390625,0.07657774527669076
+cell,Nominal,Fashion-MNIST,DQN,Always sync (baseline),cloud_facing_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,DQN,Always sync (baseline),cloud_facing_bits,pct,10,-0.43749999999999956,-1.1381121645880834,0.2631121645880843,0.191403054699037,0.25,1.0
+cell,Tight,Fashion-MNIST,DQN,Always sync (baseline),cloud_facing_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,DQN,Always sync (baseline),cloud_facing_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DQN,Always sync (baseline),cloud_facing_bits,pct,10,-2.5950602725366876,-2.9407403862709547,-2.2493801588024205,3.822082738881402e-08,0.001953125,1.1466248216644205e-07
+cell,Moderate,Fashion-MNIST,DQN,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DQN,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,DQN,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,DQN,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,DQN,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,DQN,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DQN,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,DQN,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DQN,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,DQN,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,DQN,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,DQN,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,DQN,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DQN,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,DQN,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DQN,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,DQN,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,DQN,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,DQN,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,DQN,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DQN,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,DQN,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DQN,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,DQN,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,DQN,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,DQN,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,DQN,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DQN,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,DQN,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DQN,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,DQN,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,DQN,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,DQN,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,DQN,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DQN,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,MAPPO,Always sync (baseline),final_test_accuracy,pp,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,MAPPO,Always sync (baseline),final_test_accuracy,pp,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,MAPPO,Always sync (baseline),final_test_accuracy,pp,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,MAPPO,Always sync (baseline),final_test_accuracy,pp,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,MAPPO,Always sync (baseline),final_test_accuracy,pp,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,MAPPO,Always sync (baseline),final_test_accuracy,pp,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,MAPPO,Always sync (baseline),final_test_accuracy,pp,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,MAPPO,Always sync (baseline),total_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,MAPPO,Always sync (baseline),total_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,MAPPO,Always sync (baseline),total_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,MAPPO,Always sync (baseline),total_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,MAPPO,Always sync (baseline),total_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,MAPPO,Always sync (baseline),total_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,MAPPO,Always sync (baseline),total_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,MAPPO,Always sync (baseline),cloud_facing_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,MAPPO,Always sync (baseline),cloud_facing_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,MAPPO,Always sync (baseline),cloud_facing_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,MAPPO,Always sync (baseline),cloud_facing_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,MAPPO,Always sync (baseline),cloud_facing_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,MAPPO,Always sync (baseline),cloud_facing_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,MAPPO,Always sync (baseline),cloud_facing_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,MAPPO,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,MAPPO,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,MAPPO,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,MAPPO,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,MAPPO,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,MAPPO,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,MAPPO,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,MAPPO,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,MAPPO,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,MAPPO,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,MAPPO,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,MAPPO,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,MAPPO,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,MAPPO,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,MAPPO,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,MAPPO,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,MAPPO,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,MAPPO,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,MAPPO,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,MAPPO,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,MAPPO,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,MAPPO,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,MAPPO,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,MAPPO,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,MAPPO,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,MAPPO,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,MAPPO,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,MAPPO,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,MAPPO,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,MAPPO,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,MAPPO,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,MAPPO,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,MAPPO,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,MAPPO,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,MAPPO,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,PPO,Always sync (baseline),final_test_accuracy,pp,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PPO,Always sync (baseline),final_test_accuracy,pp,10,0.13666666666666744,0.009765626335516031,0.26356770699781884,0.03759574937685318,0.078125,1.0
+cell,Nominal,Fashion-MNIST,PPO,Always sync (baseline),final_test_accuracy,pp,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,PPO,Always sync (baseline),final_test_accuracy,pp,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,PPO,Always sync (baseline),final_test_accuracy,pp,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,PPO,Always sync (baseline),final_test_accuracy,pp,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PPO,Always sync (baseline),final_test_accuracy,pp,10,0.022777777777777904,0.001627604389252673,0.04392795116630313,0.03759574937685318,0.078125,0.1503829975074127
+cell,Moderate,Fashion-MNIST,PPO,Always sync (baseline),total_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PPO,Always sync (baseline),total_bits,pct,10,-0.27693089191391906,-0.4621358342945252,-0.09172594953331292,0.008094429193010963,0.015625,0.16998301305323024
+cell,Nominal,Fashion-MNIST,PPO,Always sync (baseline),total_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,PPO,Always sync (baseline),total_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,PPO,Always sync (baseline),total_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,PPO,Always sync (baseline),total_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PPO,Always sync (baseline),total_bits,pct,10,-0.046155148652319844,-0.07702263904908753,-0.015287658255552158,0.008094429193010963,0.015625,0.016188858386021927
+cell,Moderate,Fashion-MNIST,PPO,Always sync (baseline),cloud_facing_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PPO,Always sync (baseline),cloud_facing_bits,pct,10,-1.3132861635220128,-2.1936850467112103,-0.432887280332815,0.008198898241842868,0.015625,0.17217686307870023
+cell,Nominal,Fashion-MNIST,PPO,Always sync (baseline),cloud_facing_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,PPO,Always sync (baseline),cloud_facing_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,PPO,Always sync (baseline),cloud_facing_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,PPO,Always sync (baseline),cloud_facing_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PPO,Always sync (baseline),cloud_facing_bits,pct,10,-0.21888102725366881,-0.3656141744518685,-0.07214788005546915,0.008198898241842873,0.015625,0.016397796483685747
+cell,Moderate,Fashion-MNIST,PPO,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PPO,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,PPO,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,PPO,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,PPO,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,PPO,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PPO,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,PPO,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PPO,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,PPO,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,PPO,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,PPO,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,PPO,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PPO,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,PPO,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PPO,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,PPO,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,PPO,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,PPO,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,PPO,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PPO,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,PPO,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PPO,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,PPO,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,PPO,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,PPO,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,PPO,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PPO,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,PPO,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PPO,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,PPO,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,PPO,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,PPO,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,PPO,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PPO,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,Periodic tau=2,Always sync (baseline),final_test_accuracy,pp,10,-1.3600000000000008,-3.6130286747924685,0.893028674792467,0.20524507895585573,0.068359375,1.0
+cell,Moderate,MNIST,Periodic tau=2,Always sync (baseline),final_test_accuracy,pp,10,-0.5566666666666663,-1.2345733230815252,0.12123998974819261,0.09618301475825894,0.03515625,1.0
+cell,Nominal,Fashion-MNIST,Periodic tau=2,Always sync (baseline),final_test_accuracy,pp,10,-0.13333333333333428,-0.9249087836892989,0.6582421170226302,0.7120133390909165,1.0,1.0
+cell,Nominal,MNIST,Periodic tau=2,Always sync (baseline),final_test_accuracy,pp,10,-0.32333333333333486,-0.7073410874706463,0.060674420803976614,0.08921078030772327,0.125,1.0
+cell,Tight,Fashion-MNIST,Periodic tau=2,Always sync (baseline),final_test_accuracy,pp,10,-20.903333333333336,-28.249998924237836,-13.556667742428838,0.00012002596549648635,0.001953125,0.005521194412838372
+cell,Tight,MNIST,Periodic tau=2,Always sync (baseline),final_test_accuracy,pp,10,-13.673333333333336,-18.16863252148187,-9.1780341451848,7.220130408498494e-05,0.001953125,0.0033934612919942924
+aggregate,ALL,ALL,Periodic tau=2,Always sync (baseline),final_test_accuracy,pp,10,-6.158333333333334,-7.3613973250383316,-4.955269341628337,1.042619759265218e-06,0.001953125,8.340958074121744e-06
+cell,Moderate,Fashion-MNIST,Periodic tau=2,Always sync (baseline),total_bits,pct,10,-10.568285863034669,-10.607340187822976,-10.529231538246362,4.217979146455721e-22,0.001953125,2.0246299902986884e-20
+cell,Moderate,MNIST,Periodic tau=2,Always sync (baseline),total_bits,pct,10,-10.568285863034669,-10.607340187822976,-10.529231538246362,4.217979146455721e-22,0.001953125,2.0246299902986884e-20
+cell,Nominal,Fashion-MNIST,Periodic tau=2,Always sync (baseline),total_bits,pct,10,-10.566913490270778,-10.607717544107167,-10.526109436434389,6.264922634014298e-22,0.001953125,2.6939167326255355e-20
+cell,Nominal,MNIST,Periodic tau=2,Always sync (baseline),total_bits,pct,10,-10.568285863034669,-10.607340187822976,-10.529231538246362,4.217979146455721e-22,0.001953125,2.0246299902986884e-20
+cell,Tight,Fashion-MNIST,Periodic tau=2,Always sync (baseline),total_bits,pct,10,-7.357712923256922,-7.646255833297565,-7.0691700132162785,7.121556160082311e-13,0.001953125,2.4925446560288086e-11
+cell,Tight,MNIST,Periodic tau=2,Always sync (baseline),total_bits,pct,10,-7.466969327785449,-7.793948219584067,-7.139990435986832,1.9167356994538687e-12,0.001953125,6.325227808197767e-11
+aggregate,ALL,ALL,Periodic tau=2,Always sync (baseline),total_bits,pct,10,-9.516075555069525,-9.586539120768748,-9.445611989370303,2.1956098037123727e-19,0.001953125,1.756487842969898e-18
+cell,Moderate,Fashion-MNIST,Periodic tau=2,Always sync (baseline),cloud_facing_bits,pct,10,-50.03144654088051,-50.10258355858032,-49.9603095231807,7.795301148976766e-26,0.001953125,3.5078855170395446e-24
+cell,Moderate,MNIST,Periodic tau=2,Always sync (baseline),cloud_facing_bits,pct,10,-50.03144654088051,-50.10258355858032,-49.9603095231807,7.795301148976766e-26,0.001953125,3.5078855170395446e-24
+cell,Nominal,Fashion-MNIST,Periodic tau=2,Always sync (baseline),cloud_facing_bits,pct,10,-50.0,-50.0,-50.0,0.0,0.0,0.0
+cell,Nominal,MNIST,Periodic tau=2,Always sync (baseline),cloud_facing_bits,pct,10,-50.03144654088051,-50.10258355858032,-49.9603095231807,7.795301148976766e-26,0.001953125,3.5078855170395446e-24
+cell,Tight,Fashion-MNIST,Periodic tau=2,Always sync (baseline),cloud_facing_bits,pct,10,-43.44662439526337,-44.75018413356708,-42.14306465695966,6.425830569443885e-14,0.001953125,2.3132990049997988e-12
+cell,Tight,MNIST,Periodic tau=2,Always sync (baseline),cloud_facing_bits,pct,10,-44.0151462966338,-44.93538343451609,-43.09490915875151,2.497347683820955e-15,0.001953125,9.240186430137533e-14
+aggregate,ALL,ALL,Periodic tau=2,Always sync (baseline),cloud_facing_bits,pct,10,-47.92601838575645,-48.13503493364229,-47.71700183787061,1.8732266111906018e-21,0.001953125,1.3112586278334212e-20
+cell,Moderate,Fashion-MNIST,Periodic tau=2,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Periodic tau=2,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,Periodic tau=2,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,Periodic tau=2,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,Periodic tau=2,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,Periodic tau=2,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Periodic tau=2,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,Periodic tau=2,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Periodic tau=2,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,Periodic tau=2,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,Periodic tau=2,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,Periodic tau=2,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,Periodic tau=2,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Periodic tau=2,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,Periodic tau=2,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Periodic tau=2,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,Periodic tau=2,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,Periodic tau=2,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,Periodic tau=2,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,Periodic tau=2,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Periodic tau=2,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,Periodic tau=2,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Periodic tau=2,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,Periodic tau=2,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,Periodic tau=2,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,Periodic tau=2,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,Periodic tau=2,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Periodic tau=2,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,Periodic tau=2,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Periodic tau=2,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,Periodic tau=2,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,Periodic tau=2,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,Periodic tau=2,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,Periodic tau=2,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Periodic tau=2,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,Periodic tau=4,Always sync (baseline),final_test_accuracy,pp,10,-1.0799999999999996,-1.7063831280829862,-0.45361687191701305,0.0036173400462646207,0.00390625,0.15192828194311409
+cell,Moderate,MNIST,Periodic tau=4,Always sync (baseline),final_test_accuracy,pp,10,-0.6466666666666641,-1.1031573576748128,-0.19017597565851524,0.010751971406691445,0.017578125,0.4300788562676578
+cell,Nominal,Fashion-MNIST,Periodic tau=4,Always sync (baseline),final_test_accuracy,pp,10,-1.013333333333334,-1.7463301762725942,-0.2803364903940738,0.012174060048338613,0.01953125,0.4747883418852059
+cell,Nominal,MNIST,Periodic tau=4,Always sync (baseline),final_test_accuracy,pp,10,-0.5133333333333325,-0.9396230975147837,-0.08704356915188138,0.02345127746636285,0.021484375,0.8207947113226998
+cell,Tight,Fashion-MNIST,Periodic tau=4,Always sync (baseline),final_test_accuracy,pp,10,-25.65,-35.56266643114995,-15.737333568850044,0.00024268167403703733,0.001953125,0.01092067533166668
+cell,Tight,MNIST,Periodic tau=4,Always sync (baseline),final_test_accuracy,pp,10,-23.64666666666667,-33.99494224536891,-13.298391087964427,0.0005877809485557998,0.001953125,0.02586236173645519
+aggregate,ALL,ALL,Periodic tau=4,Always sync (baseline),final_test_accuracy,pp,10,-8.758333333333333,-11.220927176030967,-6.2957394906356985,2.115426683297689e-05,0.001953125,0.00014807986783083824
+cell,Moderate,Fashion-MNIST,Periodic tau=4,Always sync (baseline),total_bits,pct,10,-15.839322634656849,-15.917899861274279,-15.76074540803942,5.972137349105675e-21,0.001953125,2.4485763131333267e-19
+cell,Moderate,MNIST,Periodic tau=4,Always sync (baseline),total_bits,pct,10,-15.852428794552,-15.91101028173446,-15.793847307369541,4.217979146455601e-22,0.001953125,2.0246299902986884e-20
+cell,Nominal,Fashion-MNIST,Periodic tau=4,Always sync (baseline),total_bits,pct,10,-15.850370235406166,-15.911576316160746,-15.789164154651585,6.264922634012873e-22,0.001953125,2.6939167326255355e-20
+cell,Nominal,MNIST,Periodic tau=4,Always sync (baseline),total_bits,pct,10,-15.852428794552,-15.91101028173446,-15.793847307369541,4.217979146455601e-22,0.001953125,2.0246299902986884e-20
+cell,Tight,Fashion-MNIST,Periodic tau=4,Always sync (baseline),total_bits,pct,10,-11.879701603822529,-12.153705827878655,-11.605697379766402,6.040458175213018e-15,0.001953125,2.355778688333077e-13
+cell,Tight,MNIST,Periodic tau=4,Always sync (baseline),total_bits,pct,10,-12.000653961838099,-12.427176814878885,-11.574131108797312,2.9434701344098903e-13,0.001953125,1.0890839497316594e-11
+aggregate,ALL,ALL,Periodic tau=4,Always sync (baseline),total_bits,pct,10,-14.545817670804606,-14.658029192013563,-14.433606149595649,3.1744881965836295e-19,0.001953125,2.2221417376085405e-18
+cell,Moderate,Fashion-MNIST,Periodic tau=4,Always sync (baseline),cloud_facing_bits,pct,10,-74.98427672955975,-75.01984523840966,-74.94870822070985,3.990471618733088e-30,0.001953125,1.8356169446172206e-28
+cell,Moderate,MNIST,Periodic tau=4,Always sync (baseline),cloud_facing_bits,pct,10,-75.04716981132076,-75.15387533787047,-74.94046428477104,7.795301148976766e-26,0.001953125,3.5078855170395446e-24
+cell,Nominal,Fashion-MNIST,Periodic tau=4,Always sync (baseline),cloud_facing_bits,pct,10,-75.0,-75.0,-75.0,0.0,0.0,0.0
+cell,Nominal,MNIST,Periodic tau=4,Always sync (baseline),cloud_facing_bits,pct,10,-75.04716981132076,-75.15387533787047,-74.94046428477104,7.795301148976766e-26,0.001953125,3.5078855170395446e-24
+cell,Tight,Fashion-MNIST,Periodic tau=4,Always sync (baseline),cloud_facing_bits,pct,10,-70.16105473483738,-70.72085562280851,-69.60125384686624,4.299364049299872e-19,0.001953125,1.67675197922695e-17
+cell,Tight,MNIST,Periodic tau=4,Always sync (baseline),cloud_facing_bits,pct,10,-70.76141477645182,-71.60136133892576,-69.92146821397787,1.5339881408570416e-17,0.001953125,5.829154935256758e-16
+aggregate,ALL,ALL,Periodic tau=4,Always sync (baseline),cloud_facing_bits,pct,10,-73.50018097724839,-73.65404441561245,-73.34631753888434,2.533817872495965e-24,0.001953125,2.027054297996772e-23
+cell,Moderate,Fashion-MNIST,Periodic tau=4,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Periodic tau=4,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,Periodic tau=4,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,Periodic tau=4,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,Periodic tau=4,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,Periodic tau=4,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Periodic tau=4,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,Periodic tau=4,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Periodic tau=4,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,Periodic tau=4,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,Periodic tau=4,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,Periodic tau=4,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,Periodic tau=4,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Periodic tau=4,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,Periodic tau=4,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Periodic tau=4,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,Periodic tau=4,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,Periodic tau=4,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,Periodic tau=4,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,Periodic tau=4,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Periodic tau=4,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,Periodic tau=4,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Periodic tau=4,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,Periodic tau=4,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,Periodic tau=4,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,Periodic tau=4,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,Periodic tau=4,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Periodic tau=4,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,Periodic tau=4,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Periodic tau=4,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,Periodic tau=4,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,Periodic tau=4,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,Periodic tau=4,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,Periodic tau=4,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Periodic tau=4,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,TabQ,Always sync (baseline),final_test_accuracy,pp,10,0.33333333333333004,-0.40222749639119504,1.068894163057855,0.3320605288527357,0.375,1.0
+cell,Moderate,MNIST,TabQ,Always sync (baseline),final_test_accuracy,pp,10,-0.3,-0.8542270800062892,0.2542270800062892,0.25184994636014224,0.419921875,1.0
+cell,Nominal,Fashion-MNIST,TabQ,Always sync (baseline),final_test_accuracy,pp,10,-3.089999999999999,-5.128237994082429,-1.0517620059175692,0.007514597532316678,0.01953125,0.3080984988249838
+cell,Nominal,MNIST,TabQ,Always sync (baseline),final_test_accuracy,pp,10,0.20333333333333456,0.05614817910682732,0.35051848755984183,0.012217299024669096,0.0078125,0.4747883418852059
+cell,Tight,Fashion-MNIST,TabQ,Always sync (baseline),final_test_accuracy,pp,10,-10.363333333333333,-15.933489846420828,-4.793176820245838,0.0022769569074045665,0.001953125,0.09790914701839636
+cell,Tight,MNIST,TabQ,Always sync (baseline),final_test_accuracy,pp,10,-9.093333333333334,-19.856594692041217,1.6699280253745492,0.08829443914976758,0.01171875,1.0
+aggregate,ALL,ALL,TabQ,Always sync (baseline),final_test_accuracy,pp,10,-3.7183333333333337,-5.199330257965551,-2.237336408701117,0.0003020238383148728,0.001953125,0.001812143029889237
+cell,Moderate,Fashion-MNIST,TabQ,Always sync (baseline),total_bits,pct,10,-7.6095000377685365,-7.92798828400314,-7.291011791533933,1.2774270274228953e-12,0.001953125,4.3432518932378436e-11
+cell,Moderate,MNIST,TabQ,Always sync (baseline),total_bits,pct,10,-5.363910444087358,-5.547119071439338,-5.180701816735377,2.0592254552385308e-13,0.001953125,7.825056729906418e-12
+cell,Nominal,Fashion-MNIST,TabQ,Always sync (baseline),total_bits,pct,10,-5.665008099146707,-6.0229757457569875,-5.307040452536427,5.1229684328427234e-11,0.001953125,1.6393498985096715e-09
+cell,Nominal,MNIST,TabQ,Always sync (baseline),total_bits,pct,10,-1.8106023569982308,-2.04964167031177,-1.571563043684692,3.5344905066980834e-08,0.001953125,9.189675317415017e-07
+cell,Tight,Fashion-MNIST,TabQ,Always sync (baseline),total_bits,pct,10,-5.257051782640325,-5.720147724424271,-4.793955840856379,9.918340102110836e-10,0.001953125,2.8763186296121425e-08
+cell,Tight,MNIST,TabQ,Always sync (baseline),total_bits,pct,10,-4.713705193247196,-5.106045910049369,-4.321364476445023,5.989026939409945e-10,0.001953125,1.7967080818229834e-08
+aggregate,ALL,ALL,TabQ,Always sync (baseline),total_bits,pct,10,-5.069962985648059,-5.205076794013611,-4.934849177282506,2.2141272505694085e-14,0.001953125,1.328476350341645e-13
+cell,Moderate,Fashion-MNIST,TabQ,Always sync (baseline),cloud_facing_bits,pct,10,-36.02122641509434,-37.48188762559495,-34.56056520459373,9.615111279297595e-13,0.001953125,3.172986722168206e-11
+cell,Moderate,MNIST,TabQ,Always sync (baseline),cloud_facing_bits,pct,10,-25.38954402515723,-26.18896604357712,-24.590122006737342,9.912007776259809e-14,0.001953125,3.469202721690933e-12
+cell,Nominal,Fashion-MNIST,TabQ,Always sync (baseline),cloud_facing_bits,pct,10,-26.8125,-28.568937333809373,-25.056062666190627,7.070738898792248e-11,0.001953125,2.2626364476135195e-09
+cell,Nominal,MNIST,TabQ,Always sync (baseline),cloud_facing_bits,pct,10,-8.566037735849056,-9.67701428795814,-7.455061183739971,3.024700860930768e-08,0.001953125,7.864222238419997e-07
+cell,Tight,Fashion-MNIST,TabQ,Always sync (baseline),cloud_facing_bits,pct,10,-31.035903285993943,-33.58685416871614,-28.48495240327175,5.354494535861843e-10,0.001953125,1.5528034153999347e-08
+cell,Tight,MNIST,TabQ,Always sync (baseline),cloud_facing_bits,pct,10,-27.780155281926426,-29.825087895813787,-25.735222668039064,2.0036073907075136e-10,0.001953125,6.211182911193292e-09
+aggregate,ALL,ALL,TabQ,Always sync (baseline),cloud_facing_bits,pct,10,-25.934227790670167,-26.61027116936717,-25.258184411973165,1.815327698603195e-14,0.001953125,1.089196619161917e-13
+cell,Moderate,Fashion-MNIST,TabQ,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,TabQ,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,TabQ,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,TabQ,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,TabQ,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,TabQ,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,TabQ,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,TabQ,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,TabQ,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,TabQ,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,TabQ,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,TabQ,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,TabQ,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,TabQ,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,TabQ,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,TabQ,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,TabQ,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,TabQ,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,TabQ,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,TabQ,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,TabQ,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,TabQ,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,TabQ,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,TabQ,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,TabQ,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,TabQ-g0,Always sync (baseline),final_test_accuracy,pp,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ-g0,Always sync (baseline),final_test_accuracy,pp,10,0.033333333333334283,-0.0696898358783497,0.13635650254501827,0.48283705682763434,0.5625,1.0
+cell,Nominal,Fashion-MNIST,TabQ-g0,Always sync (baseline),final_test_accuracy,pp,10,-0.013333333333333997,-0.462288354396501,0.43562168772983306,0.9479049275799399,0.943359375,1.0
+cell,Nominal,MNIST,TabQ-g0,Always sync (baseline),final_test_accuracy,pp,10,0.0933333333333323,-0.09736226000957371,0.2840289266762383,0.29692795436333036,0.388671875,1.0
+cell,Tight,Fashion-MNIST,TabQ-g0,Always sync (baseline),final_test_accuracy,pp,10,-2.866666666666668,-5.088783981945765,-0.6445493513875706,0.01707842556819322,0.02734375,0.6319017460231491
+cell,Tight,MNIST,TabQ-g0,Always sync (baseline),final_test_accuracy,pp,10,-0.5833333333333343,-1.725984667104937,0.5593180004382684,0.27789207040006736,0.5078125,1.0
+aggregate,ALL,ALL,TabQ-g0,Always sync (baseline),final_test_accuracy,pp,10,-0.5561111111111117,-0.9686653706658845,-0.14355685155633874,0.013808043788275404,0.013671875,0.06904021894137702
+cell,Moderate,Fashion-MNIST,TabQ-g0,Always sync (baseline),total_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ-g0,Always sync (baseline),total_bits,pct,10,-0.19782447403415282,-0.3327505771559438,-0.06289837091236183,0.008987372043913302,0.015625,0.17974744087826605
+cell,Nominal,Fashion-MNIST,TabQ-g0,Always sync (baseline),total_bits,pct,10,-2.125128217937563,-2.4949310160776674,-1.7553254197974582,3.8834139614622026e-07,0.001953125,9.708534903655506e-06
+cell,Nominal,MNIST,TabQ-g0,Always sync (baseline),total_bits,pct,10,-3.685793892166982,-3.724532650119514,-3.6470551342144497,5.132778755110757e-18,0.001953125,2.053111502044303e-16
+cell,Tight,Fashion-MNIST,TabQ-g0,Always sync (baseline),total_bits,pct,10,-3.130125337371862,-3.466493200219062,-2.793757474524662,5.777153939722596e-09,0.001953125,1.559831563725101e-07
+cell,Tight,MNIST,TabQ-g0,Always sync (baseline),total_bits,pct,10,-1.7775391163297847,-2.199386681381645,-1.3556915512779244,5.324475675737945e-06,0.001953125,0.00012778741621771066
+aggregate,ALL,ALL,TabQ-g0,Always sync (baseline),total_bits,pct,10,-1.8194018396400573,-1.94777479377893,-1.6910288855011846,1.3727170511399397e-10,0.001953125,5.490868204559759e-10
+cell,Moderate,Fashion-MNIST,TabQ-g0,Always sync (baseline),cloud_facing_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ-g0,Always sync (baseline),cloud_facing_bits,pct,10,-0.9378930817610065,-1.578798561008637,-0.29698760251337597,0.009077940497111019,0.015625,0.18155880994222037
+cell,Nominal,Fashion-MNIST,TabQ-g0,Always sync (baseline),cloud_facing_bits,pct,10,-10.0625,-11.831537476208473,-8.293462523791527,4.2400380559356805e-07,0.001953125,1.0600095139839202e-05
+cell,Nominal,MNIST,TabQ-g0,Always sync (baseline),cloud_facing_bits,pct,10,-17.448113207547173,-17.56548928675187,-17.330737128342477,9.257732267781649e-20,0.001953125,3.7030929071126595e-18
+cell,Tight,Fashion-MNIST,TabQ-g0,Always sync (baseline),cloud_facing_bits,pct,10,-18.487260850192293,-20.413187860811046,-16.56133383957354,4.390112586378695e-09,0.001953125,1.1853303983222476e-07
+cell,Tight,MNIST,TabQ-g0,Always sync (baseline),cloud_facing_bits,pct,10,-10.472294078573842,-12.947148843914967,-7.997439313232717,5.142394492451846e-06,0.001953125,0.0001234174678188443
+aggregate,ALL,ALL,TabQ-g0,Always sync (baseline),cloud_facing_bits,pct,10,-9.568010203012385,-10.27500627344866,-8.86101413257611,2.072735796866413e-10,0.001953125,8.290943187465652e-10
+cell,Moderate,Fashion-MNIST,TabQ-g0,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ-g0,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,TabQ-g0,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,TabQ-g0,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,TabQ-g0,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,TabQ-g0,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ-g0,Always sync (baseline),client_uplink_bits,pct,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,TabQ-g0,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ-g0,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,TabQ-g0,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,TabQ-g0,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,TabQ-g0,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,TabQ-g0,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ-g0,Always sync (baseline),client_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,TabQ-g0,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ-g0,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,TabQ-g0,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,TabQ-g0,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,TabQ-g0,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,TabQ-g0,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ-g0,Always sync (baseline),edge_misses,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,TabQ-g0,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ-g0,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,TabQ-g0,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,TabQ-g0,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,TabQ-g0,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,TabQ-g0,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ-g0,Always sync (baseline),mean_delivered_rate,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,Fashion-MNIST,TabQ-g0,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ-g0,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,Fashion-MNIST,TabQ-g0,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Nominal,MNIST,TabQ-g0,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,Fashion-MNIST,TabQ-g0,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Tight,MNIST,TabQ-g0,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ-g0,Always sync (baseline),jain_delivered,abs,10,0.0,0.0,0.0,1.0,1.0,1.0
