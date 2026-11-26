@@ -1,0 +1,5 @@
+config,train_time_s,episodes,optimizer_updates_client_selection,optimizer_updates_compression,optimizer_updates_adaptive_comm,optimizer_updates_scheduling,client_selection,compression,adaptive_comm,scheduling
+0,9816.413057804108,384,115197,2880,38304,38144,{'v': 0.05},"{'lr': 0.001, 'ent': 0.01}","{'lr': 0.001, 'upr': 4}","{'lr': 0.001, 'upr': 4}"
+1,9880.150094032288,384,115197,2880,38304,38144,{'v': 0.2},"{'lr': 0.0003, 'ent': 0.01}","{'lr': 0.0003, 'upr': 4}","{'lr': 0.0003, 'upr': 4}"
+3,10003.045964241028,384,115197,2880,76608,76288,{'v': 1.0},"{'lr': 0.0003, 'ent': 0.03}","{'lr': 0.0003, 'upr': 8}","{'lr': 0.0003, 'upr': 8}"
+2,10014.981119632721,384,115197,2880,76608,76288,{'v': 0.5},"{'lr': 0.001, 'ent': 0.03}","{'lr': 0.001, 'upr': 8}","{'lr': 0.001, 'upr': 8}"

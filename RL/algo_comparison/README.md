@@ -11,7 +11,25 @@ your browser.
 | **adaptive_comm** | each client sends its update now, or skips | `RL/communication/adaptive_comm/` |
 | **scheduling** | each edge syncs with the cloud now, or holds (max 4 in a row) | `RL/communication/scheduling/` |
 
-**Results: [RESULTS.md](RESULTS.md).**
+## Results at a glance
+
+Held-out seeds that were never used for training or choosing. Full tables, confidence intervals and caveats are in
+**[RESULTS.md](RESULTS.md)**.
+
+| | Best RL algorithm | Effect vs the baseline |
+|---|---|---|
+| **client_selection** | MAPPO | +1.5 pp accuracy (not significant); the simple FedCS rule did better (+2.8 pp); all gain on the Tight network |
+| **compression** | MAPPO / PPO (DQN saves most) | **−51…−60% total traffic with +0.7…+1.2 pp accuracy**: the clearest RL win |
+| **adaptive_comm** (send/skip) | DDQN | −1.5% traffic, +0.4 pp; little to gain (only the Tight network) |
+| **scheduling** (sync/hold) | DDQN | **−8.7% cloud traffic**, no accuracy loss; fixed rules lose 6–9 pp |
+| **Final joint model** (bandit + MAPPO + DDQN + DDQN) | all four together | **−80% total traffic, −79% cloud traffic, +2.7 pp accuracy**; +13.7 / +5.2 pp and no missed deadlines on the Tight network; worst cell −1.3 pp |
+
+Main findings:
+- The DQN family learns fastest with a small training budget.
+- PPO/MAPPO excel only at compression.
+- In the joint model, compression does almost all of the work, and client selection helps only in combination with it.
+- Training the four parts together did not beat training them one at a time (validation picked the checkpoint taken
+  before joint training).
 
 ## Where things are
 
@@ -60,8 +78,10 @@ and scheduling, in that order.
 python RL/algo_comparison/demo/server.py      # then open http://localhost:8765
 ```
 
-Pick a network (Nominal / Moderate / Tight), a dataset, any number of clients and edges, and two set-ups. Each set-up
-is a preset or any mix of saved models and rules for the four parts. Both run on the same seed and play back side by
+Pick a network (Nominal / Moderate / Tight), a dataset and two set-ups. Under "Customise" you can also choose the
+number of clients, edges, picks per edge, rounds and the seed. For each of the four parts a set-up uses the
+Baseline, DQN, DDQN, PPO or MAPPO (the saved v1 models) or the final joint model. Presets: Baseline, Best RL per
+decision, one algorithm everywhere, and the Joint model. Both set-ups run on the same seed and play back side by
 side, showing which clients are picked, skip or miss the deadline, each edge's compression level and sync/hold
 state, and the accuracy and data curves. It uses only the Python standard library plus the project's numpy, pandas
 and scikit-learn.
@@ -73,8 +93,8 @@ kaggle datasets download -d hojjatk/mnist-dataset -p RL/algo_comparison/demo/dat
 kaggle datasets download -d zalando-research/fashionmnist -p RL/algo_comparison/demo/data/zalando-research/fashionmnist --unzip
 ```
 
-Without them the demo uses synthetic data, labelled in the page, where accuracy is not meaningful. The "final joint
-model" options appear once `kaggle/final_joint/results/final_model/` exists.
+Without them the demo uses synthetic data, labelled in the page, where accuracy is not meaningful. The "Joint model"
+options load the saved model from `kaggle/final_joint/results/final_model/`.
 
 ## What was done
 
@@ -114,6 +134,9 @@ adaptive_comm = **DDQN**, scheduling = **DDQN**.
   against the frozen baseline, all heuristics, the oracle and ablations (each part switched off, each part alone).
 - Saved to `kaggle/final_joint/results/final_model/`: one `.npz` per part, `model_card.json` and all checkpoints.
   Load it with `load_model.py` or `hafi_rl.model_io.load_model`.
+- **Outcome:** validation chose configuration 1 at checkpoint 0 (end of warm-up). On held-out seeds it gives −80%
+  total traffic and +2.7 pp accuracy against the frozen baseline. Ablations show compression carries the saving; see
+  RESULTS.md.
 
 ### Known limits
 - Floating-point noise: communication reproduces the earlier results exactly. Accuracy reproduces exactly only with

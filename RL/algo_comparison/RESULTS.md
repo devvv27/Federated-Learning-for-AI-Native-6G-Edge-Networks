@@ -13,6 +13,11 @@ used for training, tuning or choosing a winner. "pp" means percentage points of 
 | **adaptive_comm** (send/skip) | Skip-if-late (heuristic) | −12% traffic, **−1.1 pp** (−4.8 pp worst cell) | DDQN (−1.5% traffic, +0.4 pp) | ➖ little to gain: only the Tight network has anything to skip |
 | **scheduling** (sync/hold) | DDQN | **−8.7% cloud traffic**, −0.04 pp | DDQN | ✅ RL wins: saves cloud traffic without the accuracy collapse of fixed rules |
 
+**Final joint model** (bandit + MAPPO + DDQN + DDQN, all four parts trained together, untouched seeds 701–710):
+**−80% total traffic, −79% cloud traffic, +2.7 pp accuracy** against the frozen baseline. On the Tight network it is
++13.7 / +5.2 pp with zero missed deadlines. The worst cell is −1.3 pp (Nominal MNIST). Almost all of the saving comes
+from compression. Details are in [Final joint model](#final-joint-model-all-four-parts-trained-together).
+
 Overall:
 - **The DQN family (DQN, DDQN)** was best or close to it in three of the four parts. With 16 training episodes, off-policy replay learns fastest.
 - **PPO and MAPPO** shine only in **compression**. In send/skip and sync/hold they never moved off the default action (always send / always sync).
@@ -138,7 +143,72 @@ latency, and behaviour beyond 40 rounds.
 
 ## Final joint model (all four parts trained together)
 
-_Pending: the Kaggle run `saranjpalani/hafi-fl-rl-final-joint` is still running. This section will be filled in from its outputs._
+Run `saranjpalani/hafi-fl-rl-final-joint`, outputs in `kaggle/final_joint/results/`.
+
+| Part | Algorithm | Chosen setting |
+|---|---|---|
+| client_selection | contextual bandit (Thompson sampling, top-3) | v = 0.2 |
+| compression | MAPPO | lr 3e-4, entropy 0.01 |
+| adaptive_comm | DDQN | lr 3e-4, 4 updates/round |
+| scheduling | DDQN | lr 3e-4, 4 updates/round |
+
+- **Set-up:** 40 clients, 4 edges, 3 picked per edge, persistent links, with all four decisions active. One model
+  covers all 6 network/dataset cells. Training per configuration: 48 warm-up episodes per part (the other parts at
+  baseline), then 192 episodes with all four learning together. 4 configurations, seeds 601–664.
+- **Choice (validation seeds 151–155 only):** configuration 1 at **checkpoint 0**, i.e. the model right after warm-up,
+  before joint training. It tied on traffic with configuration 2 after 128 joint episodes (−80% traffic each,
+  +1.67 vs +1.44 pp on validation). **Training all four together did not beat training each part with the others
+  frozen.** Every checkpoint after the joint phase landed within about ±0.5 pp of it.
+
+### Held-out (untouched seeds 701–710), against the frozen baseline (Random-3, 10%, always send, always sync)
+
+| Set-up | Δ accuracy | 95% CI | Holm p | Total traffic | Cloud traffic | Worst cell |
+|---|---|---|---|---|---|---|
+| **Joint model** | **+2.73** | [+0.05, +5.41] | 0.47 | **−80.0%** | **−79.0%** | −1.35 |
+| Oracle selection (privileged upper bound) | +3.91 | [+1.57, +6.24] | 0.05 | +2.1% | +10.9% | −1.02 |
+| All available clients (breaks k; reference) | +2.85 | [−0.62, +6.33] | 0.76 | +115.9% | +2.9% | +0.89 |
+| ALL heuristics (FedCS, fit ≤10%, skip-if-late, τ=2) | −0.70 | [−3.09, +1.68] | 1.0 | −18.5% | −45.8% | −7.68 |
+
+Per cell, joint model vs baseline:
+
+| Network | Dataset | Baseline acc. | Model acc. | Δ pp | Total traffic | Missed client deadlines / run (model vs baseline) | Skips / round | Holds / round |
+|---|---|---|---|---|---|---|---|---|
+| Nominal | MNIST | 89.2% | 87.8% | −1.35 | −80.0% | 0 vs 0 | 0 | 0 |
+| Nominal | Fashion-MNIST | 73.4% | 72.7% | −0.70 | −80.0% | 0 vs 0 | 0 | 0 |
+| Moderate | MNIST | 88.7% | 88.1% | −0.55 | −80.1% | 0 vs 0 | 0 | 0.19 |
+| Moderate | Fashion-MNIST | 72.1% | 72.2% | +0.07 | −80.2% | 0 vs 0 | 0 | 0.24 |
+| Tight | MNIST | 81.1% | 86.3% | **+5.21** | −80.1% | **0 vs 35.8** | 0.50 | 0.52 |
+| Tight | Fashion-MNIST | 58.0% | 71.6% | **+13.69** | −80.0% | **0 vs 34.8** | 0.57 | 0.48 |
+
+### What each part contributes (ablations on the same seeds)
+
+| Set-up | Δ accuracy | Total traffic | Cloud traffic |
+|---|---|---|---|
+| Joint model (all four) | +2.73 | −80.0% | −79.0% |
+| without client_selection (Random-3 instead) | +1.86 | −79.8% | −78.2% |
+| without compression (10% instead) | +0.17 | **−4.5%** | −8.3% |
+| without adaptive_comm (always send) | +2.90 | −79.8% | −79.1% |
+| without scheduling (always sync) | +2.90 | −79.7% | −77.5% |
+| only client_selection | −1.43 | −1.1% | −5.7% |
+| **only compression** | +1.98 | **−79.5%** | −77.4% |
+| only adaptive_comm | −0.51 | −2.3% | +3.2% |
+| only scheduling | +0.13 | −1.0% | −5.1% |
+
+- **Compression (MAPPO) does almost all of the work.** It always picks the 2% level, which saves ~80% and lets updates
+  beat the Tight deadline.
+- **Client selection only helps in combination.** On its own it costs 1.4 pp. Inside the model it adds about 0.9 pp
+  (+2.73 vs +1.86 without it). That is an interaction: with tiny 2% updates, picking reliable clients pays off.
+- **Send/skip and sync/hold add nothing measurable here.** Removing either leaves accuracy and traffic about the same.
+  They act only on the Tight network (≈0.5 skips and ≈0.5 holds per round).
+- **Costs:** the selection bandit concentrates on reliable clients. Fairness of selection drops to Jain 0.56, against
+  0.95 for random. The accuracy gain is not significant after Holm correction (p = 0.47 across 12 comparisons). The
+  saving in traffic is (p < 0.001).
+- **Compute:** ~2.75 h of training per configuration (4 in parallel), 306 min wall time for the whole run on 4 CPUs.
+  Optimizer and posterior updates per configuration: bandit 115,197; MAPPO 2,880; DDQN (send/skip) 38,304–76,608;
+  DDQN (sync/hold) 38,144–76,288.
+
+**Saved model:** `kaggle/final_joint/results/final_model/` holds one `.npz` per part, `model_card.json`, and all 64
+checkpoints (4 configurations × 4 checkpoints × 4 parts). `load_model.py` and the demo load it.
 
 ## Files
 
