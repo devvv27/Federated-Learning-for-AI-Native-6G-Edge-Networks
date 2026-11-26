@@ -1,0 +1,25 @@
+{
+ "track": "T1",
+ "name": "client selection",
+ "baseline": "Random-k (baseline)",
+ "winner": "DDQN",
+ "ties": [
+  "DQN",
+  "MAPPO"
+ ],
+ "winner_config": {
+  "lr": 0.001
+ },
+ "winner_config_index": 0,
+ "chosen_configs": {
+  "DQN": 0,
+  "DDQN": 0,
+  "PPO": 1,
+  "MAPPO": 1,
+  "TabQ": 0,
+  "TabQ-g0": 0
+ },
+ "best_rl_candidate_within_margin": "DDQN",
+ "rule": "validation seeds [151, 152]; equal weight per (scenario, dataset); eligible if accuracy >= baseline - 1.0 pp; lowest total communication; ties within 1% broken by higher validation accuracy",
+ "failures": []
+}

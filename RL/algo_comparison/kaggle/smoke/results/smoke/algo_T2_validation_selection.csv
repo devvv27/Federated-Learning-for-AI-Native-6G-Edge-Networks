@@ -1,0 +1,11 @@
+method,acc_delta_pp,comm_ratio,cloud_ratio,worst_cell_acc_delta_pp,n_cells,policy,within_margin,pareto_optimal,role,winner,tied_with_winner
+DDQN,-8.27500000000001,0.20032478450220215,0.20032478450220215,-8.27500000000001,1,DDQN,False,True,candidate,False,False
+DQN,-8.27500000000001,0.20032478450220215,0.20032478450220215,-8.27500000000001,1,DQN,False,True,candidate,False,False
+MAPPO,-5.000000000000004,0.5001517301336046,0.5001517301336046,-5.000000000000004,1,MAPPO,False,True,candidate,False,False
+TabQ,0.924999999999998,0.9425667630573888,0.7896528250510552,0.924999999999998,1,TabQ,True,True,tabular baseline,True,False
+TabQ-g0,0.924999999999998,0.9425667630573888,0.7896528250510552,0.924999999999998,1,TabQ-g0,True,True,tabular baseline,False,True
+Fit deadline <=10%,0.12499999999999734,0.9912307321076071,0.9895864943777835,0.12499999999999734,1,Fit deadline <=10%,True,False,heuristic,False,False
+PPO,0.0,1.0,1.0,0.0,1,PPO,True,False,candidate,False,False
+HAFI-FL TopK fixed 10% (baseline),0.0,1.0,1.0,0.0,1,HAFI-FL TopK fixed 10% (baseline),True,False,baseline,False,False
+Fit deadline,1.649999999999996,1.9690661898786432,1.8539542786530738,1.649999999999996,1,Fit deadline,True,True,heuristic,False,False
+Fixed 100% (full precision),-67.10000000000001,5.272179686464679,0.0,-67.10000000000001,1,Fixed 100% (full precision),False,False,heuristic,False,False

@@ -1,0 +1,27 @@
+{
+ "track": "T3",
+ "name": "client send/skip",
+ "baseline": "Always send (baseline)",
+ "winner": "Always send (baseline)",
+ "ties": [
+  "DDQN",
+  "DQN",
+  "MAPPO",
+  "PPO",
+  "TabQ",
+  "TabQ-g0"
+ ],
+ "winner_config": null,
+ "winner_config_index": null,
+ "chosen_configs": {
+  "DQN": 0,
+  "DDQN": 0,
+  "PPO": 0,
+  "MAPPO": 0,
+  "TabQ": 0,
+  "TabQ-g0": 0
+ },
+ "best_rl_candidate_within_margin": "DDQN",
+ "rule": "validation seeds [151, 152]; equal weight per (scenario, dataset); eligible if accuracy >= baseline - 1.0 pp; lowest total communication; ties within 1% broken by higher validation accuracy",
+ "failures": []
+}

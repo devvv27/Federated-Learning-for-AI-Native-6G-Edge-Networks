@@ -1,0 +1,209 @@
+level,scenario,dataset,method,versus,metric,unit,n,mean,ci_lo,ci_hi,p_t,p_wilcoxon,p_holm
+cell,Moderate,MNIST,"All available (reference, no k limit)",Random-k (baseline),final_test_accuracy,pp,2,9.033333333333342,-104.89896913667442,122.96563580334112,0.4976421597723535,0.5,1.0
+aggregate,ALL,ALL,"All available (reference, no k limit)",Random-k (baseline),final_test_accuracy,pp,2,9.033333333333342,-104.89896913667442,122.96563580334112,0.4976421597723535,0.5,1.0
+cell,Moderate,MNIST,"All available (reference, no k limit)",Random-k (baseline),total_bits,pct,2,109.89583333333333,103.27801836644167,116.51364830022499,0.0030171327298279984,0.5,0.03922272548776398
+aggregate,ALL,ALL,"All available (reference, no k limit)",Random-k (baseline),total_bits,pct,2,109.89583333333333,103.27801836644167,116.51364830022499,0.0030171327298279984,0.5,0.03922272548776398
+cell,Moderate,MNIST,"All available (reference, no k limit)",Random-k (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,"All available (reference, no k limit)",Random-k (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,"All available (reference, no k limit)",Random-k (baseline),client_uplink_bits,pct,2,146.52777777777777,137.70402448858883,155.35153106696671,0.0030171327298280184,0.5,0.03922272548776424
+aggregate,ALL,ALL,"All available (reference, no k limit)",Random-k (baseline),client_uplink_bits,pct,2,146.52777777777777,137.70402448858883,155.35153106696671,0.0030171327298280184,0.5,0.03922272548776424
+cell,Moderate,MNIST,"All available (reference, no k limit)",Random-k (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,"All available (reference, no k limit)",Random-k (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,"All available (reference, no k limit)",Random-k (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,"All available (reference, no k limit)",Random-k (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,"All available (reference, no k limit)",Random-k (baseline),mean_delivered_rate,abs,2,0.005261357416529944,-0.13461469226135134,0.14513740709441122,0.7161684122533623,1.0,1.0
+aggregate,ALL,ALL,"All available (reference, no k limit)",Random-k (baseline),mean_delivered_rate,abs,2,0.005261357416529944,-0.13461469226135134,0.14513740709441122,0.7161684122533623,1.0,1.0
+cell,Moderate,MNIST,"All available (reference, no k limit)",Random-k (baseline),jain_delivered,abs,2,0.20936012001605275,-0.9494168688837569,1.3681371089158625,0.2615338535187419,0.5,1.0
+aggregate,ALL,ALL,"All available (reference, no k limit)",Random-k (baseline),jain_delivered,abs,2,0.20936012001605275,-0.9494168688837569,1.3681371089158625,0.2615338535187419,0.5,1.0
+cell,Moderate,MNIST,DDQN,Random-k (baseline),final_test_accuracy,pp,2,3.300000000000008,-73.36076857647356,79.96076857647358,0.6813671803228438,1.0,1.0
+aggregate,ALL,ALL,DDQN,Random-k (baseline),final_test_accuracy,pp,2,3.300000000000008,-73.36076857647356,79.96076857647358,0.6813671803228438,1.0,1.0
+cell,Moderate,MNIST,DDQN,Random-k (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DDQN,Random-k (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DDQN,Random-k (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DDQN,Random-k (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DDQN,Random-k (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DDQN,Random-k (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DDQN,Random-k (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DDQN,Random-k (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DDQN,Random-k (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DDQN,Random-k (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DDQN,Random-k (baseline),mean_delivered_rate,abs,2,0.01388888888888895,0.01388888888888895,0.01388888888888895,0.0,0.0,0.0
+aggregate,ALL,ALL,DDQN,Random-k (baseline),mean_delivered_rate,abs,2,0.01388888888888895,0.01388888888888895,0.01388888888888895,0.0,0.0,0.0
+cell,Moderate,MNIST,DDQN,Random-k (baseline),jain_delivered,abs,2,0.08911915491118078,-1.7151357783303325,1.893374088152694,0.6431917495774375,1.0,1.0
+aggregate,ALL,ALL,DDQN,Random-k (baseline),jain_delivered,abs,2,0.08911915491118078,-1.7151357783303325,1.893374088152694,0.6431917495774375,1.0,1.0
+cell,Moderate,MNIST,DQN,Random-k (baseline),final_test_accuracy,pp,2,4.683333333333341,-63.71840216445939,73.08506883112607,0.5441971182856913,1.0,1.0
+aggregate,ALL,ALL,DQN,Random-k (baseline),final_test_accuracy,pp,2,4.683333333333341,-63.71840216445939,73.08506883112607,0.5441971182856913,1.0,1.0
+cell,Moderate,MNIST,DQN,Random-k (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DQN,Random-k (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DQN,Random-k (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DQN,Random-k (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DQN,Random-k (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DQN,Random-k (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DQN,Random-k (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DQN,Random-k (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DQN,Random-k (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DQN,Random-k (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DQN,Random-k (baseline),mean_delivered_rate,abs,2,0.01388888888888895,0.01388888888888895,0.01388888888888895,0.0,0.0,0.0
+aggregate,ALL,ALL,DQN,Random-k (baseline),mean_delivered_rate,abs,2,0.01388888888888895,0.01388888888888895,0.01388888888888895,0.0,0.0,0.0
+cell,Moderate,MNIST,DQN,Random-k (baseline),jain_delivered,abs,2,0.13620578771061154,-1.2242105180058855,1.4966220934271086,0.42410860343896084,0.5,1.0
+aggregate,ALL,ALL,DQN,Random-k (baseline),jain_delivered,abs,2,0.13620578771061154,-1.2242105180058855,1.4966220934271086,0.42410860343896084,0.5,1.0
+cell,Moderate,MNIST,FedCS,Random-k (baseline),final_test_accuracy,pp,2,2.6166666666666707,-9.454227832943811,14.687561166277153,0.2217088802261908,0.5,1.0
+aggregate,ALL,ALL,FedCS,Random-k (baseline),final_test_accuracy,pp,2,2.6166666666666707,-9.454227832943811,14.687561166277153,0.2217088802261908,0.5,1.0
+cell,Moderate,MNIST,FedCS,Random-k (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,FedCS,Random-k (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,FedCS,Random-k (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,FedCS,Random-k (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,FedCS,Random-k (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,FedCS,Random-k (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,FedCS,Random-k (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,FedCS,Random-k (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,FedCS,Random-k (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,FedCS,Random-k (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,FedCS,Random-k (baseline),mean_delivered_rate,abs,2,0.02083333333333337,-0.06740419955855585,0.10907086622522259,0.2048327646991324,0.5,1.0
+aggregate,ALL,ALL,FedCS,Random-k (baseline),mean_delivered_rate,abs,2,0.02083333333333337,-0.06740419955855585,0.10907086622522259,0.2048327646991324,0.5,1.0
+cell,Moderate,MNIST,FedCS,Random-k (baseline),jain_delivered,abs,2,-0.16545433082467054,-1.1535016241728087,0.8225929625234676,0.27969786382936507,0.5,1.0
+aggregate,ALL,ALL,FedCS,Random-k (baseline),jain_delivered,abs,2,-0.16545433082467054,-1.1535016241728087,0.8225929625234676,0.27969786382936507,0.5,1.0
+cell,Moderate,MNIST,LinUCB,Random-k (baseline),final_test_accuracy,pp,2,3.533333333333342,-75.24513603254563,82.31180269921232,0.6702390008318304,1.0,1.0
+aggregate,ALL,ALL,LinUCB,Random-k (baseline),final_test_accuracy,pp,2,3.533333333333342,-75.24513603254563,82.31180269921232,0.6702390008318304,1.0,1.0
+cell,Moderate,MNIST,LinUCB,Random-k (baseline),total_bits,pct,2,-0.5208333333333315,-7.138648300225023,6.096981633558361,0.49999999999999956,1.0,1.0
+aggregate,ALL,ALL,LinUCB,Random-k (baseline),total_bits,pct,2,-0.5208333333333315,-7.138648300225023,6.096981633558361,0.49999999999999956,1.0,1.0
+cell,Moderate,MNIST,LinUCB,Random-k (baseline),cloud_facing_bits,pct,2,-2.0833333333333313,-28.55459320090017,24.387926534233507,0.49999999999999956,1.0,1.0
+aggregate,ALL,ALL,LinUCB,Random-k (baseline),cloud_facing_bits,pct,2,-2.0833333333333313,-28.55459320090017,24.387926534233507,0.49999999999999956,1.0,1.0
+cell,Moderate,MNIST,LinUCB,Random-k (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,LinUCB,Random-k (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,LinUCB,Random-k (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,LinUCB,Random-k (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,LinUCB,Random-k (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,LinUCB,Random-k (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,LinUCB,Random-k (baseline),mean_delivered_rate,abs,2,-0.01388888888888884,-0.19036395467266728,0.1625861768948896,0.49999999999999956,1.0,1.0
+aggregate,ALL,ALL,LinUCB,Random-k (baseline),mean_delivered_rate,abs,2,-0.01388888888888884,-0.19036395467266728,0.1625861768948896,0.49999999999999956,1.0,1.0
+cell,Moderate,MNIST,LinUCB,Random-k (baseline),jain_delivered,abs,2,0.07243995583994234,-0.5637028755827599,0.7085827872626446,0.38499519514285574,0.5,1.0
+aggregate,ALL,ALL,LinUCB,Random-k (baseline),jain_delivered,abs,2,0.07243995583994234,-0.5637028755827599,0.7085827872626446,0.38499519514285574,0.5,1.0
+cell,Moderate,MNIST,MAPPO,Random-k (baseline),final_test_accuracy,pp,2,3.2000000000000064,-76.84908983952201,83.24908983952201,0.7008035794328823,1.0,1.0
+aggregate,ALL,ALL,MAPPO,Random-k (baseline),final_test_accuracy,pp,2,3.2000000000000064,-76.84908983952201,83.24908983952201,0.7008035794328823,1.0,1.0
+cell,Moderate,MNIST,MAPPO,Random-k (baseline),total_bits,pct,2,-0.5208333333333315,-7.138648300225023,6.096981633558361,0.49999999999999956,1.0,1.0
+aggregate,ALL,ALL,MAPPO,Random-k (baseline),total_bits,pct,2,-0.5208333333333315,-7.138648300225023,6.096981633558361,0.49999999999999956,1.0,1.0
+cell,Moderate,MNIST,MAPPO,Random-k (baseline),cloud_facing_bits,pct,2,-2.0833333333333313,-28.55459320090017,24.387926534233507,0.49999999999999956,1.0,1.0
+aggregate,ALL,ALL,MAPPO,Random-k (baseline),cloud_facing_bits,pct,2,-2.0833333333333313,-28.55459320090017,24.387926534233507,0.49999999999999956,1.0,1.0
+cell,Moderate,MNIST,MAPPO,Random-k (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,MAPPO,Random-k (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,MAPPO,Random-k (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,MAPPO,Random-k (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,MAPPO,Random-k (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,MAPPO,Random-k (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,MAPPO,Random-k (baseline),mean_delivered_rate,abs,2,0.0,-0.17647506578377845,0.17647506578377845,1.0,1.0,1.0
+aggregate,ALL,ALL,MAPPO,Random-k (baseline),mean_delivered_rate,abs,2,0.0,-0.17647506578377845,0.17647506578377845,1.0,1.0,1.0
+cell,Moderate,MNIST,MAPPO,Random-k (baseline),jain_delivered,abs,2,0.1299567447827365,-1.151057942085427,1.4109714316509,0.4200405475658325,0.5,1.0
+aggregate,ALL,ALL,MAPPO,Random-k (baseline),jain_delivered,abs,2,0.1299567447827365,-1.151057942085427,1.4109714316509,0.4200405475658325,0.5,1.0
+cell,Moderate,MNIST,Oort,Random-k (baseline),final_test_accuracy,pp,2,3.650000000000002,-113.45885365411577,120.75885365411578,0.7599484390053787,1.0,1.0
+aggregate,ALL,ALL,Oort,Random-k (baseline),final_test_accuracy,pp,2,3.650000000000002,-113.45885365411577,120.75885365411578,0.7599484390053787,1.0,1.0
+cell,Moderate,MNIST,Oort,Random-k (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Oort,Random-k (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Oort,Random-k (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Oort,Random-k (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Oort,Random-k (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Oort,Random-k (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Oort,Random-k (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Oort,Random-k (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Oort,Random-k (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Oort,Random-k (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Oort,Random-k (baseline),mean_delivered_rate,abs,2,0.00694444444444442,-0.0812930884474448,0.09518197733633364,0.49999999999999956,1.0,1.0
+aggregate,ALL,ALL,Oort,Random-k (baseline),mean_delivered_rate,abs,2,0.00694444444444442,-0.0812930884474448,0.09518197733633364,0.49999999999999956,1.0,1.0
+cell,Moderate,MNIST,Oort,Random-k (baseline),jain_delivered,abs,2,0.01147157485875705,-1.4641329132250387,1.4870760629425528,0.9373180578211615,1.0,1.0
+aggregate,ALL,ALL,Oort,Random-k (baseline),jain_delivered,abs,2,0.01147157485875705,-1.4641329132250387,1.4870760629425528,0.9373180578211615,1.0,1.0
+cell,Moderate,MNIST,Oracle (privileged upper bound),Random-k (baseline),final_test_accuracy,pp,2,0.8000000000000078,-7.670803157621403,9.270803157621419,0.4422841232473884,0.5,1.0
+aggregate,ALL,ALL,Oracle (privileged upper bound),Random-k (baseline),final_test_accuracy,pp,2,0.8000000000000078,-7.670803157621403,9.270803157621419,0.4422841232473884,0.5,1.0
+cell,Moderate,MNIST,Oracle (privileged upper bound),Random-k (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Oracle (privileged upper bound),Random-k (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Oracle (privileged upper bound),Random-k (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Oracle (privileged upper bound),Random-k (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Oracle (privileged upper bound),Random-k (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Oracle (privileged upper bound),Random-k (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Oracle (privileged upper bound),Random-k (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Oracle (privileged upper bound),Random-k (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Oracle (privileged upper bound),Random-k (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Oracle (privileged upper bound),Random-k (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Oracle (privileged upper bound),Random-k (baseline),mean_delivered_rate,abs,2,0.02777777777777779,0.02777777777777779,0.02777777777777779,0.0,0.0,0.0
+aggregate,ALL,ALL,Oracle (privileged upper bound),Random-k (baseline),mean_delivered_rate,abs,2,0.02777777777777779,0.02777777777777779,0.02777777777777779,0.0,0.0,0.0
+cell,Moderate,MNIST,Oracle (privileged upper bound),Random-k (baseline),jain_delivered,abs,2,-0.17618095930232558,-1.9316718062755889,1.5793098876709377,0.4233704949312553,0.5,1.0
+aggregate,ALL,ALL,Oracle (privileged upper bound),Random-k (baseline),jain_delivered,abs,2,-0.17618095930232558,-1.9316718062755889,1.5793098876709377,0.4233704949312553,0.5,1.0
+cell,Moderate,MNIST,PPO,Random-k (baseline),final_test_accuracy,pp,2,4.416666666666675,-16.548571148446218,25.381904481779568,0.2276103252216403,0.5,1.0
+aggregate,ALL,ALL,PPO,Random-k (baseline),final_test_accuracy,pp,2,4.416666666666675,-16.548571148446218,25.381904481779568,0.2276103252216403,0.5,1.0
+cell,Moderate,MNIST,PPO,Random-k (baseline),total_bits,pct,2,-0.5208333333333315,-7.138648300225023,6.096981633558361,0.49999999999999956,1.0,1.0
+aggregate,ALL,ALL,PPO,Random-k (baseline),total_bits,pct,2,-0.5208333333333315,-7.138648300225023,6.096981633558361,0.49999999999999956,1.0,1.0
+cell,Moderate,MNIST,PPO,Random-k (baseline),cloud_facing_bits,pct,2,-2.0833333333333313,-28.55459320090017,24.387926534233507,0.49999999999999956,1.0,1.0
+aggregate,ALL,ALL,PPO,Random-k (baseline),cloud_facing_bits,pct,2,-2.0833333333333313,-28.55459320090017,24.387926534233507,0.49999999999999956,1.0,1.0
+cell,Moderate,MNIST,PPO,Random-k (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PPO,Random-k (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PPO,Random-k (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PPO,Random-k (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PPO,Random-k (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PPO,Random-k (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PPO,Random-k (baseline),mean_delivered_rate,abs,2,-0.006944444444444364,-0.27165704312011274,0.257768154231224,0.7951672353008686,1.0,1.0
+aggregate,ALL,ALL,PPO,Random-k (baseline),mean_delivered_rate,abs,2,-0.006944444444444364,-0.27165704312011274,0.257768154231224,0.7951672353008686,1.0,1.0
+cell,Moderate,MNIST,PPO,Random-k (baseline),jain_delivered,abs,2,0.17729429713804712,-0.5906997874389446,0.9452883817150388,0.20916732943502023,0.5,1.0
+aggregate,ALL,ALL,PPO,Random-k (baseline),jain_delivered,abs,2,0.17729429713804712,-0.5906997874389446,0.9452883817150388,0.20916732943502023,0.5,1.0
+cell,Moderate,MNIST,PowerOfChoice,Random-k (baseline),final_test_accuracy,pp,2,-2.499999999999993,-12.664963789145542,7.664963789145556,0.1971630180561863,0.5,1.0
+aggregate,ALL,ALL,PowerOfChoice,Random-k (baseline),final_test_accuracy,pp,2,-2.499999999999993,-12.664963789145542,7.664963789145556,0.1971630180561863,0.5,1.0
+cell,Moderate,MNIST,PowerOfChoice,Random-k (baseline),total_bits,pct,2,-0.5208333333333315,-7.138648300225023,6.096981633558361,0.49999999999999956,1.0,1.0
+aggregate,ALL,ALL,PowerOfChoice,Random-k (baseline),total_bits,pct,2,-0.5208333333333315,-7.138648300225023,6.096981633558361,0.49999999999999956,1.0,1.0
+cell,Moderate,MNIST,PowerOfChoice,Random-k (baseline),cloud_facing_bits,pct,2,-2.0833333333333313,-28.55459320090017,24.387926534233507,0.49999999999999956,1.0,1.0
+aggregate,ALL,ALL,PowerOfChoice,Random-k (baseline),cloud_facing_bits,pct,2,-2.0833333333333313,-28.55459320090017,24.387926534233507,0.49999999999999956,1.0,1.0
+cell,Moderate,MNIST,PowerOfChoice,Random-k (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PowerOfChoice,Random-k (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PowerOfChoice,Random-k (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PowerOfChoice,Random-k (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PowerOfChoice,Random-k (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PowerOfChoice,Random-k (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PowerOfChoice,Random-k (baseline),mean_delivered_rate,abs,2,-0.01388888888888895,-0.3668390204564473,0.3390612426786694,0.7048327646991326,1.0,1.0
+aggregate,ALL,ALL,PowerOfChoice,Random-k (baseline),mean_delivered_rate,abs,2,-0.01388888888888895,-0.3668390204564473,0.3390612426786694,0.7048327646991326,1.0,1.0
+cell,Moderate,MNIST,PowerOfChoice,Random-k (baseline),jain_delivered,abs,2,0.004333638836329257,-1.2771817492217206,1.2858490268943792,0.972662562499305,1.0,1.0
+aggregate,ALL,ALL,PowerOfChoice,Random-k (baseline),jain_delivered,abs,2,0.004333638836329257,-1.2771817492217206,1.2858490268943792,0.972662562499305,1.0,1.0
+cell,Moderate,MNIST,TabQ,Random-k (baseline),final_test_accuracy,pp,2,-1.6666666666666607,-77.9038950852592,74.57056175192588,0.8275098778138421,1.0,1.0
+aggregate,ALL,ALL,TabQ,Random-k (baseline),final_test_accuracy,pp,2,-1.6666666666666607,-77.9038950852592,74.57056175192588,0.8275098778138421,1.0,1.0
+cell,Moderate,MNIST,TabQ,Random-k (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ,Random-k (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ,Random-k (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ,Random-k (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ,Random-k (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ,Random-k (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ,Random-k (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ,Random-k (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ,Random-k (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ,Random-k (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ,Random-k (baseline),mean_delivered_rate,abs,2,0.020833333333333315,-0.06740419955855663,0.10907086622522326,0.20483276469913442,0.5,1.0
+aggregate,ALL,ALL,TabQ,Random-k (baseline),mean_delivered_rate,abs,2,0.020833333333333315,-0.06740419955855663,0.10907086622522326,0.20483276469913442,0.5,1.0
+cell,Moderate,MNIST,TabQ,Random-k (baseline),jain_delivered,abs,2,-0.2613917170475685,-1.2741894707543575,0.7514060366592205,0.18842872300199331,0.5,1.0
+aggregate,ALL,ALL,TabQ,Random-k (baseline),jain_delivered,abs,2,-0.2613917170475685,-1.2741894707543575,0.7514060366592205,0.18842872300199331,0.5,1.0
+cell,Moderate,MNIST,TabQ-g0,Random-k (baseline),final_test_accuracy,pp,2,-1.6666666666666607,-77.9038950852592,74.57056175192588,0.8275098778138421,1.0,1.0
+aggregate,ALL,ALL,TabQ-g0,Random-k (baseline),final_test_accuracy,pp,2,-1.6666666666666607,-77.9038950852592,74.57056175192588,0.8275098778138421,1.0,1.0
+cell,Moderate,MNIST,TabQ-g0,Random-k (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ-g0,Random-k (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ-g0,Random-k (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ-g0,Random-k (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ-g0,Random-k (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ-g0,Random-k (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ-g0,Random-k (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ-g0,Random-k (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ-g0,Random-k (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ-g0,Random-k (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ-g0,Random-k (baseline),mean_delivered_rate,abs,2,0.020833333333333315,-0.06740419955855663,0.10907086622522326,0.20483276469913442,0.5,1.0
+aggregate,ALL,ALL,TabQ-g0,Random-k (baseline),mean_delivered_rate,abs,2,0.020833333333333315,-0.06740419955855663,0.10907086622522326,0.20483276469913442,0.5,1.0
+cell,Moderate,MNIST,TabQ-g0,Random-k (baseline),jain_delivered,abs,2,-0.2613917170475685,-1.2741894707543575,0.7514060366592205,0.18842872300199331,0.5,1.0
+aggregate,ALL,ALL,TabQ-g0,Random-k (baseline),jain_delivered,abs,2,-0.2613917170475685,-1.2741894707543575,0.7514060366592205,0.18842872300199331,0.5,1.0
+cell,Moderate,MNIST,Thompson,Random-k (baseline),final_test_accuracy,pp,2,4.433333333333334,-92.13382266355048,101.00048933021715,0.6638173648496746,1.0,1.0
+aggregate,ALL,ALL,Thompson,Random-k (baseline),final_test_accuracy,pp,2,4.433333333333334,-92.13382266355048,101.00048933021715,0.6638173648496746,1.0,1.0
+cell,Moderate,MNIST,Thompson,Random-k (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Thompson,Random-k (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Thompson,Random-k (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Thompson,Random-k (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Thompson,Random-k (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Thompson,Random-k (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Thompson,Random-k (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Thompson,Random-k (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Thompson,Random-k (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Thompson,Random-k (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Thompson,Random-k (baseline),mean_delivered_rate,abs,2,-5.551115123125783e-17,-0.3529501315675591,0.352950131567559,0.9999999999999987,1.0,1.0
+aggregate,ALL,ALL,Thompson,Random-k (baseline),mean_delivered_rate,abs,2,-5.551115123125783e-17,-0.3529501315675591,0.352950131567559,0.9999999999999987,1.0,1.0
+cell,Moderate,MNIST,Thompson,Random-k (baseline),jain_delivered,abs,2,-0.06113922339732197,-1.1727568704284352,1.0504784236337912,0.6116938940028197,1.0,1.0
+aggregate,ALL,ALL,Thompson,Random-k (baseline),jain_delivered,abs,2,-0.06113922339732197,-1.1727568704284352,1.0504784236337912,0.6116938940028197,1.0,1.0

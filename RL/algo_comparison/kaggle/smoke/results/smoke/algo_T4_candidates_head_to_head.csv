@@ -1,0 +1,13 @@
+method,versus,metric,unit,n,mean,ci_lo,ci_hi,p_t,p_wilcoxon,p_holm
+DQN,DDQN,final_test_accuracy,pp,2,0.0,0.0,0.0,1.0,1.0,1.0
+DQN,DDQN,total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+DQN,PPO,final_test_accuracy,pp,2,0.0,0.0,0.0,1.0,1.0,1.0
+DQN,PPO,total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+DQN,MAPPO,final_test_accuracy,pp,2,0.0,0.0,0.0,1.0,1.0,1.0
+DQN,MAPPO,total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+DDQN,PPO,final_test_accuracy,pp,2,0.0,0.0,0.0,1.0,1.0,1.0
+DDQN,PPO,total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+DDQN,MAPPO,final_test_accuracy,pp,2,0.0,0.0,0.0,1.0,1.0,1.0
+DDQN,MAPPO,total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+PPO,MAPPO,final_test_accuracy,pp,2,0.0,0.0,0.0,1.0,1.0,1.0
+PPO,MAPPO,total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0

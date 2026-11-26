@@ -1,0 +1,25 @@
+{
+  "id": "saranjpalani/hafi-fl-rl-algos-combo",
+  "title": "HAFI-FL RL Algos Combo",
+  "code_file": "combination.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "hojjatk/mnist-dataset",
+    "zalando-research/fashionmnist",
+    "shayanfazeli/heartbeat",
+    "amananandrai/ag-news-classification-dataset"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "saranjpalani/hafi-fl-rl-algos-t1",
+    "saranjpalani/hafi-fl-rl-algos-t2",
+    "saranjpalani/hafi-fl-rl-algos-t3",
+    "saranjpalani/hafi-fl-rl-algos-t4"
+  ],
+  "model_sources": []
+}

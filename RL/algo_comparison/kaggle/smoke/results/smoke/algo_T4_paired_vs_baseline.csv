@@ -1,0 +1,129 @@
+level,scenario,dataset,method,versus,metric,unit,n,mean,ci_lo,ci_hi,p_t,p_wilcoxon,p_holm
+cell,Moderate,MNIST,DDQN,Always sync (baseline),final_test_accuracy,pp,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DDQN,Always sync (baseline),final_test_accuracy,pp,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DDQN,Always sync (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DDQN,Always sync (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DDQN,Always sync (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DDQN,Always sync (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DDQN,Always sync (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DDQN,Always sync (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DDQN,Always sync (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DDQN,Always sync (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DDQN,Always sync (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DDQN,Always sync (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DDQN,Always sync (baseline),mean_delivered_rate,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DDQN,Always sync (baseline),mean_delivered_rate,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DDQN,Always sync (baseline),jain_delivered,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DDQN,Always sync (baseline),jain_delivered,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DQN,Always sync (baseline),final_test_accuracy,pp,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DQN,Always sync (baseline),final_test_accuracy,pp,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DQN,Always sync (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DQN,Always sync (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DQN,Always sync (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DQN,Always sync (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DQN,Always sync (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DQN,Always sync (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DQN,Always sync (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DQN,Always sync (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DQN,Always sync (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DQN,Always sync (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DQN,Always sync (baseline),mean_delivered_rate,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DQN,Always sync (baseline),mean_delivered_rate,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DQN,Always sync (baseline),jain_delivered,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DQN,Always sync (baseline),jain_delivered,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,MAPPO,Always sync (baseline),final_test_accuracy,pp,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,MAPPO,Always sync (baseline),final_test_accuracy,pp,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,MAPPO,Always sync (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,MAPPO,Always sync (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,MAPPO,Always sync (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,MAPPO,Always sync (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,MAPPO,Always sync (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,MAPPO,Always sync (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,MAPPO,Always sync (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,MAPPO,Always sync (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,MAPPO,Always sync (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,MAPPO,Always sync (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,MAPPO,Always sync (baseline),mean_delivered_rate,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,MAPPO,Always sync (baseline),mean_delivered_rate,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,MAPPO,Always sync (baseline),jain_delivered,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,MAPPO,Always sync (baseline),jain_delivered,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PPO,Always sync (baseline),final_test_accuracy,pp,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PPO,Always sync (baseline),final_test_accuracy,pp,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PPO,Always sync (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PPO,Always sync (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PPO,Always sync (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PPO,Always sync (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PPO,Always sync (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PPO,Always sync (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PPO,Always sync (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PPO,Always sync (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PPO,Always sync (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PPO,Always sync (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PPO,Always sync (baseline),mean_delivered_rate,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PPO,Always sync (baseline),mean_delivered_rate,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PPO,Always sync (baseline),jain_delivered,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PPO,Always sync (baseline),jain_delivered,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Periodic tau=2,Always sync (baseline),final_test_accuracy,pp,2,-4.416666666666664,-19.028802113563557,10.195468780230227,0.16216073721110158,0.5,1.0
+aggregate,ALL,ALL,Periodic tau=2,Always sync (baseline),final_test_accuracy,pp,2,-4.416666666666664,-19.028802113563557,10.195468780230227,0.16216073721110158,0.5,1.0
+cell,Moderate,MNIST,Periodic tau=2,Always sync (baseline),total_bits,pct,2,-10.666877370417193,-11.26925749382573,-10.064497247008656,0.0028294025808091802,0.5,0.022635220646473442
+aggregate,ALL,ALL,Periodic tau=2,Always sync (baseline),total_bits,pct,2,-10.666877370417193,-11.26925749382573,-10.064497247008656,0.0028294025808091802,0.5,0.022635220646473442
+cell,Moderate,MNIST,Periodic tau=2,Always sync (baseline),cloud_facing_bits,pct,2,-51.086956521739125,-64.8980486265566,-37.27586441692165,0.013543058168125512,0.5,0.09480140717687859
+aggregate,ALL,ALL,Periodic tau=2,Always sync (baseline),cloud_facing_bits,pct,2,-51.086956521739125,-64.8980486265566,-37.27586441692165,0.013543058168125512,0.5,0.09480140717687859
+cell,Moderate,MNIST,Periodic tau=2,Always sync (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Periodic tau=2,Always sync (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Periodic tau=2,Always sync (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Periodic tau=2,Always sync (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Periodic tau=2,Always sync (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Periodic tau=2,Always sync (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Periodic tau=2,Always sync (baseline),mean_delivered_rate,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Periodic tau=2,Always sync (baseline),mean_delivered_rate,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Periodic tau=2,Always sync (baseline),jain_delivered,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Periodic tau=2,Always sync (baseline),jain_delivered,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Periodic tau=4,Always sync (baseline),final_test_accuracy,pp,2,-12.950000000000003,-84.31651660296018,58.41651660296017,0.2605257201755999,0.5,1.0
+aggregate,ALL,ALL,Periodic tau=4,Always sync (baseline),final_test_accuracy,pp,2,-12.950000000000003,-84.31651660296018,58.41651660296017,0.2605257201755999,0.5,1.0
+cell,Moderate,MNIST,Periodic tau=4,Always sync (baseline),total_bits,pct,2,-17.33565107458913,-23.961832432083746,-10.709469717094516,0.019145049108748247,0.5,0.13401534376123772
+aggregate,ALL,ALL,Periodic tau=4,Always sync (baseline),total_bits,pct,2,-17.33565107458913,-23.961832432083746,-10.709469717094516,0.019145049108748247,0.5,0.13401534376123772
+cell,Moderate,MNIST,Periodic tau=4,Always sync (baseline),cloud_facing_bits,pct,2,-82.97101449275362,-87.57471186102622,-78.36731712448103,0.0027799813355284257,0.5,0.022239850684227406
+aggregate,ALL,ALL,Periodic tau=4,Always sync (baseline),cloud_facing_bits,pct,2,-82.97101449275362,-87.57471186102622,-78.36731712448103,0.0027799813355284257,0.5,0.022239850684227406
+cell,Moderate,MNIST,Periodic tau=4,Always sync (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Periodic tau=4,Always sync (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Periodic tau=4,Always sync (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Periodic tau=4,Always sync (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Periodic tau=4,Always sync (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Periodic tau=4,Always sync (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Periodic tau=4,Always sync (baseline),mean_delivered_rate,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Periodic tau=4,Always sync (baseline),mean_delivered_rate,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Periodic tau=4,Always sync (baseline),jain_delivered,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Periodic tau=4,Always sync (baseline),jain_delivered,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ,Always sync (baseline),final_test_accuracy,pp,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ,Always sync (baseline),final_test_accuracy,pp,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ,Always sync (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ,Always sync (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ,Always sync (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ,Always sync (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ,Always sync (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ,Always sync (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ,Always sync (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ,Always sync (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ,Always sync (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ,Always sync (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ,Always sync (baseline),mean_delivered_rate,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ,Always sync (baseline),mean_delivered_rate,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ,Always sync (baseline),jain_delivered,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ,Always sync (baseline),jain_delivered,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ-g0,Always sync (baseline),final_test_accuracy,pp,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ-g0,Always sync (baseline),final_test_accuracy,pp,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ-g0,Always sync (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ-g0,Always sync (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ-g0,Always sync (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ-g0,Always sync (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ-g0,Always sync (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ-g0,Always sync (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ-g0,Always sync (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ-g0,Always sync (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ-g0,Always sync (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ-g0,Always sync (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ-g0,Always sync (baseline),mean_delivered_rate,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ-g0,Always sync (baseline),mean_delivered_rate,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ-g0,Always sync (baseline),jain_delivered,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ-g0,Always sync (baseline),jain_delivered,abs,2,0.0,0.0,0.0,1.0,1.0,1.0

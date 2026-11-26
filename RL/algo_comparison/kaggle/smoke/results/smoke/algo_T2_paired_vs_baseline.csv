@@ -1,0 +1,145 @@
+level,scenario,dataset,method,versus,metric,unit,n,mean,ci_lo,ci_hi,p_t,p_wilcoxon,p_holm
+cell,Moderate,MNIST,DDQN,HAFI-FL TopK fixed 10% (baseline),final_test_accuracy,pp,2,-10.750000000000007,-36.37417955180463,14.874179551804616,0.11805576158851602,0.5,0.9444460927081282
+aggregate,ALL,ALL,DDQN,HAFI-FL TopK fixed 10% (baseline),final_test_accuracy,pp,2,-10.750000000000007,-36.37417955180463,14.874179551804616,0.11805576158851602,0.5,0.9444460927081282
+cell,Moderate,MNIST,DDQN,HAFI-FL TopK fixed 10% (baseline),total_bits,pct,2,-79.96752154977979,-79.96752154977979,-79.96752154977979,0.0,0.0,0.0
+aggregate,ALL,ALL,DDQN,HAFI-FL TopK fixed 10% (baseline),total_bits,pct,2,-79.96752154977979,-79.96752154977979,-79.96752154977979,0.0,0.0,0.0
+cell,Moderate,MNIST,DDQN,HAFI-FL TopK fixed 10% (baseline),cloud_facing_bits,pct,2,-79.96752154977979,-79.96752154977979,-79.96752154977979,0.0,0.0,0.0
+aggregate,ALL,ALL,DDQN,HAFI-FL TopK fixed 10% (baseline),cloud_facing_bits,pct,2,-79.96752154977979,-79.96752154977979,-79.96752154977979,0.0,0.0,0.0
+cell,Moderate,MNIST,DDQN,HAFI-FL TopK fixed 10% (baseline),client_uplink_bits,pct,2,-79.96752154977979,-79.96752154977979,-79.96752154977979,0.0,0.0,0.0
+aggregate,ALL,ALL,DDQN,HAFI-FL TopK fixed 10% (baseline),client_uplink_bits,pct,2,-79.96752154977979,-79.96752154977979,-79.96752154977979,0.0,0.0,0.0
+cell,Moderate,MNIST,DDQN,HAFI-FL TopK fixed 10% (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DDQN,HAFI-FL TopK fixed 10% (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DDQN,HAFI-FL TopK fixed 10% (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DDQN,HAFI-FL TopK fixed 10% (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DDQN,HAFI-FL TopK fixed 10% (baseline),mean_delivered_rate,abs,2,0.005208333333333315,-0.06096981633558361,0.07138648300225024,0.49999999999999956,1.0,1.0
+aggregate,ALL,ALL,DDQN,HAFI-FL TopK fixed 10% (baseline),mean_delivered_rate,abs,2,0.005208333333333315,-0.06096981633558361,0.07138648300225024,0.49999999999999956,1.0,1.0
+cell,Moderate,MNIST,DDQN,HAFI-FL TopK fixed 10% (baseline),jain_delivered,abs,2,0.0026270109041122702,-0.03075232748837782,0.03600634929660236,0.49999999999999956,1.0,1.0
+aggregate,ALL,ALL,DDQN,HAFI-FL TopK fixed 10% (baseline),jain_delivered,abs,2,0.0026270109041122702,-0.03075232748837782,0.03600634929660236,0.49999999999999956,1.0,1.0
+cell,Moderate,MNIST,DQN,HAFI-FL TopK fixed 10% (baseline),final_test_accuracy,pp,2,-10.750000000000007,-36.37417955180463,14.874179551804616,0.11805576158851602,0.5,0.9444460927081282
+aggregate,ALL,ALL,DQN,HAFI-FL TopK fixed 10% (baseline),final_test_accuracy,pp,2,-10.750000000000007,-36.37417955180463,14.874179551804616,0.11805576158851602,0.5,0.9444460927081282
+cell,Moderate,MNIST,DQN,HAFI-FL TopK fixed 10% (baseline),total_bits,pct,2,-79.96752154977979,-79.96752154977979,-79.96752154977979,0.0,0.0,0.0
+aggregate,ALL,ALL,DQN,HAFI-FL TopK fixed 10% (baseline),total_bits,pct,2,-79.96752154977979,-79.96752154977979,-79.96752154977979,0.0,0.0,0.0
+cell,Moderate,MNIST,DQN,HAFI-FL TopK fixed 10% (baseline),cloud_facing_bits,pct,2,-79.96752154977979,-79.96752154977979,-79.96752154977979,0.0,0.0,0.0
+aggregate,ALL,ALL,DQN,HAFI-FL TopK fixed 10% (baseline),cloud_facing_bits,pct,2,-79.96752154977979,-79.96752154977979,-79.96752154977979,0.0,0.0,0.0
+cell,Moderate,MNIST,DQN,HAFI-FL TopK fixed 10% (baseline),client_uplink_bits,pct,2,-79.96752154977979,-79.96752154977979,-79.96752154977979,0.0,0.0,0.0
+aggregate,ALL,ALL,DQN,HAFI-FL TopK fixed 10% (baseline),client_uplink_bits,pct,2,-79.96752154977979,-79.96752154977979,-79.96752154977979,0.0,0.0,0.0
+cell,Moderate,MNIST,DQN,HAFI-FL TopK fixed 10% (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DQN,HAFI-FL TopK fixed 10% (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DQN,HAFI-FL TopK fixed 10% (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DQN,HAFI-FL TopK fixed 10% (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DQN,HAFI-FL TopK fixed 10% (baseline),mean_delivered_rate,abs,2,0.005208333333333315,-0.06096981633558361,0.07138648300225024,0.49999999999999956,1.0,1.0
+aggregate,ALL,ALL,DQN,HAFI-FL TopK fixed 10% (baseline),mean_delivered_rate,abs,2,0.005208333333333315,-0.06096981633558361,0.07138648300225024,0.49999999999999956,1.0,1.0
+cell,Moderate,MNIST,DQN,HAFI-FL TopK fixed 10% (baseline),jain_delivered,abs,2,0.0026270109041122702,-0.03075232748837782,0.03600634929660236,0.49999999999999956,1.0,1.0
+aggregate,ALL,ALL,DQN,HAFI-FL TopK fixed 10% (baseline),jain_delivered,abs,2,0.0026270109041122702,-0.03075232748837782,0.03600634929660236,0.49999999999999956,1.0,1.0
+cell,Moderate,MNIST,Fit deadline,HAFI-FL TopK fixed 10% (baseline),final_test_accuracy,pp,2,-3.833333333333343,-79.64702159404486,71.98035492737817,0.636455048945548,1.0,1.0
+aggregate,ALL,ALL,Fit deadline,HAFI-FL TopK fixed 10% (baseline),final_test_accuracy,pp,2,-3.833333333333343,-79.64702159404486,71.98035492737817,0.636455048945548,1.0,1.0
+cell,Moderate,MNIST,Fit deadline,HAFI-FL TopK fixed 10% (baseline),total_bits,pct,2,83.85726242621166,-267.0962613057816,434.8107861582049,0.2025631851080017,0.5,1.0
+aggregate,ALL,ALL,Fit deadline,HAFI-FL TopK fixed 10% (baseline),total_bits,pct,2,83.85726242621166,-267.0962613057816,434.8107861582049,0.2025631851080017,0.5,1.0
+cell,Moderate,MNIST,Fit deadline,HAFI-FL TopK fixed 10% (baseline),cloud_facing_bits,pct,2,83.53990814532288,-263.3812471197144,430.46106341036017,0.2010989672051,0.5,0.6032969016153
+aggregate,ALL,ALL,Fit deadline,HAFI-FL TopK fixed 10% (baseline),cloud_facing_bits,pct,2,83.53990814532288,-263.3812471197144,430.46106341036017,0.2010989672051,0.5,0.6032969016153
+cell,Moderate,MNIST,Fit deadline,HAFI-FL TopK fixed 10% (baseline),client_uplink_bits,pct,2,83.93836407577211,-268.0456538199986,435.9223819715428,0.20293524491640158,0.5,1.0
+aggregate,ALL,ALL,Fit deadline,HAFI-FL TopK fixed 10% (baseline),client_uplink_bits,pct,2,83.93836407577211,-268.0456538199986,435.9223819715428,0.20293524491640158,0.5,1.0
+cell,Moderate,MNIST,Fit deadline,HAFI-FL TopK fixed 10% (baseline),client_misses,abs,2,1.0,1.0,1.0,0.0,0.0,0.0
+aggregate,ALL,ALL,Fit deadline,HAFI-FL TopK fixed 10% (baseline),client_misses,abs,2,1.0,1.0,1.0,0.0,0.0,0.0
+cell,Moderate,MNIST,Fit deadline,HAFI-FL TopK fixed 10% (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Fit deadline,HAFI-FL TopK fixed 10% (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Fit deadline,HAFI-FL TopK fixed 10% (baseline),mean_delivered_rate,abs,2,-0.11205357142857147,-0.5450477506909164,0.3209406078337735,0.18794890080045135,0.5,1.0
+aggregate,ALL,ALL,Fit deadline,HAFI-FL TopK fixed 10% (baseline),mean_delivered_rate,abs,2,-0.11205357142857147,-0.5450477506909164,0.3209406078337735,0.18794890080045135,0.5,1.0
+cell,Moderate,MNIST,Fit deadline,HAFI-FL TopK fixed 10% (baseline),jain_delivered,abs,2,-0.02212812427579336,-0.06301706684468567,0.018760818293098953,0.09193727206979363,0.5,0.735498176558349
+aggregate,ALL,ALL,Fit deadline,HAFI-FL TopK fixed 10% (baseline),jain_delivered,abs,2,-0.02212812427579336,-0.06301706684468567,0.018760818293098953,0.09193727206979363,0.5,0.735498176558349
+cell,Moderate,MNIST,Fit deadline <=10%,HAFI-FL TopK fixed 10% (baseline),final_test_accuracy,pp,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Fit deadline <=10%,HAFI-FL TopK fixed 10% (baseline),final_test_accuracy,pp,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Fit deadline <=10%,HAFI-FL TopK fixed 10% (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Fit deadline <=10%,HAFI-FL TopK fixed 10% (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Fit deadline <=10%,HAFI-FL TopK fixed 10% (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Fit deadline <=10%,HAFI-FL TopK fixed 10% (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Fit deadline <=10%,HAFI-FL TopK fixed 10% (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Fit deadline <=10%,HAFI-FL TopK fixed 10% (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Fit deadline <=10%,HAFI-FL TopK fixed 10% (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Fit deadline <=10%,HAFI-FL TopK fixed 10% (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Fit deadline <=10%,HAFI-FL TopK fixed 10% (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Fit deadline <=10%,HAFI-FL TopK fixed 10% (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Fit deadline <=10%,HAFI-FL TopK fixed 10% (baseline),mean_delivered_rate,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Fit deadline <=10%,HAFI-FL TopK fixed 10% (baseline),mean_delivered_rate,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Fit deadline <=10%,HAFI-FL TopK fixed 10% (baseline),jain_delivered,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Fit deadline <=10%,HAFI-FL TopK fixed 10% (baseline),jain_delivered,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Fixed 100% (full precision),HAFI-FL TopK fixed 10% (baseline),final_test_accuracy,pp,2,-69.30000000000001,-126.05438115606347,-12.545618843936545,0.04097605193335893,0.5,0.3687844674002304
+aggregate,ALL,ALL,Fixed 100% (full precision),HAFI-FL TopK fixed 10% (baseline),final_test_accuracy,pp,2,-69.30000000000001,-126.05438115606347,-12.545618843936545,0.04097605193335893,0.5,0.3687844674002304
+cell,Moderate,MNIST,Fixed 100% (full precision),HAFI-FL TopK fixed 10% (baseline),total_bits,pct,2,428.2955106388554,382.7043298031544,473.88669147455636,0.005333243745622126,0.5,0.031999462473732754
+aggregate,ALL,ALL,Fixed 100% (full precision),HAFI-FL TopK fixed 10% (baseline),total_bits,pct,2,428.2955106388554,382.7043298031544,473.88669147455636,0.005333243745622126,0.5,0.031999462473732754
+cell,Moderate,MNIST,Fixed 100% (full precision),HAFI-FL TopK fixed 10% (baseline),cloud_facing_bits,pct,2,-100.0,-100.0,-100.0,0.0,0.0,0.0
+aggregate,ALL,ALL,Fixed 100% (full precision),HAFI-FL TopK fixed 10% (baseline),cloud_facing_bits,pct,2,-100.0,-100.0,-100.0,0.0,0.0,0.0
+cell,Moderate,MNIST,Fixed 100% (full precision),HAFI-FL TopK fixed 10% (baseline),client_uplink_bits,pct,2,567.8094269521927,567.8094269521927,567.8094269521927,0.0,0.0,0.0
+aggregate,ALL,ALL,Fixed 100% (full precision),HAFI-FL TopK fixed 10% (baseline),client_uplink_bits,pct,2,567.8094269521927,567.8094269521927,567.8094269521927,0.0,0.0,0.0
+cell,Moderate,MNIST,Fixed 100% (full precision),HAFI-FL TopK fixed 10% (baseline),client_misses,abs,2,45.0,-5.824818945728374,95.82481894572837,0.05644008733349522,0.5,0.45152069866796174
+aggregate,ALL,ALL,Fixed 100% (full precision),HAFI-FL TopK fixed 10% (baseline),client_misses,abs,2,45.0,-5.824818945728374,95.82481894572837,0.05644008733349522,0.5,0.45152069866796174
+cell,Moderate,MNIST,Fixed 100% (full precision),HAFI-FL TopK fixed 10% (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Fixed 100% (full precision),HAFI-FL TopK fixed 10% (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Fixed 100% (full precision),HAFI-FL TopK fixed 10% (baseline),mean_delivered_rate,abs,2,-0.9947916666666667,-1.0609698163355836,-0.9286135169977499,0.0033330573589322966,0.5,0.02999751623039067
+aggregate,ALL,ALL,Fixed 100% (full precision),HAFI-FL TopK fixed 10% (baseline),mean_delivered_rate,abs,2,-0.9947916666666667,-1.0609698163355836,-0.9286135169977499,0.0033330573589322966,0.5,0.02999751623039067
+cell,Moderate,MNIST,Fixed 100% (full precision),HAFI-FL TopK fixed 10% (baseline),jain_delivered,abs,2,0.05936720698254366,0.01956129750587856,0.09917311645920876,0.03356313921884416,0.5,0.3020682529695974
+aggregate,ALL,ALL,Fixed 100% (full precision),HAFI-FL TopK fixed 10% (baseline),jain_delivered,abs,2,0.05936720698254366,0.01956129750587856,0.09917311645920876,0.03356313921884416,0.5,0.3020682529695974
+cell,Moderate,MNIST,MAPPO,HAFI-FL TopK fixed 10% (baseline),final_test_accuracy,pp,2,-4.75,-34.609581130615354,25.10958113061535,0.2924810918645537,0.5,1.0
+aggregate,ALL,ALL,MAPPO,HAFI-FL TopK fixed 10% (baseline),final_test_accuracy,pp,2,-4.75,-34.609581130615354,25.10958113061535,0.2924810918645537,0.5,1.0
+cell,Moderate,MNIST,MAPPO,HAFI-FL TopK fixed 10% (baseline),total_bits,pct,2,-49.98482698663954,-49.98482698663954,-49.98482698663954,0.0,0.0,0.0
+aggregate,ALL,ALL,MAPPO,HAFI-FL TopK fixed 10% (baseline),total_bits,pct,2,-49.98482698663954,-49.98482698663954,-49.98482698663954,0.0,0.0,0.0
+cell,Moderate,MNIST,MAPPO,HAFI-FL TopK fixed 10% (baseline),cloud_facing_bits,pct,2,-49.98482698663954,-49.98482698663954,-49.98482698663954,0.0,0.0,0.0
+aggregate,ALL,ALL,MAPPO,HAFI-FL TopK fixed 10% (baseline),cloud_facing_bits,pct,2,-49.98482698663954,-49.98482698663954,-49.98482698663954,0.0,0.0,0.0
+cell,Moderate,MNIST,MAPPO,HAFI-FL TopK fixed 10% (baseline),client_uplink_bits,pct,2,-49.98482698663954,-49.98482698663954,-49.98482698663954,0.0,0.0,0.0
+aggregate,ALL,ALL,MAPPO,HAFI-FL TopK fixed 10% (baseline),client_uplink_bits,pct,2,-49.98482698663954,-49.98482698663954,-49.98482698663954,0.0,0.0,0.0
+cell,Moderate,MNIST,MAPPO,HAFI-FL TopK fixed 10% (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,MAPPO,HAFI-FL TopK fixed 10% (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,MAPPO,HAFI-FL TopK fixed 10% (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,MAPPO,HAFI-FL TopK fixed 10% (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,MAPPO,HAFI-FL TopK fixed 10% (baseline),mean_delivered_rate,abs,2,0.005208333333333315,-0.06096981633558361,0.07138648300225024,0.49999999999999956,1.0,1.0
+aggregate,ALL,ALL,MAPPO,HAFI-FL TopK fixed 10% (baseline),mean_delivered_rate,abs,2,0.005208333333333315,-0.06096981633558361,0.07138648300225024,0.49999999999999956,1.0,1.0
+cell,Moderate,MNIST,MAPPO,HAFI-FL TopK fixed 10% (baseline),jain_delivered,abs,2,0.0026270109041122702,-0.03075232748837782,0.03600634929660236,0.49999999999999956,1.0,1.0
+aggregate,ALL,ALL,MAPPO,HAFI-FL TopK fixed 10% (baseline),jain_delivered,abs,2,0.0026270109041122702,-0.03075232748837782,0.03600634929660236,0.49999999999999956,1.0,1.0
+cell,Moderate,MNIST,PPO,HAFI-FL TopK fixed 10% (baseline),final_test_accuracy,pp,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PPO,HAFI-FL TopK fixed 10% (baseline),final_test_accuracy,pp,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PPO,HAFI-FL TopK fixed 10% (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PPO,HAFI-FL TopK fixed 10% (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PPO,HAFI-FL TopK fixed 10% (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PPO,HAFI-FL TopK fixed 10% (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PPO,HAFI-FL TopK fixed 10% (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PPO,HAFI-FL TopK fixed 10% (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PPO,HAFI-FL TopK fixed 10% (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PPO,HAFI-FL TopK fixed 10% (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PPO,HAFI-FL TopK fixed 10% (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PPO,HAFI-FL TopK fixed 10% (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PPO,HAFI-FL TopK fixed 10% (baseline),mean_delivered_rate,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PPO,HAFI-FL TopK fixed 10% (baseline),mean_delivered_rate,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PPO,HAFI-FL TopK fixed 10% (baseline),jain_delivered,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PPO,HAFI-FL TopK fixed 10% (baseline),jain_delivered,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ,HAFI-FL TopK fixed 10% (baseline),final_test_accuracy,pp,2,-0.5333333333333385,-7.733516017311388,6.666849350644711,0.5192856065436399,1.0,1.0
+aggregate,ALL,ALL,TabQ,HAFI-FL TopK fixed 10% (baseline),final_test_accuracy,pp,2,-0.5333333333333385,-7.733516017311388,6.666849350644711,0.5192856065436399,1.0,1.0
+cell,Moderate,MNIST,TabQ,HAFI-FL TopK fixed 10% (baseline),total_bits,pct,2,-12.598641857181814,-137.16130872347543,111.96402500911181,0.42097011261092804,0.5,1.0
+aggregate,ALL,ALL,TabQ,HAFI-FL TopK fixed 10% (baseline),total_bits,pct,2,-12.598641857181814,-137.16130872347543,111.96402500911181,0.42097011261092804,0.5,1.0
+cell,Moderate,MNIST,TabQ,HAFI-FL TopK fixed 10% (baseline),cloud_facing_bits,pct,2,-22.7277075270627,-40.892181551540354,-4.5632335025850495,0.03999076367520541,0.5,0.19995381837602705
+aggregate,ALL,ALL,TabQ,HAFI-FL TopK fixed 10% (baseline),cloud_facing_bits,pct,2,-22.7277075270627,-40.892181551540354,-4.5632335025850495,0.03999076367520541,0.5,0.19995381837602705
+cell,Moderate,MNIST,TabQ,HAFI-FL TopK fixed 10% (baseline),client_uplink_bits,pct,2,-9.995031697638591,-161.55685066445503,141.56678726917787,0.5559909756110684,1.0,1.0
+aggregate,ALL,ALL,TabQ,HAFI-FL TopK fixed 10% (baseline),client_uplink_bits,pct,2,-9.995031697638591,-161.55685066445503,141.56678726917787,0.5559909756110684,1.0,1.0
+cell,Moderate,MNIST,TabQ,HAFI-FL TopK fixed 10% (baseline),client_misses,abs,2,1.5,-17.55930710464814,20.55930710464814,0.49999999999999956,1.0,1.0
+aggregate,ALL,ALL,TabQ,HAFI-FL TopK fixed 10% (baseline),client_misses,abs,2,1.5,-17.55930710464814,20.55930710464814,0.49999999999999956,1.0,1.0
+cell,Moderate,MNIST,TabQ,HAFI-FL TopK fixed 10% (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ,HAFI-FL TopK fixed 10% (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ,HAFI-FL TopK fixed 10% (baseline),mean_delivered_rate,abs,2,-0.016666666666666663,-0.2284367456072015,0.19510341227386818,0.49999999999999956,1.0,1.0
+aggregate,ALL,ALL,TabQ,HAFI-FL TopK fixed 10% (baseline),mean_delivered_rate,abs,2,-0.016666666666666663,-0.2284367456072015,0.19510341227386818,0.49999999999999956,1.0,1.0
+cell,Moderate,MNIST,TabQ,HAFI-FL TopK fixed 10% (baseline),jain_delivered,abs,2,-0.014973021582733836,-0.20522329933596647,0.1752772561704988,0.49999999999999956,1.0,1.0
+aggregate,ALL,ALL,TabQ,HAFI-FL TopK fixed 10% (baseline),jain_delivered,abs,2,-0.014973021582733836,-0.20522329933596647,0.1752772561704988,0.49999999999999956,1.0,1.0
+cell,Moderate,MNIST,TabQ-g0,HAFI-FL TopK fixed 10% (baseline),final_test_accuracy,pp,2,-0.5333333333333385,-7.733516017311388,6.666849350644711,0.5192856065436399,1.0,1.0
+aggregate,ALL,ALL,TabQ-g0,HAFI-FL TopK fixed 10% (baseline),final_test_accuracy,pp,2,-0.5333333333333385,-7.733516017311388,6.666849350644711,0.5192856065436399,1.0,1.0
+cell,Moderate,MNIST,TabQ-g0,HAFI-FL TopK fixed 10% (baseline),total_bits,pct,2,-12.598641857181814,-137.16130872347543,111.96402500911181,0.42097011261092804,0.5,1.0
+aggregate,ALL,ALL,TabQ-g0,HAFI-FL TopK fixed 10% (baseline),total_bits,pct,2,-12.598641857181814,-137.16130872347543,111.96402500911181,0.42097011261092804,0.5,1.0
+cell,Moderate,MNIST,TabQ-g0,HAFI-FL TopK fixed 10% (baseline),cloud_facing_bits,pct,2,-22.7277075270627,-40.892181551540354,-4.5632335025850495,0.03999076367520541,0.5,0.19995381837602705
+aggregate,ALL,ALL,TabQ-g0,HAFI-FL TopK fixed 10% (baseline),cloud_facing_bits,pct,2,-22.7277075270627,-40.892181551540354,-4.5632335025850495,0.03999076367520541,0.5,0.19995381837602705
+cell,Moderate,MNIST,TabQ-g0,HAFI-FL TopK fixed 10% (baseline),client_uplink_bits,pct,2,-9.995031697638591,-161.55685066445503,141.56678726917787,0.5559909756110684,1.0,1.0
+aggregate,ALL,ALL,TabQ-g0,HAFI-FL TopK fixed 10% (baseline),client_uplink_bits,pct,2,-9.995031697638591,-161.55685066445503,141.56678726917787,0.5559909756110684,1.0,1.0
+cell,Moderate,MNIST,TabQ-g0,HAFI-FL TopK fixed 10% (baseline),client_misses,abs,2,1.5,-17.55930710464814,20.55930710464814,0.49999999999999956,1.0,1.0
+aggregate,ALL,ALL,TabQ-g0,HAFI-FL TopK fixed 10% (baseline),client_misses,abs,2,1.5,-17.55930710464814,20.55930710464814,0.49999999999999956,1.0,1.0
+cell,Moderate,MNIST,TabQ-g0,HAFI-FL TopK fixed 10% (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ-g0,HAFI-FL TopK fixed 10% (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ-g0,HAFI-FL TopK fixed 10% (baseline),mean_delivered_rate,abs,2,-0.016666666666666663,-0.2284367456072015,0.19510341227386818,0.49999999999999956,1.0,1.0
+aggregate,ALL,ALL,TabQ-g0,HAFI-FL TopK fixed 10% (baseline),mean_delivered_rate,abs,2,-0.016666666666666663,-0.2284367456072015,0.19510341227386818,0.49999999999999956,1.0,1.0
+cell,Moderate,MNIST,TabQ-g0,HAFI-FL TopK fixed 10% (baseline),jain_delivered,abs,2,-0.014973021582733836,-0.20522329933596647,0.1752772561704988,0.49999999999999956,1.0,1.0
+aggregate,ALL,ALL,TabQ-g0,HAFI-FL TopK fixed 10% (baseline),jain_delivered,abs,2,-0.014973021582733836,-0.20522329933596647,0.1752772561704988,0.49999999999999956,1.0,1.0

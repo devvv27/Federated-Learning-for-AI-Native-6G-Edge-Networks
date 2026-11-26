@@ -1,0 +1,24 @@
+{
+ "track": "T2",
+ "name": "compression level",
+ "baseline": "HAFI-FL TopK fixed 10% (baseline)",
+ "winner": "TabQ",
+ "ties": [
+  "TabQ-g0"
+ ],
+ "winner_config": {
+  "alpha": 0.15
+ },
+ "winner_config_index": 0,
+ "chosen_configs": {
+  "DQN": 0,
+  "DDQN": 0,
+  "PPO": 0,
+  "MAPPO": 0,
+  "TabQ": 0,
+  "TabQ-g0": 0
+ },
+ "best_rl_candidate_within_margin": "PPO",
+ "rule": "validation seeds [151, 152]; equal weight per (scenario, dataset); eligible if accuracy >= baseline - 1.0 pp; lowest total communication; ties within 1% broken by higher validation accuracy",
+ "failures": []
+}

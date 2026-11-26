@@ -1,0 +1,307 @@
+{
+ "track": "T1",
+ "mode": "smoke",
+ "rounds": 6,
+ "data_source": {
+  "MNIST": "/kaggle/input/datasets/hojjatk/mnist-dataset",
+  "Fashion-MNIST": "/kaggle/input/datasets/zalando-research/fashionmnist"
+ },
+ "train_seeds": [
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108
+ ],
+ "train_episodes": 2,
+ "val_seeds": [
+  151,
+  152,
+  153,
+  154,
+  155
+ ],
+ "test_seeds": [
+  201,
+  202,
+  203,
+  204,
+  205,
+  206,
+  207,
+  208,
+  209,
+  210
+ ],
+ "combo_seeds": [
+  301,
+  302,
+  303,
+  304,
+  305,
+  306,
+  307,
+  308,
+  309,
+  310
+ ],
+ "scenarios": {
+  "Nominal": {
+   "bandwidth_mbps": [
+    5.0,
+    20.0
+   ],
+   "latency_ms": [
+    20.0,
+    120.0
+   ],
+   "deadline_ms": 1000.0,
+   "edge_bandwidth_mbps": [
+    10.0,
+    40.0
+   ],
+   "edge_latency_ms": [
+    10.0,
+    60.0
+   ]
+  },
+  "Moderate": {
+   "bandwidth_mbps": [
+    2.0,
+    10.0
+   ],
+   "latency_ms": [
+    30.0,
+    150.0
+   ],
+   "deadline_ms": 350.0,
+   "edge_bandwidth_mbps": [
+    5.0,
+    20.0
+   ],
+   "edge_latency_ms": [
+    20.0,
+    100.0
+   ]
+  },
+  "Tight": {
+   "bandwidth_mbps": [
+    2.0,
+    10.0
+   ],
+   "latency_ms": [
+    30.0,
+    150.0
+   ],
+   "deadline_ms": 250.0,
+   "edge_bandwidth_mbps": [
+    5.0,
+    20.0
+   ],
+   "edge_latency_ms": [
+    20.0,
+    100.0
+   ]
+  }
+ },
+ "datasets": [
+  "MNIST",
+  "Fashion-MNIST"
+ ],
+ "tracks": {
+  "T1": {
+   "name": "client selection",
+   "kind": "SEL",
+   "hook": "sel",
+   "env": {
+    "num_clients": 40,
+    "selector_k": 3,
+    "link_model": "persistent"
+   },
+   "baseline": "Random-k (baseline)"
+  },
+  "T2": {
+   "name": "compression level",
+   "kind": "AC",
+   "hook": "ac",
+   "env": {},
+   "baseline": "HAFI-FL TopK fixed 10% (baseline)"
+  },
+  "T3": {
+   "name": "client send/skip",
+   "kind": "COM",
+   "hook": "com",
+   "env": {},
+   "baseline": "Always send (baseline)"
+  },
+  "T4": {
+   "name": "edge sync/hold",
+   "kind": "SCH",
+   "hook": "sch",
+   "env": {},
+   "baseline": "Always sync (baseline)"
+  }
+ },
+ "frozen_settings": {
+  "sel": "all available clients (no selection limit; existing HAFI-FL TopK)",
+  "ac": "Top-K 10% (RLC_DEFAULT_FRACTION)",
+  "com": "always send",
+  "sch": "always sync (hold limit TAU_MAX=4 still enforced)"
+ },
+ "grid": {
+  "DQN": [
+   {
+    "lr": 0.001
+   },
+   {
+    "lr": 0.0003
+   }
+  ],
+  "DDQN": [
+   {
+    "lr": 0.001
+   },
+   {
+    "lr": 0.0003
+   }
+  ],
+  "PPO": [
+   {
+    "lr": 0.001
+   },
+   {
+    "lr": 0.0003
+   }
+  ],
+  "MAPPO": [
+   {
+    "lr": 0.001
+   },
+   {
+    "lr": 0.0003
+   }
+  ],
+  "TabQ": [
+   {
+    "alpha": 0.15
+   },
+   {
+    "alpha": 0.3
+   }
+  ],
+  "TabQ-g0": [
+   {
+    "alpha": 0.15
+   },
+   {
+    "alpha": 0.3
+   }
+  ]
+ },
+ "gamma": 0.9,
+ "epsilon_schedule": [
+  0.3,
+  0.05
+ ],
+ "learner_seed": 7,
+ "base_cfg": {
+  "num_clients": 20,
+  "edge_clusters": 4,
+  "rounds": 40,
+  "local_epochs": 1,
+  "batch_size": 64,
+  "lr": 0.2,
+  "hidden": 64,
+  "alpha": 0.18,
+  "dropout_range": [
+   0.2,
+   0.3
+  ],
+  "deadline_ms": 1000.0,
+  "bandwidth_mbps": [
+   5.0,
+   20.0
+  ],
+  "latency_ms": [
+   20.0,
+   120.0
+  ],
+  "edge_bandwidth_mbps": [
+   10.0,
+   40.0
+  ],
+  "edge_latency_ms": [
+   10.0,
+   60.0
+  ],
+  "edge_processing_ms": 5.0,
+  "edge_wait_fraction": 0.65,
+  "edge_quorum_fraction": 0.5,
+  "edge_wait_guard_ms": 5.0,
+  "topk_fraction": 0.1,
+  "fedprox_mu": 0.05,
+  "target_accuracy": 0.8,
+  "train_limit": 15000,
+  "test_limit": 3000,
+  "hafi_reputation": true,
+  "reputation_power": 4.0,
+  "hafi_reputation_reference": "leave_one_out_median",
+  "hafi_cloud_weight_mode": "mass",
+  "personalization_mix": 0.5,
+  "personalization_mode": "FedPer",
+  "client_noise_fraction": 0.0,
+  "client_noise_rate": 1.0,
+  "class_weighted_local_loss": false
+ },
+ "lr_map": {
+  "MNIST": {
+   "HAFI-FL": 0.2,
+   "HAFI-FL TopK": 0.2
+  },
+  "Fashion-MNIST": {
+   "HAFI-FL": 0.1,
+   "HAFI-FL TopK": 0.2
+  }
+ },
+ "reward": {
+  "lambda": 0.3,
+  "miss_penalty": 0.5,
+  "com_skip_cost": 0.25,
+  "loss_scale": 10.0,
+  "sel_loo_clip": 2.0
+ },
+ "csi_noise_sigma": 0.25,
+ "workers": 4,
+ "wall_time_s": 105.73117876052856,
+ "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+ "numpy": "2.1.3",
+ "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+ "result": {
+  "track": "T1",
+  "name": "client selection",
+  "baseline": "Random-k (baseline)",
+  "winner": "DDQN",
+  "ties": [
+   "DQN",
+   "MAPPO"
+  ],
+  "winner_config": {
+   "lr": 0.001
+  },
+  "winner_config_index": 0,
+  "chosen_configs": {
+   "DQN": 0,
+   "DDQN": 0,
+   "PPO": 1,
+   "MAPPO": 1,
+   "TabQ": 0,
+   "TabQ-g0": 0
+  },
+  "best_rl_candidate_within_margin": "DDQN",
+  "rule": "validation seeds [151, 152]; equal weight per (scenario, dataset); eligible if accuracy >= baseline - 1.0 pp; lowest total communication; ties within 1% broken by higher validation accuracy",
+  "failures": []
+ }
+}

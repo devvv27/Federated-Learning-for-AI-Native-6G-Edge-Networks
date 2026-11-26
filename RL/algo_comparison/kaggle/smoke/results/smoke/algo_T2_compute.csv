@@ -1,0 +1,13 @@
+track,scenario,dataset,method,config,lr,train_time_s,optimizer_updates,env_decisions_rewarded,train_episodes,q_states,alpha,chosen
+T2,Moderate,MNIST,DQN,0,0.001,5.803933620452881,0,48,2,,,True
+T2,Moderate,MNIST,DQN,1,0.0003,5.7447733879089355,0,48,2,,,False
+T2,Moderate,MNIST,DDQN,1,0.0003,5.724801778793335,0,48,2,,,False
+T2,Moderate,MNIST,DDQN,0,0.001,5.769984006881714,0,48,2,,,True
+T2,Moderate,MNIST,PPO,0,0.001,5.186715364456177,8,48,2,,,True
+T2,Moderate,MNIST,PPO,1,0.0003,5.125164031982422,8,48,2,,,False
+T2,Moderate,MNIST,MAPPO,0,0.001,5.234299898147583,8,48,2,,,True
+T2,Moderate,MNIST,MAPPO,1,0.0003,5.27654767036438,8,48,2,,,False
+T2,Moderate,MNIST,TabQ,0,,5.658719301223755,48,48,2,9.0,0.15,True
+T2,Moderate,MNIST,TabQ,1,,5.671552896499634,48,48,2,9.0,0.3,False
+T2,Moderate,MNIST,TabQ-g0,0,,5.597054958343506,48,48,2,9.0,0.15,True
+T2,Moderate,MNIST,TabQ-g0,1,,5.5852179527282715,48,48,2,9.0,0.3,False

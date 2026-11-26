@@ -1,0 +1,129 @@
+level,scenario,dataset,method,versus,metric,unit,n,mean,ci_lo,ci_hi,p_t,p_wilcoxon,p_holm
+cell,Moderate,MNIST,"ALL heuristics (FedCS, fit<=10%, skip-if-late, tau=2)","Frozen baseline (Random-k, 10%, send, sync)",final_test_accuracy,pp,2,-11.383333333333336,-33.61919162208946,10.852524955422787,0.0971095378113742,0.5,0.7768763024909936
+aggregate,ALL,ALL,"ALL heuristics (FedCS, fit<=10%, skip-if-late, tau=2)","Frozen baseline (Random-k, 10%, send, sync)",final_test_accuracy,pp,2,-11.383333333333336,-33.61919162208946,10.852524955422787,0.0971095378113742,0.5,0.7768763024909936
+cell,Moderate,MNIST,"ALL heuristics (FedCS, fit<=10%, skip-if-late, tau=2)","Frozen baseline (Random-k, 10%, send, sync)",total_bits,pct,2,-17.48885081121051,-36.947183603706755,1.9694819812857318,0.05560352262585011,0.5,0.27801761312925055
+aggregate,ALL,ALL,"ALL heuristics (FedCS, fit<=10%, skip-if-late, tau=2)","Frozen baseline (Random-k, 10%, send, sync)",total_bits,pct,2,-17.48885081121051,-36.947183603706755,1.9694819812857318,0.05560352262585011,0.5,0.27801761312925055
+cell,Moderate,MNIST,"ALL heuristics (FedCS, fit<=10%, skip-if-late, tau=2)","Frozen baseline (Random-k, 10%, send, sync)",cloud_facing_bits,pct,2,-43.97689340193872,-62.75224291156912,-25.201543892308315,0.021382791312698494,0.5,0.17106233050158795
+aggregate,ALL,ALL,"ALL heuristics (FedCS, fit<=10%, skip-if-late, tau=2)","Frozen baseline (Random-k, 10%, send, sync)",cloud_facing_bits,pct,2,-43.97689340193872,-62.75224291156912,-25.201543892308315,0.021382791312698494,0.5,0.17106233050158795
+cell,Moderate,MNIST,"ALL heuristics (FedCS, fit<=10%, skip-if-late, tau=2)","Frozen baseline (Random-k, 10%, send, sync)",client_uplink_bits,pct,2,-9.72137927703553,-45.00568179966768,25.562923245596615,0.17713461109062195,0.5,0.8856730554531098
+aggregate,ALL,ALL,"ALL heuristics (FedCS, fit<=10%, skip-if-late, tau=2)","Frozen baseline (Random-k, 10%, send, sync)",client_uplink_bits,pct,2,-9.72137927703553,-45.00568179966768,25.562923245596615,0.17713461109062195,0.5,0.8856730554531098
+cell,Moderate,MNIST,"ALL heuristics (FedCS, fit<=10%, skip-if-late, tau=2)","Frozen baseline (Random-k, 10%, send, sync)",client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,"ALL heuristics (FedCS, fit<=10%, skip-if-late, tau=2)","Frozen baseline (Random-k, 10%, send, sync)",client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,"ALL heuristics (FedCS, fit<=10%, skip-if-late, tau=2)","Frozen baseline (Random-k, 10%, send, sync)",edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,"ALL heuristics (FedCS, fit<=10%, skip-if-late, tau=2)","Frozen baseline (Random-k, 10%, send, sync)",edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,"ALL heuristics (FedCS, fit<=10%, skip-if-late, tau=2)","Frozen baseline (Random-k, 10%, send, sync)",mean_delivered_rate,abs,2,0.11111111111111122,-0.4183140862402263,0.6405363084624487,0.22840050243981613,0.5,1.0
+aggregate,ALL,ALL,"ALL heuristics (FedCS, fit<=10%, skip-if-late, tau=2)","Frozen baseline (Random-k, 10%, send, sync)",mean_delivered_rate,abs,2,0.11111111111111122,-0.4183140862402263,0.6405363084624487,0.22840050243981613,0.5,1.0
+cell,Moderate,MNIST,"ALL heuristics (FedCS, fit<=10%, skip-if-late, tau=2)","Frozen baseline (Random-k, 10%, send, sync)",jain_delivered,abs,2,-0.09012464109078339,-1.2052208421322308,1.024971559950664,0.4915377450094025,0.5,0.983075490018805
+aggregate,ALL,ALL,"ALL heuristics (FedCS, fit<=10%, skip-if-late, tau=2)","Frozen baseline (Random-k, 10%, send, sync)",jain_delivered,abs,2,-0.09012464109078339,-1.2052208421322308,1.024971559950664,0.4915377450094025,0.5,0.983075490018805
+cell,Moderate,MNIST,ALL tabular Q (TabQ in every track),"Frozen baseline (Random-k, 10%, send, sync)",final_test_accuracy,pp,2,-10.499999999999996,-43.95967247260447,22.95967247260447,0.1564337048578076,0.5,1.0
+aggregate,ALL,ALL,ALL tabular Q (TabQ in every track),"Frozen baseline (Random-k, 10%, send, sync)",final_test_accuracy,pp,2,-10.499999999999996,-43.95967247260447,22.95967247260447,0.1564337048578076,0.5,1.0
+cell,Moderate,MNIST,ALL tabular Q (TabQ in every track),"Frozen baseline (Random-k, 10%, send, sync)",total_bits,pct,2,46.618079685038026,22.794476080635057,70.44168328944099,0.02559076915120964,0.5,0.1791353840584675
+aggregate,ALL,ALL,ALL tabular Q (TabQ in every track),"Frozen baseline (Random-k, 10%, send, sync)",total_bits,pct,2,46.618079685038026,22.794476080635057,70.44168328944099,0.02559076915120964,0.5,0.1791353840584675
+cell,Moderate,MNIST,ALL tabular Q (TabQ in every track),"Frozen baseline (Random-k, 10%, send, sync)",cloud_facing_bits,pct,2,-23.882932559497227,-107.90983885879083,60.14397373979639,0.17196817638148165,0.5,0.8598408819074083
+aggregate,ALL,ALL,ALL tabular Q (TabQ in every track),"Frozen baseline (Random-k, 10%, send, sync)",cloud_facing_bits,pct,2,-23.882932559497227,-107.90983885879083,60.14397373979639,0.17196817638148165,0.5,0.8598408819074083
+cell,Moderate,MNIST,ALL tabular Q (TabQ in every track),"Frozen baseline (Random-k, 10%, send, sync)",client_uplink_bits,pct,2,67.11506794138205,48.40909018264486,85.82104570011924,0.01396223724103782,0.5,0.09773566068726475
+aggregate,ALL,ALL,ALL tabular Q (TabQ in every track),"Frozen baseline (Random-k, 10%, send, sync)",client_uplink_bits,pct,2,67.11506794138205,48.40909018264486,85.82104570011924,0.01396223724103782,0.5,0.09773566068726475
+cell,Moderate,MNIST,ALL tabular Q (TabQ in every track),"Frozen baseline (Random-k, 10%, send, sync)",client_misses,abs,2,8.0,-30.118614209296283,46.11861420929628,0.22840050243981622,0.5,1.0
+aggregate,ALL,ALL,ALL tabular Q (TabQ in every track),"Frozen baseline (Random-k, 10%, send, sync)",client_misses,abs,2,8.0,-30.118614209296283,46.11861420929628,0.22840050243981622,0.5,1.0
+cell,Moderate,MNIST,ALL tabular Q (TabQ in every track),"Frozen baseline (Random-k, 10%, send, sync)",edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,ALL tabular Q (TabQ in every track),"Frozen baseline (Random-k, 10%, send, sync)",edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,ALL tabular Q (TabQ in every track),"Frozen baseline (Random-k, 10%, send, sync)",mean_delivered_rate,abs,2,-0.076388888888889,-0.16462642178077896,0.011848644003000938,0.05771587675260911,0.5,0.4617270140208729
+aggregate,ALL,ALL,ALL tabular Q (TabQ in every track),"Frozen baseline (Random-k, 10%, send, sync)",mean_delivered_rate,abs,2,-0.076388888888889,-0.16462642178077896,0.011848644003000938,0.05771587675260911,0.5,0.4617270140208729
+cell,Moderate,MNIST,ALL tabular Q (TabQ in every track),"Frozen baseline (Random-k, 10%, send, sync)",jain_delivered,abs,2,-0.28101166441448255,-0.3250913368048819,-0.23693199202408322,0.007858799767548667,0.5,0.06287039814038933
+aggregate,ALL,ALL,ALL tabular Q (TabQ in every track),"Frozen baseline (Random-k, 10%, send, sync)",jain_delivered,abs,2,-0.28101166441448255,-0.3250913368048819,-0.23693199202408322,0.007858799767548667,0.5,0.06287039814038933
+cell,Moderate,MNIST,"All available + fixed (reference, no k limit)","Frozen baseline (Random-k, 10%, send, sync)",final_test_accuracy,pp,2,5.25,-67.3871370766035,77.8871370766035,0.5270738694090019,1.0,1.0
+aggregate,ALL,ALL,"All available + fixed (reference, no k limit)","Frozen baseline (Random-k, 10%, send, sync)",final_test_accuracy,pp,2,5.25,-67.3871370766035,77.8871370766035,0.5270738694090019,1.0,1.0
+cell,Moderate,MNIST,"All available + fixed (reference, no k limit)","Frozen baseline (Random-k, 10%, send, sync)",total_bits,pct,2,120.46716003700277,76.68305953449604,164.2512605395095,0.018205123445873578,0.5,0.14564098756698862
+aggregate,ALL,ALL,"All available + fixed (reference, no k limit)","Frozen baseline (Random-k, 10%, send, sync)",total_bits,pct,2,120.46716003700277,76.68305953449604,164.2512605395095,0.018205123445873578,0.5,0.14564098756698862
+cell,Moderate,MNIST,"All available + fixed (reference, no k limit)","Frozen baseline (Random-k, 10%, send, sync)",cloud_facing_bits,pct,2,14.54545454545454,-54.761116744175105,83.85202583508419,0.22840050243981644,0.5,0.9136020097592658
+aggregate,ALL,ALL,"All available + fixed (reference, no k limit)","Frozen baseline (Random-k, 10%, send, sync)",cloud_facing_bits,pct,2,14.54545454545454,-54.761116744175105,83.85202583508419,0.22840050243981644,0.5,0.9136020097592658
+cell,Moderate,MNIST,"All available + fixed (reference, no k limit)","Frozen baseline (Random-k, 10%, send, sync)",client_uplink_bits,pct,2,151.38888888888889,133.74138231051103,169.03639546726674,0.005840384516195687,0.5,0.04672307612956549
+aggregate,ALL,ALL,"All available + fixed (reference, no k limit)","Frozen baseline (Random-k, 10%, send, sync)",client_uplink_bits,pct,2,151.38888888888889,133.74138231051103,169.03639546726674,0.005840384516195687,0.5,0.04672307612956549
+cell,Moderate,MNIST,"All available + fixed (reference, no k limit)","Frozen baseline (Random-k, 10%, send, sync)",client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,"All available + fixed (reference, no k limit)","Frozen baseline (Random-k, 10%, send, sync)",client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,"All available + fixed (reference, no k limit)","Frozen baseline (Random-k, 10%, send, sync)",edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,"All available + fixed (reference, no k limit)","Frozen baseline (Random-k, 10%, send, sync)",edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,"All available + fixed (reference, no k limit)","Frozen baseline (Random-k, 10%, send, sync)",mean_delivered_rate,abs,2,0.08803553772269013,-0.4083983850153746,0.5844694604607549,0.2659073557197809,0.5,1.0
+aggregate,ALL,ALL,"All available + fixed (reference, no k limit)","Frozen baseline (Random-k, 10%, send, sync)",mean_delivered_rate,abs,2,0.08803553772269013,-0.4083983850153746,0.5844694604607549,0.2659073557197809,0.5,1.0
+cell,Moderate,MNIST,"All available + fixed (reference, no k limit)","Frozen baseline (Random-k, 10%, send, sync)",jain_delivered,abs,2,0.27990758394396165,0.23548952057924855,0.32432564730867475,0.007950357347058342,0.5,0.06287039814038933
+aggregate,ALL,ALL,"All available + fixed (reference, no k limit)","Frozen baseline (Random-k, 10%, send, sync)",jain_delivered,abs,2,0.27990758394396165,0.23548952057924855,0.32432564730867475,0.007950357347058342,0.5,0.06287039814038933
+cell,Moderate,MNIST,Combined winners (frozen),"Frozen baseline (Random-k, 10%, send, sync)",final_test_accuracy,pp,2,-13.583333333333332,-138.3159098293084,111.14924316264174,0.3983957380718022,0.5,1.0
+aggregate,ALL,ALL,Combined winners (frozen),"Frozen baseline (Random-k, 10%, send, sync)",final_test_accuracy,pp,2,-13.583333333333332,-138.3159098293084,111.14924316264174,0.3983957380718022,0.5,1.0
+cell,Moderate,MNIST,Combined winners (frozen),"Frozen baseline (Random-k, 10%, send, sync)",total_bits,pct,2,20.23986983703956,-70.13712956019779,110.61686923427692,0.21514244828507373,0.5,0.8410953073800581
+aggregate,ALL,ALL,Combined winners (frozen),"Frozen baseline (Random-k, 10%, send, sync)",total_bits,pct,2,20.23986983703956,-70.13712956019779,110.61686923427692,0.21514244828507373,0.5,0.8410953073800581
+cell,Moderate,MNIST,Combined winners (frozen),"Frozen baseline (Random-k, 10%, send, sync)",cloud_facing_bits,pct,2,-31.922239984133572,-88.24421478781001,24.39973481954286,0.08783762386549084,0.5,0.527025743192945
+aggregate,ALL,ALL,Combined winners (frozen),"Frozen baseline (Random-k, 10%, send, sync)",cloud_facing_bits,pct,2,-31.922239984133572,-88.24421478781001,24.39973481954286,0.08783762386549084,0.5,0.527025743192945
+cell,Moderate,MNIST,Combined winners (frozen),"Frozen baseline (Random-k, 10%, send, sync)",client_uplink_bits,pct,2,35.61417214125392,-106.75533982669553,177.98368410920335,0.194047941518978,0.5,0.8856730554531098
+aggregate,ALL,ALL,Combined winners (frozen),"Frozen baseline (Random-k, 10%, send, sync)",client_uplink_bits,pct,2,35.61417214125392,-106.75533982669553,177.98368410920335,0.194047941518978,0.5,0.8856730554531098
+cell,Moderate,MNIST,Combined winners (frozen),"Frozen baseline (Random-k, 10%, send, sync)",client_misses,abs,2,6.0,6.0,6.0,0.0,0.0,0.0
+aggregate,ALL,ALL,Combined winners (frozen),"Frozen baseline (Random-k, 10%, send, sync)",client_misses,abs,2,6.0,6.0,6.0,0.0,0.0,0.0
+cell,Moderate,MNIST,Combined winners (frozen),"Frozen baseline (Random-k, 10%, send, sync)",edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Combined winners (frozen),"Frozen baseline (Random-k, 10%, send, sync)",edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Combined winners (frozen),"Frozen baseline (Random-k, 10%, send, sync)",mean_delivered_rate,abs,2,0.013888888888888895,-0.8684864400300054,0.8962642178077833,0.8743340836219975,1.0,1.0
+aggregate,ALL,ALL,Combined winners (frozen),"Frozen baseline (Random-k, 10%, send, sync)",mean_delivered_rate,abs,2,0.013888888888888895,-0.8684864400300054,0.8962642178077833,0.8743340836219975,1.0,1.0
+cell,Moderate,MNIST,Combined winners (frozen),"Frozen baseline (Random-k, 10%, send, sync)",jain_delivered,abs,2,0.16278520651409756,-0.21189224957356606,0.5374626626017611,0.11408350815891644,0.5,0.45633403263566574
+aggregate,ALL,ALL,Combined winners (frozen),"Frozen baseline (Random-k, 10%, send, sync)",jain_delivered,abs,2,0.16278520651409756,-0.21189224957356606,0.5374626626017611,0.11408350815891644,0.5,0.45633403263566574
+cell,Moderate,MNIST,Oracle selection + fixed (privileged upper bound),"Frozen baseline (Random-k, 10%, send, sync)",final_test_accuracy,pp,2,-7.150000000000002,-43.78622365671258,29.48622365671258,0.2440268541477349,0.5,1.0
+aggregate,ALL,ALL,Oracle selection + fixed (privileged upper bound),"Frozen baseline (Random-k, 10%, send, sync)",final_test_accuracy,pp,2,-7.150000000000002,-43.78622365671258,29.48622365671258,0.2440268541477349,0.5,1.0
+cell,Moderate,MNIST,Oracle selection + fixed (privileged upper bound),"Frozen baseline (Random-k, 10%, send, sync)",total_bits,pct,2,3.237742830712298,-10.867202297611984,17.34268795903658,0.21027382684501453,0.5,0.8410953073800581
+aggregate,ALL,ALL,Oracle selection + fixed (privileged upper bound),"Frozen baseline (Random-k, 10%, send, sync)",total_bits,pct,2,3.237742830712298,-10.867202297611984,17.34268795903658,0.21027382684501453,0.5,0.8410953073800581
+cell,Moderate,MNIST,Oracle selection + fixed (privileged upper bound),"Frozen baseline (Random-k, 10%, send, sync)",cloud_facing_bits,pct,2,14.54545454545454,-54.761116744175105,83.85202583508419,0.22840050243981644,0.5,0.9136020097592658
+aggregate,ALL,ALL,Oracle selection + fixed (privileged upper bound),"Frozen baseline (Random-k, 10%, send, sync)",cloud_facing_bits,pct,2,14.54545454545454,-54.761116744175105,83.85202583508419,0.22840050243981644,0.5,0.9136020097592658
+cell,Moderate,MNIST,Oracle selection + fixed (privileged upper bound),"Frozen baseline (Random-k, 10%, send, sync)",client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Oracle selection + fixed (privileged upper bound),"Frozen baseline (Random-k, 10%, send, sync)",client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Oracle selection + fixed (privileged upper bound),"Frozen baseline (Random-k, 10%, send, sync)",client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Oracle selection + fixed (privileged upper bound),"Frozen baseline (Random-k, 10%, send, sync)",client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Oracle selection + fixed (privileged upper bound),"Frozen baseline (Random-k, 10%, send, sync)",edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Oracle selection + fixed (privileged upper bound),"Frozen baseline (Random-k, 10%, send, sync)",edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Oracle selection + fixed (privileged upper bound),"Frozen baseline (Random-k, 10%, send, sync)",mean_delivered_rate,abs,2,0.18749999999999994,-0.43016273024322665,0.8051627302432265,0.16149394533933467,0.5,0.968963672036008
+aggregate,ALL,ALL,Oracle selection + fixed (privileged upper bound),"Frozen baseline (Random-k, 10%, send, sync)",mean_delivered_rate,abs,2,0.18749999999999994,-0.43016273024322665,0.8051627302432265,0.16149394533933467,0.5,0.968963672036008
+cell,Moderate,MNIST,Oracle selection + fixed (privileged upper bound),"Frozen baseline (Random-k, 10%, send, sync)",jain_delivered,abs,2,-0.12334943008155333,-0.29733845383134694,0.05063959366824025,0.0703840753538402,0.5,0.35192037676920096
+aggregate,ALL,ALL,Oracle selection + fixed (privileged upper bound),"Frozen baseline (Random-k, 10%, send, sync)",jain_delivered,abs,2,-0.12334943008155333,-0.29733845383134694,0.05063959366824025,0.0703840753538402,0.5,0.35192037676920096
+cell,Moderate,MNIST,Winner T1 only (DDQN),"Frozen baseline (Random-k, 10%, send, sync)",final_test_accuracy,pp,2,-5.416666666666664,-63.653438375313804,52.820105041980476,0.4470706478808203,0.5,1.0
+aggregate,ALL,ALL,Winner T1 only (DDQN),"Frozen baseline (Random-k, 10%, send, sync)",final_test_accuracy,pp,2,-5.416666666666664,-63.653438375313804,52.820105041980476,0.4470706478808203,0.5,1.0
+cell,Moderate,MNIST,Winner T1 only (DDQN),"Frozen baseline (Random-k, 10%, send, sync)",total_bits,pct,2,2.1623496762257166,-11.795668940345063,16.120368292796496,0.29923937446843074,0.5,0.8410953073800581
+aggregate,ALL,ALL,Winner T1 only (DDQN),"Frozen baseline (Random-k, 10%, send, sync)",total_bits,pct,2,2.1623496762257166,-11.795668940345063,16.120368292796496,0.29923937446843074,0.5,0.8410953073800581
+cell,Moderate,MNIST,Winner T1 only (DDQN),"Frozen baseline (Random-k, 10%, send, sync)",cloud_facing_bits,pct,2,9.772727272727266,-56.64607021316773,76.19152475862226,0.3126844581362413,0.5,0.9136020097592658
+aggregate,ALL,ALL,Winner T1 only (DDQN),"Frozen baseline (Random-k, 10%, send, sync)",cloud_facing_bits,pct,2,9.772727272727266,-56.64607021316773,76.19152475862226,0.3126844581362413,0.5,0.9136020097592658
+cell,Moderate,MNIST,Winner T1 only (DDQN),"Frozen baseline (Random-k, 10%, send, sync)",client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Winner T1 only (DDQN),"Frozen baseline (Random-k, 10%, send, sync)",client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Winner T1 only (DDQN),"Frozen baseline (Random-k, 10%, send, sync)",client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Winner T1 only (DDQN),"Frozen baseline (Random-k, 10%, send, sync)",client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Winner T1 only (DDQN),"Frozen baseline (Random-k, 10%, send, sync)",edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Winner T1 only (DDQN),"Frozen baseline (Random-k, 10%, send, sync)",edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Winner T1 only (DDQN),"Frozen baseline (Random-k, 10%, send, sync)",mean_delivered_rate,abs,2,0.09027777777777762,-0.527384952465449,0.7079405080210042,0.3144528418445157,0.5,1.0
+aggregate,ALL,ALL,Winner T1 only (DDQN),"Frozen baseline (Random-k, 10%, send, sync)",mean_delivered_rate,abs,2,0.09027777777777762,-0.527384952465449,0.7079405080210042,0.3144528418445157,0.5,1.0
+cell,Moderate,MNIST,Winner T1 only (DDQN),"Frozen baseline (Random-k, 10%, send, sync)",jain_delivered,abs,2,0.16636479923427788,0.11009271585147651,0.22263688261707926,0.01694311553553983,0.5,0.10165869321323898
+aggregate,ALL,ALL,Winner T1 only (DDQN),"Frozen baseline (Random-k, 10%, send, sync)",jain_delivered,abs,2,0.16636479923427788,0.11009271585147651,0.22263688261707926,0.01694311553553983,0.5,0.10165869321323898
+cell,Moderate,MNIST,Winner T2 only (TabQ),"Frozen baseline (Random-k, 10%, send, sync)",final_test_accuracy,pp,2,-25.366666666666667,-116.85134076897768,66.11800743564436,0.1760656321007311,0.5,1.0
+aggregate,ALL,ALL,Winner T2 only (TabQ),"Frozen baseline (Random-k, 10%, send, sync)",final_test_accuracy,pp,2,-25.366666666666667,-116.85134076897768,66.11800743564436,0.1760656321007311,0.5,1.0
+cell,Moderate,MNIST,Winner T2 only (TabQ),"Frozen baseline (Random-k, 10%, send, sync)",total_bits,pct,2,38.26791183198919,14.817888890341223,61.717934773637154,0.03067866210426143,0.5,0.1840719726255686
+aggregate,ALL,ALL,Winner T2 only (TabQ),"Frozen baseline (Random-k, 10%, send, sync)",total_bits,pct,2,38.26791183198919,14.817888890341223,61.717934773637154,0.03067866210426143,0.5,0.1840719726255686
+cell,Moderate,MNIST,Winner T2 only (TabQ),"Frozen baseline (Random-k, 10%, send, sync)",cloud_facing_bits,pct,2,-27.471532891886874,-53.15483088085358,-1.7882349029201663,0.046757391273677,0.5,0.327301738915739
+aggregate,ALL,ALL,Winner T2 only (TabQ),"Frozen baseline (Random-k, 10%, send, sync)",cloud_facing_bits,pct,2,-27.471532891886874,-53.15483088085358,-1.7882349029201663,0.046757391273677,0.5,0.327301738915739
+cell,Moderate,MNIST,Winner T2 only (TabQ),"Frozen baseline (Random-k, 10%, send, sync)",client_uplink_bits,pct,2,57.43947539648041,23.03945151139863,91.83949928156218,0.029984116306836932,0.5,0.1799046978410216
+aggregate,ALL,ALL,Winner T2 only (TabQ),"Frozen baseline (Random-k, 10%, send, sync)",client_uplink_bits,pct,2,57.43947539648041,23.03945151139863,91.83949928156218,0.029984116306836932,0.5,0.1799046978410216
+cell,Moderate,MNIST,Winner T2 only (TabQ),"Frozen baseline (Random-k, 10%, send, sync)",client_misses,abs,2,8.0,-4.706204736432094,20.706204736432092,0.07916684832113108,0.5,0.5541679382479175
+aggregate,ALL,ALL,Winner T2 only (TabQ),"Frozen baseline (Random-k, 10%, send, sync)",client_misses,abs,2,8.0,-4.706204736432094,20.706204736432092,0.07916684832113108,0.5,0.5541679382479175
+cell,Moderate,MNIST,Winner T2 only (TabQ),"Frozen baseline (Random-k, 10%, send, sync)",edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Winner T2 only (TabQ),"Frozen baseline (Random-k, 10%, send, sync)",edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Winner T2 only (TabQ),"Frozen baseline (Random-k, 10%, send, sync)",mean_delivered_rate,abs,2,-0.09722222222222221,-0.2736972880060021,0.07925284356155768,0.0903344706017335,0.5,0.6323412942121345
+aggregate,ALL,ALL,Winner T2 only (TabQ),"Frozen baseline (Random-k, 10%, send, sync)",mean_delivered_rate,abs,2,-0.09722222222222221,-0.2736972880060021,0.07925284356155768,0.0903344706017335,0.5,0.6323412942121345
+cell,Moderate,MNIST,Winner T2 only (TabQ),"Frozen baseline (Random-k, 10%, send, sync)",jain_delivered,abs,2,-0.054609375884081546,-0.3076346048051654,0.19841585303700232,0.22260641365648534,0.5,0.667819240969456
+aggregate,ALL,ALL,Winner T2 only (TabQ),"Frozen baseline (Random-k, 10%, send, sync)",jain_delivered,abs,2,-0.054609375884081546,-0.3076346048051654,0.19841585303700232,0.22260641365648534,0.5,0.667819240969456
+cell,Moderate,MNIST,Winner T4 only (TabQ),"Frozen baseline (Random-k, 10%, send, sync)",final_test_accuracy,pp,2,-3.13333333333334,-47.18150975296463,40.91484308629795,0.5321252177357839,1.0,1.0
+aggregate,ALL,ALL,Winner T4 only (TabQ),"Frozen baseline (Random-k, 10%, send, sync)",final_test_accuracy,pp,2,-3.13333333333334,-47.18150975296463,40.91484308629795,0.5321252177357839,1.0,1.0
+cell,Moderate,MNIST,Winner T4 only (TabQ),"Frozen baseline (Random-k, 10%, send, sync)",total_bits,pct,2,-1.0869565217391297,-14.898048626556614,12.724135583078356,0.49999999999999956,1.0,0.8410953073800581
+aggregate,ALL,ALL,Winner T4 only (TabQ),"Frozen baseline (Random-k, 10%, send, sync)",total_bits,pct,2,-1.0869565217391297,-14.898048626556614,12.724135583078356,0.49999999999999956,1.0,0.8410953073800581
+cell,Moderate,MNIST,Winner T4 only (TabQ),"Frozen baseline (Random-k, 10%, send, sync)",cloud_facing_bits,pct,2,-4.999999999999999,-68.53102368216047,58.531023682160466,0.49999999999999956,1.0,0.9136020097592658
+aggregate,ALL,ALL,Winner T4 only (TabQ),"Frozen baseline (Random-k, 10%, send, sync)",cloud_facing_bits,pct,2,-4.999999999999999,-68.53102368216047,58.531023682160466,0.49999999999999956,1.0,0.9136020097592658
+cell,Moderate,MNIST,Winner T4 only (TabQ),"Frozen baseline (Random-k, 10%, send, sync)",client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Winner T4 only (TabQ),"Frozen baseline (Random-k, 10%, send, sync)",client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Winner T4 only (TabQ),"Frozen baseline (Random-k, 10%, send, sync)",client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Winner T4 only (TabQ),"Frozen baseline (Random-k, 10%, send, sync)",client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Winner T4 only (TabQ),"Frozen baseline (Random-k, 10%, send, sync)",edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Winner T4 only (TabQ),"Frozen baseline (Random-k, 10%, send, sync)",edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Winner T4 only (TabQ),"Frozen baseline (Random-k, 10%, send, sync)",mean_delivered_rate,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Winner T4 only (TabQ),"Frozen baseline (Random-k, 10%, send, sync)",mean_delivered_rate,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Winner T4 only (TabQ),"Frozen baseline (Random-k, 10%, send, sync)",jain_delivered,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Winner T4 only (TabQ),"Frozen baseline (Random-k, 10%, send, sync)",jain_delivered,abs,2,0.0,0.0,0.0,1.0,1.0,1.0

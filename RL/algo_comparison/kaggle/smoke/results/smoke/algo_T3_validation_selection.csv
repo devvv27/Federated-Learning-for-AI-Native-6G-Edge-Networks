@@ -1,0 +1,9 @@
+method,acc_delta_pp,comm_ratio,cloud_ratio,worst_cell_acc_delta_pp,n_cells,policy,within_margin,pareto_optimal,role,winner,tied_with_winner
+Skip if late,-1.8000000000000016,0.9385964912280702,1.0,-1.8000000000000016,1,Skip if late,False,True,heuristic,False,False
+Always send (baseline),0.0,1.0,1.0,0.0,1,Always send (baseline),True,True,baseline,True,False
+DQN,0.0,1.0,1.0,0.0,1,DQN,True,True,candidate,False,True
+DDQN,0.0,1.0,1.0,0.0,1,DDQN,True,True,candidate,False,True
+MAPPO,0.0,1.0,1.0,0.0,1,MAPPO,True,True,candidate,False,True
+PPO,0.0,1.0,1.0,0.0,1,PPO,True,True,candidate,False,True
+TabQ,0.0,1.0,1.0,0.0,1,TabQ,True,True,tabular baseline,False,True
+TabQ-g0,0.0,1.0,1.0,0.0,1,TabQ-g0,True,True,tabular baseline,False,True

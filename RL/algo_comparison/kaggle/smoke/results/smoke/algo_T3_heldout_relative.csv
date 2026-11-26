@@ -1,0 +1,9 @@
+method,acc_delta_pp,comm_ratio,cloud_ratio,worst_cell_acc_delta_pp,n_cells,pareto_optimal,role
+Always send (baseline),0.0,1.0,1.0,0.0,1,True,baseline
+DDQN,0.0,1.0,1.0,0.0,1,True,candidate
+DQN,0.0,1.0,1.0,0.0,1,True,candidate
+MAPPO,0.0,1.0,1.0,0.0,1,True,candidate
+PPO,0.0,1.0,1.0,0.0,1,True,candidate
+Skip if late,-2.0499999999999963,0.9688888888888889,1.0,-2.0499999999999963,1,True,heuristic
+TabQ,0.0,1.0,1.0,0.0,1,True,tabular baseline
+TabQ-g0,0.0,1.0,1.0,0.0,1,True,tabular baseline

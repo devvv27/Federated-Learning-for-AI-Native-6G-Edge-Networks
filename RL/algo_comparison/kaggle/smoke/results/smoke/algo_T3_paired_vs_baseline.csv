@@ -1,0 +1,113 @@
+level,scenario,dataset,method,versus,metric,unit,n,mean,ci_lo,ci_hi,p_t,p_wilcoxon,p_holm
+cell,Moderate,MNIST,DDQN,Always send (baseline),final_test_accuracy,pp,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DDQN,Always send (baseline),final_test_accuracy,pp,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DDQN,Always send (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DDQN,Always send (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DDQN,Always send (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DDQN,Always send (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DDQN,Always send (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DDQN,Always send (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DDQN,Always send (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DDQN,Always send (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DDQN,Always send (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DDQN,Always send (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DDQN,Always send (baseline),mean_delivered_rate,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DDQN,Always send (baseline),mean_delivered_rate,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DDQN,Always send (baseline),jain_delivered,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DDQN,Always send (baseline),jain_delivered,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DQN,Always send (baseline),final_test_accuracy,pp,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DQN,Always send (baseline),final_test_accuracy,pp,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DQN,Always send (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DQN,Always send (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DQN,Always send (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DQN,Always send (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DQN,Always send (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DQN,Always send (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DQN,Always send (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DQN,Always send (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DQN,Always send (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DQN,Always send (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DQN,Always send (baseline),mean_delivered_rate,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DQN,Always send (baseline),mean_delivered_rate,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,DQN,Always send (baseline),jain_delivered,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,DQN,Always send (baseline),jain_delivered,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,MAPPO,Always send (baseline),final_test_accuracy,pp,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,MAPPO,Always send (baseline),final_test_accuracy,pp,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,MAPPO,Always send (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,MAPPO,Always send (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,MAPPO,Always send (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,MAPPO,Always send (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,MAPPO,Always send (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,MAPPO,Always send (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,MAPPO,Always send (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,MAPPO,Always send (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,MAPPO,Always send (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,MAPPO,Always send (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,MAPPO,Always send (baseline),mean_delivered_rate,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,MAPPO,Always send (baseline),mean_delivered_rate,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,MAPPO,Always send (baseline),jain_delivered,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,MAPPO,Always send (baseline),jain_delivered,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PPO,Always send (baseline),final_test_accuracy,pp,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PPO,Always send (baseline),final_test_accuracy,pp,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PPO,Always send (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PPO,Always send (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PPO,Always send (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PPO,Always send (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PPO,Always send (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PPO,Always send (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PPO,Always send (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PPO,Always send (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PPO,Always send (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PPO,Always send (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PPO,Always send (baseline),mean_delivered_rate,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PPO,Always send (baseline),mean_delivered_rate,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,PPO,Always send (baseline),jain_delivered,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,PPO,Always send (baseline),jain_delivered,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Skip if late,Always send (baseline),final_test_accuracy,pp,2,-2.049999999999997,-21.321077183588663,17.22107718358867,0.40550467510134675,0.5,1.0
+aggregate,ALL,ALL,Skip if late,Always send (baseline),final_test_accuracy,pp,2,-2.049999999999997,-21.321077183588663,17.22107718358867,0.40550467510134675,0.5,1.0
+cell,Moderate,MNIST,Skip if late,Always send (baseline),total_bits,pct,2,-3.1131479140328713,-8.936155773649315,2.7098599455835712,0.09304732252887761,0.5,0.6513312577021433
+aggregate,ALL,ALL,Skip if late,Always send (baseline),total_bits,pct,2,-3.1131479140328713,-8.936155773649315,2.7098599455835712,0.09304732252887761,0.5,0.6513312577021433
+cell,Moderate,MNIST,Skip if late,Always send (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Skip if late,Always send (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Skip if late,Always send (baseline),client_uplink_bits,pct,2,-3.939393939393937,-11.640124082686095,3.761336203898221,0.09717958069505765,0.5,0.6802570648654036
+aggregate,ALL,ALL,Skip if late,Always send (baseline),client_uplink_bits,pct,2,-3.939393939393937,-11.640124082686095,3.761336203898221,0.09717958069505765,0.5,0.6802570648654036
+cell,Moderate,MNIST,Skip if late,Always send (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Skip if late,Always send (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Skip if late,Always send (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,Skip if late,Always send (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,Skip if late,Always send (baseline),mean_delivered_rate,abs,2,-0.03973214285714277,-0.11095243726273979,0.031488151548454246,0.08922150010560813,0.5,0.6245505007392569
+aggregate,ALL,ALL,Skip if late,Always send (baseline),mean_delivered_rate,abs,2,-0.03973214285714277,-0.11095243726273979,0.031488151548454246,0.08922150010560813,0.5,0.6245505007392569
+cell,Moderate,MNIST,Skip if late,Always send (baseline),jain_delivered,abs,2,-0.016250758761407802,-0.06779198190682142,0.03529046438400583,0.15572568122491895,0.5,1.0
+aggregate,ALL,ALL,Skip if late,Always send (baseline),jain_delivered,abs,2,-0.016250758761407802,-0.06779198190682142,0.03529046438400583,0.15572568122491895,0.5,1.0
+cell,Moderate,MNIST,TabQ,Always send (baseline),final_test_accuracy,pp,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ,Always send (baseline),final_test_accuracy,pp,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ,Always send (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ,Always send (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ,Always send (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ,Always send (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ,Always send (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ,Always send (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ,Always send (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ,Always send (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ,Always send (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ,Always send (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ,Always send (baseline),mean_delivered_rate,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ,Always send (baseline),mean_delivered_rate,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ,Always send (baseline),jain_delivered,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ,Always send (baseline),jain_delivered,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ-g0,Always send (baseline),final_test_accuracy,pp,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ-g0,Always send (baseline),final_test_accuracy,pp,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ-g0,Always send (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ-g0,Always send (baseline),total_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ-g0,Always send (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ-g0,Always send (baseline),cloud_facing_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ-g0,Always send (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ-g0,Always send (baseline),client_uplink_bits,pct,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ-g0,Always send (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ-g0,Always send (baseline),client_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ-g0,Always send (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ-g0,Always send (baseline),edge_misses,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ-g0,Always send (baseline),mean_delivered_rate,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ-g0,Always send (baseline),mean_delivered_rate,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+cell,Moderate,MNIST,TabQ-g0,Always send (baseline),jain_delivered,abs,2,0.0,0.0,0.0,1.0,1.0,1.0
+aggregate,ALL,ALL,TabQ-g0,Always send (baseline),jain_delivered,abs,2,0.0,0.0,0.0,1.0,1.0,1.0

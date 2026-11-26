@@ -1,0 +1,10 @@
+[13:31:07] track=REPRO mode=full rounds=40 cpus=4 data={'MNIST': '/kaggle/input/datasets/hojjatk/mnist-dataset', 'Fashion-MNIST': '/kaggle/input/datasets/zalando-research/fashionmnist'}
+[13:31:42]   reproduction HAFI-FL TopK fixed 10% (baseline) Nominal/MNIST/201: acc 0.8993 vs 0.8993, bits 186060602 vs 186060602 -> MATCH
+[13:31:50]   reproduction HAFI-FL TopK fixed 10% (baseline) Tight/Fashion-MNIST/203: acc 0.7067 vs 0.7067, bits 172404778 vs 172404778 -> MATCH
+[13:32:00]   reproduction Fit deadline Nominal/MNIST/201: acc 0.9010 vs 0.9010, bits 1242530240 vs 1242530240 -> MATCH
+[13:32:09]   reproduction Fit deadline Tight/Fashion-MNIST/203: acc 0.7457 vs 0.7457, bits 168557538 vs 168557538 -> MATCH
+[13:32:25]   reproduction Skip if late Nominal/MNIST/201: acc 0.8993 vs 0.8993, bits 186060602 vs 186060602 -> MATCH
+[13:32:32]   reproduction Skip if late Tight/Fashion-MNIST/203: acc 0.4787 vs 0.4787, bits 118756898 vs 118756898 -> MATCH
+[13:32:48]   reproduction Periodic tau=2 Nominal/MNIST/201: acc 0.8947 vs 0.8947, bits 166552282 vs 166552282 -> MATCH
+[13:32:56]   reproduction Periodic tau=2 Tight/Fashion-MNIST/203: acc 0.3783 vs 0.3783, bits 161431348 vs 161431348 -> MATCH
+[13:32:57] done in 2.0 min

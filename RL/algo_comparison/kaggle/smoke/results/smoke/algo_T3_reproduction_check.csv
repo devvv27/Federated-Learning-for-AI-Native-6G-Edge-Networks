@@ -1,0 +1,5 @@
+method,existing_method,scenario,dataset,seed,acc_new,acc_old,bits_new,bits_old,cloud_new,cloud_old,match
+Always send (baseline),HAFI-FL TopK (fixed 10%),Moderate,MNIST,201,0.7703333333333333,0.8976666666666666,27311648.0,186060602.0,5852496.0,39016640.0,False
+Always send (baseline),HAFI-FL TopK (fixed 10%),Moderate,MNIST,202,0.8386666666666667,0.908,27555502.0,186060602.0,5608642.0,38772786.0,False
+Skip if late,COM heuristic: skip if late,Moderate,MNIST,201,0.765,0.901,26336232.0,177525712.0,5852496.0,38772786.0,False
+Skip if late,COM heuristic: skip if late,Moderate,MNIST,202,0.803,0.9076666666666666,26823940.0,179720398.0,5608642.0,38772786.0,False
