@@ -9,7 +9,7 @@ import argparse, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from hafi_rl import sim_base as S, env as E, experiment as X
 from hafi_rl.model_io import load_model
-from hafi_rl.v2 import scen_ctx
+from hafi_rl.context import scen_ctx
 
 HOOK = {'client_selection': 'sel', 'compression': 'ac', 'adaptive_comm': 'com', 'scheduling': 'sch'}
 

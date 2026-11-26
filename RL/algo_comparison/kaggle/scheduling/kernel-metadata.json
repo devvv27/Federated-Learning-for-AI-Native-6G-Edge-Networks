@@ -1,7 +1,7 @@
 {
-  "id": "saranjpalani/hafi-fl-rl-algos-v2-combo",
-  "title": "HAFI-FL RL Algos V2 Combo",
-  "code_file": "v2_combination.ipynb",
+  "id": "saranjpalani/hafi-fl-rl-algos-t4",
+  "title": "HAFI-FL RL Algos T4",
+  "code_file": "scheduling.ipynb",
   "language": "python",
   "kernel_type": "notebook",
   "is_private": true,
@@ -15,11 +15,6 @@
     "amananandrai/ag-news-classification-dataset"
   ],
   "competition_sources": [],
-  "kernel_sources": [
-    "saranjpalani/hafi-fl-rl-algos-v2-t1",
-    "saranjpalani/hafi-fl-rl-algos-v2-t2",
-    "saranjpalani/hafi-fl-rl-algos-v2-t3",
-    "saranjpalani/hafi-fl-rl-algos-v2-t4"
-  ],
+  "kernel_sources": [],
   "model_sources": []
 }

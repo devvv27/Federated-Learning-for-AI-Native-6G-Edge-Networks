@@ -1,7 +1,7 @@
 {
-  "id": "saranjpalani/hafi-fl-rl-algos-t4",
-  "title": "HAFI-FL RL Algos T4",
-  "code_file": "t4_sync_hold.ipynb",
+  "id": "saranjpalani/hafi-fl-rl-algos-t1",
+  "title": "HAFI-FL RL Algos T1",
+  "code_file": "client_selection.ipynb",
   "language": "python",
   "kernel_type": "notebook",
   "is_private": true,

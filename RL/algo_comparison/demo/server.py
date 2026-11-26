@@ -13,10 +13,10 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
 import numpy as np
 from hafi_rl import sim_base as S, env as E, experiment as X, model_io
-from hafi_rl.v2 import scen_ctx
+from hafi_rl.context import scen_ctx
 
-PARTS = {'client_selection': ('T1', 'sel', 't1_selection'), 'compression': ('T2', 'ac', 't2_compression'),
-         'adaptive_comm': ('T3', 'com', 't3_send_skip'), 'scheduling': ('T4', 'sch', 't4_sync_hold')}
+PARTS = {'client_selection': ('T1', 'sel', 'client_selection'), 'compression': ('T2', 'ac', 'compression'),
+         'adaptive_comm': ('T3', 'com', 'adaptive_comm'), 'scheduling': ('T4', 'sch', 'scheduling')}
 LEARNERS = ['DQN', 'DDQN', 'PPO', 'MAPPO', 'TabQ', 'TabQ-g0']
 JOINT_ALGO = {'client_selection': 'bandit', 'compression': 'MAPPO', 'adaptive_comm': 'DDQN', 'scheduling': 'DDQN'}
 

@@ -1,6 +1,6 @@
 # Results: DQN vs DDQN vs PPO vs MAPPO for HAFI-FL control
 
-Setup and protocol: [README.md](README.md). Every number below comes from the Kaggle outputs committed under
+Setup, protocol and where every file is: [README.md](README.md). Every number below comes from the Kaggle outputs committed under
 `kaggle/<run>/results/`. Nothing was rerun or edited by hand. **Held-out** means evaluation seeds that were never
 used for training, tuning or choosing a winner. "pp" means percentage points of test accuracy.
 
@@ -140,19 +140,15 @@ latency, and behaviour beyond 40 rounds.
 
 _Pending: the Kaggle run `saranjpalani/hafi-fl-rl-final-joint` is still running. This section will be filled in from its outputs._
 
-## v2
-
-Cancelled by the user before any results. It is not reported. Its scenario-context and bandit code is reused by the final joint run.
-
 ## Files
 
 | Run | Folder |
 |---|---|
 | Smoke + reproduction check | `kaggle/smoke/results/` |
-| client_selection | `kaggle/t1_selection/results/` |
-| compression | `kaggle/t2_compression/results/` |
-| adaptive_comm | `kaggle/t3_send_skip/results/` |
-| scheduling | `kaggle/t4_sync_hold/results/` |
+| client_selection | `kaggle/client_selection/results/` |
+| compression | `kaggle/compression/results/` |
+| adaptive_comm | `kaggle/adaptive_comm/results/` |
+| scheduling | `kaggle/scheduling/results/` |
 
 Each holds the per-seed results (`*_heldout_per_seed.csv`, `*_validation_per_seed.csv`), summary and paired tables
 with Holm p values, validation selection, head-to-head comparisons, compute, training curves, the reproduction

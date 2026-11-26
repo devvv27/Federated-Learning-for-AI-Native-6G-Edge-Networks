@@ -62,7 +62,7 @@ class _Base:
     def __init__(self, seed):
         self.rng = np.random.default_rng(seed); self.learning = False; self.eps = 0.0
         self.updates = 0; self.env_steps = 0
-        self.ctx = None   # v2: scenario context appended to every observation (pooled policies); None in v1
+        self.ctx = None   # scenario context appended to every observation (pooled final model); None for v1 policies
     def _aug(self, x):
         ctx = getattr(self, 'ctx', None)   # v1 pickles predate this field
         return x if ctx is None else np.concatenate([x, ctx])
@@ -333,9 +333,9 @@ class PPOSelect(_Base):
                 self.opt_vf.step(self.vf.params(), self.vf.backward(gv)); self.updates += 1
 
 
-# ------------------------------------------------------------------------------------------------ v2: bandit for selection
+# ------------------------------------------------------------------------------------------------ bandit for client selection (final model)
 class LinTSSelect(_Base):
-    """Contextual combinatorial bandit for client selection (v2, Track 1): Thompson sampling on a shared Bayesian
+    """Contextual combinatorial bandit for client selection (final joint model): Thompson sampling on a shared Bayesian
     linear model of a selected client's reward, r ~ theta . phi(x), with phi = [x, x^2] (x = client context + this
     round's noisy CSI estimate + scenario context). Each edge samples one theta and takes the top-k scores; only selected
     clients are observed (bandit feedback). Learns across training episodes; frozen evaluation uses the posterior mean.

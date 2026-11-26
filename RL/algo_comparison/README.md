@@ -1,128 +1,133 @@
-# DQN vs DDQN vs PPO vs MAPPO for HAFI-FL control
+# RL algorithms for HAFI-FL control: DQN · DDQN · PPO · MAPPO
 
-Branch `differentrlalgotest`. This study compares four deep RL algorithms on the decisions the existing
-tabular agents make in `RL/communication/` and `RL/client_selection/`. It runs on the same simulator.
-The aim was to measure validly, not to make the RL look good.
+This folder compares four deep RL algorithms on the four decisions that the earlier tabular agents in `RL/` make. It
+then trains one model where all four decisions are learned together, saves it, and includes a live demo you can run in
+your browser.
 
-**Results: see [RESULTS.md](RESULTS.md)** (written from the Kaggle outputs in `results/`).
-
-## Four separate tracks
-
-In each track exactly one decision is controlled by the policy under test. The other three stay at the
-documented baseline. This is **not** a 4^4 sweep.
-
-| Track | Decision (entity) | Actions and limits | Frozen settings for the other three decisions |
-|---|---|---|---|
-| **T1** client selection (each edge) | which available clients train this round | exactly `min(k, available)` per edge, `k = 3`; only clients that did not drop out | Top-K 10%, always send, always sync |
-| **T2** compression (each edge) | Top-K fraction for its clients' uplink and its backhaul | {2%, 5%, 10%, 25%, 100%} (the supported levels) | all available clients, always send, always sync |
-| **T3** send/skip (each client) | upload now, or keep the update in the error-feedback residual | {send, skip} | all available clients, Top-K 10%, always sync |
-| **T4** sync/hold (each edge) | sync with the cloud now, or hold and keep aggregating | {sync, hold}; hold is **masked** after 4 consecutive holds (`TAU_MAX`), and the env also forces the sync | all available clients, Top-K 10%, always send |
-
-The frozen values come from the existing code: `RLC_DEFAULT_FRACTION = 0.10`, `FixedPolicy(True)` for send and sync,
-and HAFI-FL TopK uses every available client.
-
-**Environments.** T2-T4 use the existing RL-communication setup unchanged: 20 clients, 4 edges, i.i.d. per-round
-links, 40 rounds, HAFI-FL TopK with error feedback. T1 uses the client-selection study's "option A" setup
-(`rl_cfg` in `client_selection.ipynb`): 40 clients, `k = 3` per edge, persistent AR(1) links. With 20 clients each
-edge has only about 3-4 available clients, so a selector has almost no choice. That earlier study found exactly this.
-Every track uses the same 3 network scenarios (Nominal 1000 ms, Moderate 350 ms, Tight 250 ms) and 2 datasets (MNIST,
-Fashion-MNIST), which gives 6 cells.
-
-## Algorithms (same actions, same information)
-
-| | Network | Notes |
+| Part | Decision, every round | Earlier study in this repo |
 |---|---|---|
-| **DQN** | shared MLP 64-64 (tanh), Q(o_i, a) | replay 20k, batch 64, Huber loss, target net every 200 updates, 4 updates per round after 256 transitions, ε 0.30 → 0.05 (same schedule as the tabular agent) |
-| **DDQN** | as DQN | online network picks the next action, target network evaluates it |
-| **PPO** | shared actor + **per-entity critic V(o_i)** (independent PPO) | clip 0.2, GAE λ 0.95, 4 epochs, entropy 0.01, greedy at evaluation |
-| **MAPPO** | shared actor + **centralised critic V(s)** | s = mean/min/max of all entities' observations this round + previous round's public summary. Used only in training; actors see only their own observation |
-| TabQ, TabQ γ=0 | existing `QAgent` (copied unchanged) | baselines; γ=0 is the contextual bandit |
+| **client_selection** | each edge picks which 3 of its available clients train | `RL/client_selection/` |
+| **compression** | each edge picks the Top-K level (2 / 5 / 10 / 25 / 100%) | `RL/communication/compression/` |
+| **adaptive_comm** | each client sends its update now, or skips | `RL/communication/adaptive_comm/` |
+| **scheduling** | each edge syncs with the cloud now, or holds (max 4 in a row) | `RL/communication/scheduling/` |
 
-γ = 0.9 everywhere (the existing `RLC_GAMMA`). Every learner of a track gets the **same observation variables**. The
-tabular agent discretises them; the networks get the continuous values (`policies.TRACK_SPECS`):
-- T2: feasibility of each level under the noisy CSI estimate, progress, edge residual load
-- T3: predicted access time / wait budget, update norm ratio, staleness
-- T4: hold count, predicted backhaul feasibility, drift ratio, progress
-- T1: the 10-D context the existing LinUCB/Thompson selectors use. All of it is EMA estimates from past rounds, never the current round's trace.
+**Results: [RESULTS.md](RESULTS.md).**
 
-**Factorised actions.** Decisions are per entity with one shared network. There is no joint action space. For T1,
-DQN/DDQN/TabQ score each client with Q(select) − Q(not) and take the top k. PPO/MAPPO sample an ordered k-subset from
-a Plackett-Luce distribution over per-client scores; the log-probability and its gradient are exact (tested).
-
-**Rewards** are unchanged from the existing agents. T2: validation-loss drop + delivery − bit cost − miss penalty. T3:
-COM reward v2 (≤ 0). T4: validation-loss drop − bit cost − miss penalty. T1: leave-one-out validation cross-entropy
-gain per bit (clipped to ±2, as in the client-selection study) for a selected client that delivered, −0.5 for one that
-missed the deadline, and 0 for unselected clients (they neither train nor communicate). All rewards use the pooled
-client validation splits. They are checked to be finite, and an episode with a non-finite reward fails loudly.
-
-## Baselines (held-out evaluation in every track)
-
-- T1: **Random-k (documented baseline**, the existing Stage C reference), FedCS, PowerOfChoice, Oort, LinUCB,
-  Thompson (existing client-selection baselines, copied unchanged), TabQ, TabQ γ=0. Two rows are **not eligible to win**:
-  "All available (reference, no k limit)", which breaks the limit, and **"Oracle (privileged upper bound)"**, which sees
-  the realised link trace.
-- T2: **fixed 10% (documented baseline)**, fixed 100%, fit-deadline, fit-deadline ≤10%, TabQ, TabQ γ=0
-- T3: **always send (documented baseline)**, skip-if-late, TabQ, TabQ γ=0
-- T4: **always sync (documented baseline)**, periodic τ=2, periodic τ=4, TabQ, TabQ γ=0
-- Combination: ALL heuristics, ALL tabular Q ("all-Q learning"), frozen baseline, all-available reference, oracle-selection upper bound
-
-## Seeds, budgets and selection
-
-| Use | Seeds | Note |
-|---|---|---|
-| training | 101-108, two passes = **16 episodes for every learner** | the existing manifests' training seeds |
-| tuning + winner selection | **151-155** (validation) | new and disjoint. Uses validation-pool accuracy only: **the test set is not passed** to training or validation workers (a 1-example placeholder takes its place; tested) |
-| held-out report per track | 201-210 | the existing manifests' evaluation seeds; reporting only |
-| frozen combination | **301-310** | untouched by any training, tuning or selection |
-
-- **Tuning budget**: 2 configurations per learner (DQN/DDQN/PPO/MAPPO: lr ∈ {1e-3, 3e-4}; TabQ: α ∈ {0.15, 0.30}).
-  The configuration is chosen with the same validation rule as the winner.
-- **Winner rule** (validation only): average accuracy delta vs the track's documented baseline and the communication
-  ratio, weighting each (scenario, dataset) cell equally. Policies within **1.0 pp** of the baseline are eligible, and
-  the lowest total communication wins. Ties (communication within 1%) are reported and broken by higher validation
-  accuracy. Baselines and heuristics can win too. The best RL candidate is reported separately.
-- **Paired conditions**: data partition, dropout, link trace, CSI noise and local-training seeds are fixed by the
-  episode seed and do not depend on the policy. With a selector, CSI noise is drawn for every available client, so it
-  does not depend on who was selected (tested).
-- **Statistics**: paired per-seed differences against the baseline, per cell and as an equal-weight aggregate over the
-  6 cells (n = 10 seeds). Each comes with a t-based 95% CI, paired t-test and Wilcoxon p-values, and Holm correction
-  across all methods within each (level, metric) family. The four candidates are also compared head to head (6 pairs, Holm).
-- **Reported**: test accuracy; total, cloud-facing and client-uplink communication (separately); client access and
-  edge end-to-end deadline misses; delivery rate; participation (selected per round) and Jain fairness of selection and
-  delivery; decisions (mean fraction, skips, holds); optimizer updates; training and evaluation compute time.
-  **Not measurable here**: energy, real wall-clock latency on hardware, and convergence beyond 40 rounds.
-
-## Combination
-
-The four validation winners are frozen and evaluated together on seeds 301-310 in the T1 environment: 40 clients,
-k = 3, persistent links. That is the only setup where all four decisions are active. The compression, send/skip and
-sync/hold policies were trained in the 20-client environment and act on their own per-entity observations, so the
-combination is a transfer test. Each winner is also evaluated alone in the same environment, so the interaction
-(combined effect − sum of single effects, paired per seed) is measured, not assumed. **No fine-tuned combination was
-run.**
-
-## Code and tests
+## Where things are
 
 ```
-hafi_rl/sim_base.py   simulator copied verbatim from the notebooks (data, clients, model, network, run_fl)
-hafi_rl/selectors.py  client-selection infrastructure and selectors copied verbatim from client_selection.ipynb
-hafi_rl/env.py        run_hafi_comm (copied) + selection hook, masks, end_round hook, extra accounting
-hafi_rl/policies.py   existing heuristics and tabular QAgent (copied) + shared featurizers + tabular selector
-hafi_rl/learners.py   NumPy MLP/Adam, DQN, DDQN, PPO, MAPPO, and their selection versions
-hafi_rl/analysis.py   paired stats, Holm, validation-only selection rule, Pareto
-hafi_rl/experiment.py tracks, budgets, train → validate → select → held-out, combination, outputs
-tests/                63 tests (pytest): action effects and limits, accounting, parity with run_fl, determinism,
-                      leakage (test set, future trace, selection context), rewards, learner gradients/toy problems, stats
-build_kaggle.py       writes kaggle/*/ notebooks that embed hafi_rl
+RL/algo_comparison/
+├── README.md               this file: what was done and where everything is
+├── RESULTS.md              all results, tables and conclusions
+├── hafi_rl/                the code (one Python package)
+│   ├── sim_base.py         FL simulator, copied unchanged from the notebooks (data, clients, model, network, run_fl)
+│   ├── selectors.py        client-selection baselines, copied unchanged (Random, FedCS, Oort, LinUCB, Thompson, Oracle…)
+│   ├── env.py              HAFI-FL TopK environment with the four decision hooks + accounting + per-round trace
+│   ├── policies.py         fixed rules, heuristics and the original tabular Q-agent (copied), shared observation features
+│   ├── learners.py         DQN, DDQN, PPO, MAPPO, contextual bandit (NumPy, no deep-learning library)
+│   ├── analysis.py         paired statistics, Holm correction, winner rule, Pareto front
+│   ├── experiment.py       v1 study: one part at a time (train → validate → choose → held-out test)
+│   ├── final.py            final run: all four parts trained together, saved as a model
+│   ├── context.py          scenario context used by the final model
+│   ├── model_io.py         save / load the final model as .npz weights + model_card.json
+│   └── reference/          earlier per-seed results, used for the reproduction check
+├── tests/                  67 pytest tests (run: python -m pytest tests -q)
+├── kaggle/                 the notebooks exactly as they ran on Kaggle, with their downloaded results
+│   ├── smoke/              plumbing check + exact reproduction of the earlier results (8/8 match)
+│   ├── client_selection/   v1 run for client_selection   (Kaggle: saranjpalani/hafi-fl-rl-algos-t1)
+│   ├── compression/        v1 run for compression        (Kaggle: saranjpalani/hafi-fl-rl-algos-t2)
+│   ├── adaptive_comm/      v1 run for send/skip          (Kaggle: saranjpalani/hafi-fl-rl-algos-t3)
+│   ├── scheduling/         v1 run for sync/hold          (Kaggle: saranjpalani/hafi-fl-rl-algos-t4)
+│   └── final_joint/        final joint model             (Kaggle: saranjpalani/hafi-fl-rl-final-joint)
+├── demo/                   live demo web app (server.py + index.html); data/ is git-ignored
+├── load_model.py           load the saved final model and run one episode next to the baseline
+└── build_kaggle.py         regenerates kaggle/*/ notebooks from hafi_rl/ (only needed before a new run)
 ```
 
-Reproduce:
+Each `kaggle/<part>/results/` folder holds:
+- the per-seed results for validation and held-out seeds;
+- the summary, paired-comparison and head-to-head tables (with Holm-adjusted p values);
+- the validation choice (`*_winner.json`) and compute statistics;
+- training curves, the reproduction check, the run manifest and a Pareto plot;
+- **every trained model** (`policies/`).
+
+The internal ids `T1`–`T4` in file names and Kaggle notebook names are client_selection, compression, adaptive_comm
+and scheduling, in that order.
+
+## Live demo
+
+```bash
+python RL/algo_comparison/demo/server.py      # then open http://localhost:8765
+```
+
+Pick a network (Nominal / Moderate / Tight), a dataset, any number of clients and edges, and two set-ups. Each set-up
+is a preset or any mix of saved models and rules for the four parts. Both run on the same seed and play back side by
+side, showing which clients are picked, skip or miss the deadline, each edge's compression level and sync/hold
+state, and the accuracy and data curves. It uses only the Python standard library plus the project's numpy, pandas
+and scikit-learn.
+
+**Data:** put the Kaggle datasets in `demo/data/<kaggle-slug>/`. That folder is git-ignored.
+
+```bash
+kaggle datasets download -d hojjatk/mnist-dataset -p RL/algo_comparison/demo/data/hojjatk/mnist-dataset --unzip
+kaggle datasets download -d zalando-research/fashionmnist -p RL/algo_comparison/demo/data/zalando-research/fashionmnist --unzip
+```
+
+Without them the demo uses synthetic data, labelled in the page, where accuracy is not meaningful. The "final joint
+model" options appear once `kaggle/final_joint/results/final_model/` exists.
+
+## What was done
+
+### v1: one part at a time
+
+In each part only that decision is learned. The other three stay at the plain HAFI-FL TopK values from the existing
+code: all available clients, Top-K 10%, always send, always sync. This is **not** a 4^4 sweep.
+
+- **Environments:** compression, adaptive_comm and scheduling use the existing RL-communication set-up unchanged
+  (20 clients, 4 edges, 40 rounds). client_selection uses the earlier client-selection study's set-up (40 clients,
+  k = 3 per edge, persistent links), because with 20 clients an edge has almost no choice. Every part covers 3
+  networks (Nominal 1000 ms, Moderate 350 ms, Tight 250 ms deadline) × 2 datasets (MNIST, Fashion-MNIST) = 6 cells.
+- **Algorithms:** DQN, DDQN, PPO (independent critic) and MAPPO (centralised critic, used only in training). They are
+  compared with the tabular Q-agent (γ = 0.9 and γ = 0), all the existing heuristics and baselines, and, for
+  selection, an Oracle that is marked as a privileged upper bound.
+- **Same information and actions:** within a part, every learner gets the same observation variables. The tabular
+  agent discretises them. Actions are per client or per edge with one shared network, and limits are enforced
+  (exactly k per edge, hold masked after 4 holds, only the supported compression levels).
+- **Rewards:** unchanged from the existing agents. They use the clients' validation data only.
+- **Seeds:** training 101–108 (two passes = 16 episodes for every learner), validation 151–155, held-out 201–210.
+  **Training and validation never see the test set:** a placeholder replaces it, and a test checks this.
+- **Choosing:** two configurations per learner. A configuration and the part's winner are chosen on validation only,
+  weighting each (network, dataset) cell equally. Policies within 1.0 pp of the baseline are eligible, and the lowest
+  total communication wins. Ties and Pareto trade-offs are reported.
+- **Statistics:** paired per-seed differences, 95% CIs, t-test and Wilcoxon p values, Holm correction.
+
+### Final joint model: all four parts trained together
+
+Based on v1: client_selection = **contextual bandit** (Thompson sampling, top-3), compression = **MAPPO**,
+adaptive_comm = **DDQN**, scheduling = **DDQN**.
+
+- Trained in the 40-client set-up with all four decisions active, as one model for all 6 cells (each observation
+  carries a 4-number description of the network).
+- Training: 48 warm-up episodes per part with the others frozen, then 192 joint episodes with all four learning at 0.3×
+  learning rate, on fresh seeds 601–664. Four configurations, with checkpoints every 64 joint episodes.
+- The configuration and checkpoint are chosen on validation (151–155). Held-out testing uses untouched seeds 701–710,
+  against the frozen baseline, all heuristics, the oracle and ablations (each part switched off, each part alone).
+- Saved to `kaggle/final_joint/results/final_model/`: one `.npz` per part, `model_card.json` and all checkpoints.
+  Load it with `load_model.py` or `hafi_rl.model_io.load_model`.
+
+### Known limits
+- Floating-point noise: communication reproduces the earlier results exactly. Accuracy reproduces exactly only with
+  the original BLAS threading; otherwise it moves by about 0.5 pp on average. See RESULTS.md.
+- 16 training episodes per learner in v1 is small for PPO/MAPPO; in two parts they never left the default action.
+- Not measured: energy, real hardware latency, runs longer than 40 rounds.
+
+## Reproduce
 
 ```bash
 cd RL/algo_comparison
-python -m pytest tests -q                                                    # ~1 min, synthetic data
-python -m hafi_rl.experiment --track T3 --mode smoke --synthetic --out /tmp/s  # plumbing check
-python build_kaggle.py --user <kaggle-user>                                  # regenerate notebooks
-cd ../.. && bash run_on_kaggle.sh RL/algo_comparison/kaggle/t2_compression    # one track on Kaggle (repeat for t1, t3, t4)
-bash run_on_kaggle.sh RL/algo_comparison/kaggle/combination                   # after the four tracks finished
+python -m pytest tests -q                                                   # ~1.5 min, synthetic data
+python -m hafi_rl.experiment --track T3 --mode smoke --synthetic --out /tmp/s # quick local plumbing check
+python -m hafi_rl.final --mode smoke --synthetic --out /tmp/f                 # final pipeline, quick
+cd ../.. && bash run_on_kaggle.sh RL/algo_comparison/kaggle/compression       # rerun a part on Kaggle
+bash run_on_kaggle.sh RL/algo_comparison/kaggle/final_joint                   # rerun the final joint model
 ```

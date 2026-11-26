@@ -1,7 +1,7 @@
 {
-  "id": "saranjpalani/hafi-fl-rl-algos-v2-joint",
-  "title": "HAFI-FL RL Algos V2 Joint",
-  "code_file": "v2_joint.ipynb",
+  "id": "saranjpalani/hafi-fl-rl-algos-t3",
+  "title": "HAFI-FL RL Algos T3",
+  "code_file": "adaptive_comm.ipynb",
   "language": "python",
   "kernel_type": "notebook",
   "is_private": true,

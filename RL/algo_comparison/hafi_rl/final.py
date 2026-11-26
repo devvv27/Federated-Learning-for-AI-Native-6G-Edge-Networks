@@ -29,7 +29,7 @@ import pandas as pd
 
 from . import sim_base as S, env as E, policies as P, learners as L, analysis as A, model_io
 from . import experiment as X
-from .v2 import scen_ctx, with_ctx, CTX_DIM
+from .context import scen_ctx, with_ctx, CTX_DIM
 
 PARTS = {   # original names -> (environment hook, kind, algorithm)
     'client_selection': ('sel', 'SEL', 'Bandit (Thompson top-k)'),

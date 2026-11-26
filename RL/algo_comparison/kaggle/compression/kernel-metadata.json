@@ -1,7 +1,7 @@
 {
-  "id": "saranjpalani/hafi-fl-rl-algos-v2-t1",
-  "title": "HAFI-FL RL Algos V2 T1",
-  "code_file": "v2_t1_selection.ipynb",
+  "id": "saranjpalani/hafi-fl-rl-algos-t2",
+  "title": "HAFI-FL RL Algos T2",
+  "code_file": "compression.ipynb",
   "language": "python",
   "kernel_type": "notebook",
   "is_private": true,

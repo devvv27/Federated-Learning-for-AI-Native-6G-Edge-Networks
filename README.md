@@ -143,6 +143,7 @@ So far, three RL agents running together send **about half the data** of plain H
 | [`RL/`](RL/) | RL agents added on top of HAFI-FL (compression, scheduling, adaptive communication, client selection). See its [README](RL/README.md) for results. |
 | [`Resources/`](Resources/) | Presentation and diagrams |
 | [`archive/`](archive/) | Older versions of the notebooks and earlier runs |
+| [`RL/algo_comparison/`](RL/algo_comparison/) | **Branch `differentrlalgotest`:** DQN / DDQN / PPO / MAPPO compared on the four RL decisions, a final model with all four trained together, and a live browser demo. See its [README](RL/algo_comparison/README.md) and [RESULTS](RL/algo_comparison/RESULTS.md). |
 | `run_on_kaggle.sh` | Pushes a notebook folder to Kaggle, waits for it and downloads the results |
 
 ### Running a notebook

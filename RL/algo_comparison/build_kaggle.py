@@ -1,5 +1,8 @@
 """Generate the Kaggle notebooks for this study (run after editing hafi_rl/).
 
+The notebooks committed under kaggle/ are snapshots of the code exactly as it ran on Kaggle. Rebuilding replaces that
+snapshot with the current code, so only rebuild before a new run.
+
     python RL/algo_comparison/build_kaggle.py [--user saranjpalani]
 
 Each notebook embeds the hafi_rl package, so the Kaggle run uses exactly the committed code.
@@ -12,19 +15,14 @@ DATASETS = ['hojjatk/mnist-dataset', 'zalando-research/fashionmnist', 'shayanfaz
 KERNELS = {
     'smoke': ('HAFI-FL RL Algos Smoke', ["main('REPRO', 'full', OUT, workers=W)", *[f"main('{t}', 'smoke', OUT + '/smoke', workers=W)" for t in ('T1', 'T2', 'T3', 'T4')],
                                          "main('COMBO', 'smoke', OUT + '/smoke', workers=W, policy_roots=[OUT + '/smoke'])"], []),
-    't1_selection': ('HAFI-FL RL Algos T1', ["main('T1', 'full', OUT, workers=W)"], []),
-    't2_compression': ('HAFI-FL RL Algos T2', ["main('T2', 'full', OUT, workers=W)"], []),
-    't3_send_skip': ('HAFI-FL RL Algos T3', ["main('T3', 'full', OUT, workers=W)"], []),
-    't4_sync_hold': ('HAFI-FL RL Algos T4', ["main('T4', 'full', OUT, workers=W)"], []),
-    'combination': ('HAFI-FL RL Algos Combo', ["main('COMBO', 'full', OUT, workers=W, policy_roots=['/kaggle/input'])"],
-                    ['hafi-fl-rl-algos-t1', 'hafi-fl-rl-algos-t2', 'hafi-fl-rl-algos-t3', 'hafi-fl-rl-algos-t4']),
-    # v2: one algorithm per decision (bandit, DDQN, DDQN, MAPPO), pooled over cells
-    **{f'v2_{n}': (f'HAFI-FL RL Algos V2 {t}', [f"main_v2('{t}', 'full', OUT, workers=W)"], [])
-       for t, n in (('T1', 't1_selection'), ('T2', 't2_compression'), ('T3', 't3_send_skip'), ('T4', 't4_sync_hold'))},
+    # v1: one notebook per part (internal track ids: T1 = client_selection, T2 = compression,
+    # T3 = adaptive_comm (send/skip), T4 = scheduling (sync/hold))
+    'client_selection': ('HAFI-FL RL Algos T1', ["main('T1', 'full', OUT, workers=W)"], []),
+    'compression': ('HAFI-FL RL Algos T2', ["main('T2', 'full', OUT, workers=W)"], []),
+    'adaptive_comm': ('HAFI-FL RL Algos T3', ["main('T3', 'full', OUT, workers=W)"], []),
+    'scheduling': ('HAFI-FL RL Algos T4', ["main('T4', 'full', OUT, workers=W)"], []),
+    # final: all four parts trained together (bandit, MAPPO, DDQN, DDQN) and saved as a model
     'final_joint': ('HAFI-FL RL Final Joint', ["from hafi_rl.final import main as main_final", "main_final('full', OUT, workers=W)"], []),
-    'v2_joint': ('HAFI-FL RL Algos V2 Joint', ["main_v2('JOINT', 'full', OUT, workers=W)"], []),
-    'v2_combination': ('HAFI-FL RL Algos V2 Combo', ["main_v2('COMBO', 'full', OUT, workers=W, policy_roots=['/kaggle/input'])"],
-                       ['hafi-fl-rl-algos-v2-t1', 'hafi-fl-rl-algos-v2-t2', 'hafi-fl-rl-algos-v2-t3', 'hafi-fl-rl-algos-v2-t4']),
 }
 
 
@@ -49,7 +47,7 @@ def build(user):
                  "    open(p, 'w', encoding='utf-8').write(txt)\n"
                  "sys.path.insert(0, SRC); os.environ['PYTHONPATH'] = SRC  # spawn workers import hafi_rl from here\n"
                  "print('hafi_rl package written:', len(FILES), 'files')")
-        run = ("from hafi_rl.experiment import main\nfrom hafi_rl.v2 import main as main_v2\n"
+        run = ("from hafi_rl.experiment import main\n"
                "OUT = '/kaggle/working/hafi_fl_results'; W = os.cpu_count()\n" + '\n'.join(calls))
         nb = {'cells': [{'cell_type': 'markdown', 'metadata': {}, 'source': md},
                         {'cell_type': 'code', 'metadata': {}, 'execution_count': None, 'outputs': [], 'source': setup},
