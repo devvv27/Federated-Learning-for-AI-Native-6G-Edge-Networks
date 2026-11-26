@@ -2,160 +2,275 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>HAFI-FL RL live demo</title>
+<title>HAFI-FL · RL control demo</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-  :root { --bg:#0f1420; --panel:#171e2e; --line:#2a3448; --text:#e6ebf5; --muted:#8a96ad; --a:#4fa3ff; --b:#ffb347;
-          --deliv:#3ecf8e; --drop:#f5a623; --late:#ff5c6c; --skip:#b07cff; --idle:#4a5570; --off:#262e40; }
-  * { box-sizing:border-box; } body { margin:0; font:14px/1.4 system-ui,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); }
-  header { padding:12px 20px; border-bottom:1px solid var(--line); display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; }
-  header h1 { font-size:18px; margin:0; } header .sub { color:var(--muted); }
-  .badge { padding:2px 8px; border-radius:10px; font-size:12px; background:#2a3448; } .badge.warn { background:#5a3a12; color:#ffd59a; }
-  main { display:grid; grid-template-columns:330px 1fr; gap:16px; padding:16px 20px; }
-  .panel { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
-  label { display:block; color:var(--muted); font-size:12px; margin:8px 0 3px; } select, input[type=number] { width:100%; padding:6px 8px; background:#0f1420; color:var(--text); border:1px solid var(--line); border-radius:6px; }
-  .row { display:grid; grid-template-columns:1fr 1fr; gap:8px; } .row3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
-  h3 { margin:14px 0 4px; font-size:13px; letter-spacing:.04em; text-transform:uppercase; } h3.a { color:var(--a); } h3.b { color:var(--b); }
-  button { cursor:pointer; padding:8px 12px; border-radius:6px; border:1px solid var(--line); background:#24304a; color:var(--text); font-weight:600; }
-  button.go { background:#2f6fe0; border-color:#2f6fe0; width:100%; margin-top:12px; font-size:15px; } button:disabled { opacity:.5; cursor:default; }
-  .controls { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:10px; } .controls input[type=range] { width:160px; }
-  .views { display:grid; grid-template-columns:1fr 1fr; gap:12px; } .view h2 { margin:0 0 6px; font-size:14px; } .view.a h2 { color:var(--a);} .view.b h2 { color:var(--b);}
-  .stats { display:flex; gap:14px; flex-wrap:wrap; color:var(--muted); font-size:12px; margin-top:4px; } .stats b { color:var(--text); font-size:15px; }
-  svg { width:100%; display:block; } .charts { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:12px; }
-  .legend { display:flex; gap:12px; flex-wrap:wrap; font-size:12px; color:var(--muted); margin-top:6px; } .dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:4px; vertical-align:-1px; }
-  .note { color:var(--muted); font-size:12px; margin-top:8px; } .err { color:var(--late); margin-top:8px; white-space:pre-wrap; }
-  .roundbig { font-size:22px; font-weight:700; }
+  :root {
+    --bg:#f6f7f9; --card:#ffffff; --line:#e5e7eb; --line2:#f0f1f4; --text:#111827; --muted:#6b7280; --faint:#9ca3af;
+    --a:#4f46e5; --a-soft:#eef2ff; --b:#ea8a0c; --b-soft:#fff7ed;
+    --deliv:#16a34a; --drop:#eab308; --late:#ef4444; --skip:#8b5cf6; --idle:#d1d5db; --off:#ffffff;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 Inter, system-ui, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); }
+  .wrap { max-width:1280px; margin:0 auto; padding:24px; }
+  header { display:flex; align-items:center; gap:14px; margin-bottom:18px; }
+  header h1 { font-size:20px; margin:0; font-weight:650; letter-spacing:-.01em; }
+  header .sub { color:var(--muted); }
+  .badge { margin-left:auto; padding:3px 10px; border-radius:999px; font-size:12px; background:#ecfdf5; color:#047857; border:1px solid #a7f3d0; }
+  .badge.warn { background:#fffbeb; color:#92400e; border-color:#fde68a; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; box-shadow:0 1px 2px rgba(16,24,40,.04); }
+
+  /* setup bar */
+  .bar { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)) auto; gap:14px; align-items:end; }
+  label { display:block; color:var(--muted); font-size:12px; font-weight:500; margin:0 0 5px; }
+  select, input[type=number] { width:100%; padding:8px 10px; font:inherit; background:#fff; color:var(--text);
+    border:1px solid var(--line); border-radius:9px; outline:none; }
+  select:focus, input:focus { border-color:#a5b4fc; box-shadow:0 0 0 3px #eef2ff; }
+  .tag { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; vertical-align:0; }
+  button { font:inherit; cursor:pointer; border-radius:9px; border:1px solid var(--line); background:#fff; color:var(--text); padding:8px 12px; font-weight:550; }
+  button:hover:not(:disabled) { background:#f9fafb; }
+  button:disabled { opacity:.45; cursor:default; }
+  button.go { background:var(--text); color:#fff; border-color:var(--text); padding:9px 22px; }
+  button.go:hover:not(:disabled) { background:#1f2937; }
+  details { margin-top:12px; }
+  summary { cursor:pointer; color:var(--muted); font-size:13px; user-select:none; }
+  .custom { display:grid; grid-template-columns:1fr 1fr 1.1fr; gap:18px; margin-top:12px; }
+  .custom h4 { margin:0 0 8px; font-size:13px; font-weight:600; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px 10px; }
+  .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px 10px; }
+  .status { color:var(--muted); font-size:13px; margin-top:10px; min-height:18px; }
+  .err { color:var(--late); }
+
+  /* playback */
+  .player { display:flex; align-items:center; gap:10px; margin:18px 0 12px; }
+  .player input[type=range] { flex:1; accent-color:var(--text); }
+  .round { font-variant-numeric:tabular-nums; font-weight:600; min-width:110px; text-align:right; }
+  .speed { color:var(--muted); font-size:12px; display:flex; align-items:center; gap:6px; }
+  .speed select { width:auto; padding:5px 8px; }
+
+  /* two simulations */
+  .views { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .view .head { display:flex; align-items:center; gap:8px; margin-bottom:12px; }
+  .view .head .name { font-weight:600; }
+  .view .head .letter { width:22px; height:22px; border-radius:7px; display:grid; place-items:center; color:#fff; font-size:12px; font-weight:700; }
+  .view.a .letter { background:var(--a); } .view.b .letter { background:var(--b); }
+  .kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:10px; }
+  .kpi { border:1px solid var(--line2); background:#fafafa; border-radius:10px; padding:8px 10px; }
+  .kpi .k { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.05em; }
+  .kpi .v { font-size:20px; font-weight:650; font-variant-numeric:tabular-nums; }
+  .kpi .d { font-size:12px; font-variant-numeric:tabular-nums; margin-left:4px; }
+  .up { color:var(--deliv); } .down { color:var(--late); }
+  .roundline { color:var(--muted); font-size:12px; margin-top:6px; min-height:18px; }
+  svg { width:100%; display:block; }
+  .flow { stroke-dasharray:5 6; animation:flow .9s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset:-11; } }
+  circle.cl { transition:fill .25s; }
+  .empty { height:240px; display:grid; place-items:center; color:var(--faint); }
+
+  .legend { display:flex; gap:16px; flex-wrap:wrap; justify-content:center; font-size:12px; color:var(--muted); margin:14px 0 4px; }
+  .dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; vertical-align:-1px; }
+
+  .charts { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:16px; }
+  .charts .t { font-weight:600; font-size:13px; } .charts .s { color:var(--muted); font-size:12px; }
+  footer { color:var(--faint); font-size:12px; margin-top:18px; text-align:center; }
+  @media (max-width:900px) { .bar, .custom, .views, .charts { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
-<header><h1>HAFI-FL · RL control live demo</h1><span class="sub">clients → edges → cloud, 4 decisions per round</span><span id="dataBadge" class="badge">loading…</span></header>
-<main>
-  <section class="panel" id="side">
-    <div class="row"><div><label>Dataset</label><select id="dataset"></select></div><div><label>Network</label><select id="scenario"></select></div></div>
-    <div class="row3"><div><label>Clients</label><input type="number" id="clients" value="40" min="8" max="200"></div>
-      <div><label>Edges</label><input type="number" id="edges" value="4" min="1" max="10"></div>
-      <div><label>Pick k / edge</label><input type="number" id="k" value="3" min="1" max="10"></div></div>
-    <div class="row"><div><label>Rounds</label><input type="number" id="rounds" value="40" min="5" max="80"></div><div><label>Seed</label><input type="number" id="seed" value="701"></div></div>
-    <h3 class="a">Set-up A</h3><div id="setupA"></div>
-    <h3 class="b">Set-up B</h3><div id="setupB"></div>
-    <button class="go" id="run">▶ Simulate</button>
-    <div class="note" id="status"></div><div class="err" id="err"></div>
-    <div class="note">Models: <b>v1</b> = trained per part, one per network & dataset (at 20 clients, or 40 for selection). <b>final joint</b> = all four trained together. Other sizes are outside what they were trained on.</div>
-  </section>
-  <section>
-    <div class="panel">
-      <div class="controls">
-        <button id="play" disabled>⏸ Pause</button><button id="step" disabled>⏭ Step</button><button id="restart" disabled>⟲ Replay</button>
-        <span>Speed</span><input type="range" id="speed" min="0" max="5" value="2"><span id="speedLbl">2 rounds/s</span>
-        <span style="margin-left:auto" class="roundbig" id="roundLbl">round – / –</span>
-      </div>
-      <div class="views">
-        <div class="view a"><h2 id="nameA">A</h2><svg id="topoA" viewBox="0 0 600 300"></svg><div class="stats" id="statsA"></div></div>
-        <div class="view b"><h2 id="nameB">B</h2><svg id="topoB" viewBox="0 0 600 300"></svg><div class="stats" id="statsB"></div></div>
-      </div>
-      <div class="legend">
-        <span><i class="dot" style="background:var(--deliv)"></i>update delivered</span><span><i class="dot" style="background:var(--drop)"></i>arrived, not used (edge quorum/miss)</span>
-        <span><i class="dot" style="background:var(--late)"></i>missed deadline</span><span><i class="dot" style="background:var(--skip)"></i>chose to skip</span>
-        <span><i class="dot" style="background:var(--idle)"></i>not selected</span><span><i class="dot" style="background:var(--off);border:1px solid #556"></i>dropped out</span>
-        <span>edge: <b>✓</b> sync · <b>⏸n</b> hold · <b>✕</b> miss · % = Top-K level</span>
-      </div>
+<div class="wrap">
+  <header>
+    <h1>HAFI-FL · RL control demo</h1>
+    <span class="sub">clients → edges → cloud</span>
+    <span id="dataBadge" class="badge">loading…</span>
+  </header>
+
+  <section class="card">
+    <div class="bar">
+      <div><label>Dataset</label><select id="dataset"></select></div>
+      <div><label>Network</label><select id="scenario"></select></div>
+      <div><label><i class="tag" style="background:var(--a)"></i>Set-up A</label><select id="presetA"></select></div>
+      <div><label><i class="tag" style="background:var(--b)"></i>Set-up B</label><select id="presetB"></select></div>
+      <button class="go" id="run">Run simulation</button>
     </div>
-    <div class="charts">
-      <div class="panel"><b>Test accuracy</b><svg id="chAcc" viewBox="0 0 320 170"></svg></div>
-      <div class="panel"><b>Total data sent (MB, cumulative)</b><svg id="chBits" viewBox="0 0 320 170"></svg></div>
-      <div class="panel"><b>Edge → cloud data (MB, cumulative)</b><svg id="chCloud" viewBox="0 0 320 170"></svg></div>
-    </div>
+    <details>
+      <summary>Customise models and settings</summary>
+      <div class="custom">
+        <div><h4><i class="tag" style="background:var(--a)"></i>Set-up A</h4><div class="grid2" id="setupA"></div></div>
+        <div><h4><i class="tag" style="background:var(--b)"></i>Set-up B</h4><div class="grid2" id="setupB"></div></div>
+        <div><h4>Settings</h4>
+          <div class="grid3">
+            <div><label>Clients</label><input type="number" id="clients" value="40" min="8" max="200"></div>
+            <div><label>Edges</label><input type="number" id="edges" value="4" min="1" max="10"></div>
+            <div><label>Picked / edge</label><input type="number" id="k" value="3" min="1" max="10"></div>
+            <div><label>Rounds</label><input type="number" id="rounds" value="40" min="5" max="80"></div>
+            <div><label>Seed</label><input type="number" id="seed" value="701"></div>
+          </div>
+        </div>
+      </div>
+    </details>
+    <div class="status" id="status">Pick two set-ups and press Run. Both run on the same network and seed.</div>
   </section>
-</main>
+
+  <div class="player">
+    <button id="play" disabled>Play</button>
+    <input type="range" id="scrub" min="0" max="0" value="0" disabled>
+    <span class="round" id="roundLbl">round – / –</span>
+    <span class="speed">speed <select id="speed"><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option><option value="8">8×</option></select></span>
+  </div>
+
+  <div class="views">
+    <section class="card view a">
+      <div class="head"><span class="letter">A</span><span class="name" id="nameA">Set-up A</span></div>
+      <div class="kpis" id="kpiA"></div>
+      <div id="topoA" class="empty">no run yet</div>
+      <div class="roundline" id="lineA"></div>
+    </section>
+    <section class="card view b">
+      <div class="head"><span class="letter">B</span><span class="name" id="nameB">Set-up B</span></div>
+      <div class="kpis" id="kpiB"></div>
+      <div id="topoB" class="empty">no run yet</div>
+      <div class="roundline" id="lineB"></div>
+    </section>
+  </div>
+
+  <div class="legend">
+    <span><i class="dot" style="background:var(--deliv)"></i>delivered</span>
+    <span><i class="dot" style="background:var(--drop)"></i>arrived, not used</span>
+    <span><i class="dot" style="background:var(--late)"></i>missed deadline</span>
+    <span><i class="dot" style="background:var(--skip)"></i>skipped</span>
+    <span><i class="dot" style="background:var(--idle)"></i>not picked</span>
+    <span><i class="dot" style="background:#fff;border:1px solid #cbd5e1"></i>offline</span>
+    <span>edge: <b>Sync</b> · <b>Hold</b> · <b>Miss</b> · % = compression level</span>
+  </div>
+
+  <div class="charts">
+    <section class="card"><div class="t">Test accuracy</div><div class="s">%</div><svg id="chAcc" viewBox="0 0 320 170"></svg></section>
+    <section class="card"><div class="t">Total data sent</div><div class="s">MB, cumulative</div><svg id="chBits" viewBox="0 0 320 170"></svg></section>
+    <section class="card"><div class="t">Edge → cloud data</div><div class="s">MB, cumulative</div><svg id="chCloud" viewBox="0 0 320 170"></svg></section>
+  </div>
+  <footer>RL models were trained per network and dataset with 20 clients (40 for client selection). Other sizes are outside what they saw in training.</footer>
+</div>
+
 <script>
 const PARTS = ['client_selection','compression','adaptive_comm','scheduling'];
-const PART_LBL = {client_selection:'Client selection', compression:'Compression level', adaptive_comm:'Send / skip (adaptive_comm)', scheduling:'Sync / hold (scheduling)'};
-const COL = {delivered:'var(--deliv)', dropped:'var(--drop)', late:'var(--late)', skip:'var(--skip)', idle:'var(--idle)', off:'var(--off)'};
-const SPEEDS = [0.5, 1, 2, 4, 8, 1000], $ = id => document.getElementById(id);
+const PART_LBL = {client_selection:'Client selection', compression:'Compression', adaptive_comm:'Send / skip', scheduling:'Sync / hold'};
+const COL = {delivered:'#16a34a', dropped:'#eab308', late:'#ef4444', skip:'#8b5cf6', idle:'#d1d5db', off:'#ffffff'};
+const $ = id => document.getElementById(id);
 let CAT = null, RES = null, cur = 0, timer = null, playing = false;
 
-function opt(sel, items, val) { sel.innerHTML = items.map(([v,l]) => `<option value="${v}">${l}</option>`).join(''); if (val !== undefined) sel.value = val; }
-function setupUI(box, presetName) {
-  box.innerHTML = `<label>Preset</label><select class="preset"></select>` + PARTS.map(p => `<label>${PART_LBL[p]}</label><select data-part="${p}"></select>`).join('');
-  const pre = box.querySelector('.preset'); opt(pre, [['', '— custom —'], ...Object.keys(CAT.presets).map(k => [k, k])], presetName);
-  PARTS.forEach(p => opt(box.querySelector(`[data-part="${p}"]`), CAT.parts[p].map(o => [o.id, (o.kind==='oracle'?'⚠ ':'') + o.label])));
+const opt = (sel, items, val) => { sel.innerHTML = items.map(([v,l]) => `<option value="${v}">${l}</option>`).join(''); if (val !== undefined) sel.value = val; };
+
+function setupUI(box, pre, presetName) {
+  box.innerHTML = PARTS.map(p => `<div><label>${PART_LBL[p]}</label><select data-part="${p}"></select></div>`).join('');
+  opt(pre, [...Object.keys(CAT.presets).map(k => [k, k]), ['', 'Custom']], presetName);
+  PARTS.forEach(p => opt(box.querySelector(`[data-part="${p}"]`), CAT.parts[p].map(o => [o.id, o.label])));
   const apply = () => { const s = CAT.presets[pre.value]; if (s) PARTS.forEach(p => box.querySelector(`[data-part="${p}"]`).value = s[p]); };
   pre.onchange = apply; box.querySelectorAll('[data-part]').forEach(s => s.onchange = () => pre.value = ''); apply();
 }
 const readSetup = box => Object.fromEntries(PARTS.map(p => [p, box.querySelector(`[data-part="${p}"]`).value]));
-const setupName = box => box.querySelector('.preset').value || 'Custom: ' + PARTS.map(p => box.querySelector(`[data-part="${p}"]`).selectedOptions[0].text.split(' (')[0]).join(' / ');
+const setupName = (box, pre) => pre.value || PARTS.map(p => box.querySelector(`[data-part="${p}"]`).selectedOptions[0].text).join(' · ');
 
 async function init() {
   CAT = await (await fetch('/api/catalog')).json();
   opt($('dataset'), CAT.datasets.map(d => [d, d])); opt($('scenario'), CAT.scenarios.map(s => [s, s]), 'Tight');
   const names = Object.keys(CAT.presets);
-  setupUI($('setupA'), names.find(n => n.startsWith('Final')) || names.find(n => n.startsWith('v1 safest')) || names[0]);
-  setupUI($('setupB'), names.find(n => n.startsWith('Baseline')));
-  const upd = () => { const s = CAT.data[$('dataset').value]; $('dataBadge').textContent = s === 'real' ? 'real data' : 'synthetic data (accuracy not meaningful)'; $('dataBadge').className = 'badge' + (s === 'real' ? '' : ' warn'); };
+  setupUI($('setupA'), $('presetA'), names.find(n => n.startsWith('Joint')) || names.find(n => n.startsWith('Best')) || names[0]);
+  setupUI($('setupB'), $('presetB'), names.find(n => n.startsWith('Baseline')));
+  const upd = () => { const real = CAT.data[$('dataset').value] === 'real';
+    $('dataBadge').textContent = real ? 'real data' : 'synthetic data · accuracy only illustrative'; $('dataBadge').className = 'badge' + (real ? '' : ' warn'); };
   $('dataset').onchange = upd; upd();
 }
 
 $('run').onclick = async () => {
-  stop(); $('err').textContent = ''; $('run').disabled = true; $('status').textContent = 'simulating both set-ups on the same seed…';
+  stop(); $('run').disabled = true; $('status').className = 'status'; $('status').textContent = 'Simulating both set-ups…';
   const body = {dataset:$('dataset').value, scenario:$('scenario').value, clients:+$('clients').value, edges:+$('edges').value, k:+$('k').value,
                 rounds:+$('rounds').value, seed:+$('seed').value, A:readSetup($('setupA')), B:readSetup($('setupB'))};
   try {
     const r = await fetch('/api/run', {method:'POST', body:JSON.stringify(body)}); const j = await r.json();
     if (!r.ok) throw new Error(j.error || r.status);
-    RES = j; RES.nameA = setupName($('setupA')); RES.nameB = setupName($('setupB'));
-    $('status').textContent = `simulated in ${j.A.seconds}s + ${j.B.seconds}s (${j.data} data) — playing back`;
-    $('nameA').textContent = 'A · ' + RES.nameA; $('nameB').textContent = 'B · ' + RES.nameB;
-    ['play','step','restart'].forEach(id => $(id).disabled = false); cur = 0; play();
-  } catch (e) { $('err').textContent = String(e); $('status').textContent = ''; }
+    RES = j; $('nameA').textContent = setupName($('setupA'), $('presetA')); $('nameB').textContent = setupName($('setupB'), $('presetB'));
+    $('status').textContent = `${body.scenario} network · ${body.dataset} · simulated in ${(j.A.seconds + j.B.seconds).toFixed(1)} s`;
+    $('play').disabled = false; $('scrub').disabled = false; $('scrub').max = rounds();
+    cur = 0; play();
+  } catch (e) { $('status').className = 'status err'; $('status').textContent = String(e.message || e); }
   $('run').disabled = false;
 };
-function rounds() { return RES ? RES.A.trace.length - 1 : 0; }
-function play() { playing = true; $('play').textContent = '⏸ Pause'; tick(); }
-function stop() { playing = false; clearTimeout(timer); $('play').textContent = '▶ Play'; }
-function tick() { if (!playing) return; if (cur < rounds()) { cur++; draw(); } if (cur >= rounds()) return stop(); timer = setTimeout(tick, 1000 / SPEEDS[+$('speed').value]); }
-$('play').onclick = () => playing ? stop() : (cur >= rounds() && (cur = 0), play());
-$('step').onclick = () => { stop(); if (cur < rounds()) { cur++; draw(); } };
-$('restart').onclick = () => { stop(); cur = 0; play(); };
-$('speed').oninput = () => $('speedLbl').textContent = +$('speed').value === 5 ? 'instant' : SPEEDS[+$('speed').value] + ' rounds/s';
 
-function topo(svg, trace, r) {
-  const meta = trace[0], row = trace[r], E = meta.n_edges, W = 600, H = 300, ew = W / E;
-  const byEdge = Array.from({length:E}, () => []); for (let c = 0; c < meta.n_clients; c++) byEdge[meta.edge_of[c]].push(c);
-  let s = `<rect x="${W/2-55}" y="6" width="110" height="34" rx="8" fill="#22304d" stroke="#3d5280"/><text x="${W/2}" y="28" text-anchor="middle" fill="#cfe0ff" font-size="14">☁ cloud</text>`;
-  for (let e = 0; e < E; e++) {
-    const cx = ew * e + ew / 2, ed = row.edges[e], act = ed.action;
-    const col = act === 'sync' ? 'var(--deliv)' : act === 'hold' ? 'var(--skip)' : act === 'miss' ? 'var(--late)' : '#3a4560';
-    s += `<line x1="${W/2}" y1="40" x2="${cx}" y2="92" stroke="${col}" stroke-width="${act==='sync'?3:1.5}" ${act==='hold'?'stroke-dasharray="4 4"':''}/>`;
-    s += `<rect x="${cx-42}" y="92" width="84" height="40" rx="7" fill="#1d2740" stroke="${col}" stroke-width="2"/>`;
-    const sym = act === 'sync' ? '✓' : act === 'hold' ? '⏸' + ed.holds : act === 'miss' ? '✕' : '·';
-    s += `<text x="${cx}" y="108" text-anchor="middle" fill="#e6ebf5" font-size="12">edge ${e+1} ${sym}</text><text x="${cx}" y="124" text-anchor="middle" fill="#9fb3d9" font-size="12">${Math.round(ed.fraction*100)}% Top-K</text>`;
-    const cl = byEdge[e], per = Math.max(1, Math.min(8, Math.floor((ew - 10) / 16))), rad = Math.min(6, (ew - 10) / per / 2.6);
-    cl.forEach((c, i) => { const x = cx - (Math.min(per, cl.length) - 1) * (rad*2.6) / 2 + (i % per) * rad * 2.6, y = 150 + Math.floor(i / per) * rad * 2.8;
-      const st = row.clients[c]; s += `<circle cx="${x}" cy="${y}" r="${rad}" fill="${COL[st]}" ${st==='off'?'stroke="#556" stroke-width="1"':''}><title>client ${c}: ${st}</title></circle>`; });
-  }
-  svg.innerHTML = s;
+const rounds = () => RES ? RES.A.trace.length - 1 : 0;
+function play() { if (cur >= rounds()) cur = 0; playing = true; $('play').textContent = 'Pause'; tick(); }
+function stop() { playing = false; clearTimeout(timer); $('play').textContent = 'Play'; }
+function tick() { if (!playing) return; if (cur < rounds()) { cur++; draw(); } if (cur >= rounds()) return stop(); timer = setTimeout(tick, 1000 / +$('speed').value); }
+$('play').onclick = () => playing ? stop() : play();
+$('scrub').oninput = () => { stop(); cur = +$('scrub').value; draw(); };
+
+function cloudPath(cx, cy) {
+  return `M${cx-46},${cy+14} a16,16 0 0 1 6,-30 a22,22 0 0 1 40,-8 a18,18 0 0 1 32,10 a14,14 0 0 1 8,28 z`;
 }
-function cum(trace, key, r) { let t = 0; for (let i = 1; i <= r; i++) t += trace[i][key]; return t / 8e6; }
+function topo(el, trace, r, accent) {
+  const meta = trace[0], row = trace[r], E = meta.n_edges, W = 600, ew = W / E;
+  const byEdge = Array.from({length:E}, () => []); for (let c = 0; c < meta.n_clients; c++) byEdge[meta.edge_of[c]].push(c);
+  const per = Math.max(2, Math.min(6, Math.floor((ew - 16) / 18))), rad = Math.min(6.5, (ew - 16) / per / 2.8), gap = rad * 2.9;
+  const maxRows = Math.ceil(Math.max(...byEdge.map(b => b.length)) / per), H = Math.max(215, 180 + maxRows * gap + 10);
+  let s = `<svg viewBox="0 0 ${W} ${H}">`;
+  // edge -> cloud links
+  for (let e = 0; e < E; e++) {
+    const cx = ew * e + ew / 2, act = row.edges[e].action;
+    const col = act === 'sync' ? accent : act === 'hold' ? COL.skip : act === 'miss' ? COL.late : '#e5e7eb';
+    s += `<path d="M${W/2},58 C${W/2},82 ${cx},70 ${cx},98" fill="none" stroke="${col}" stroke-width="${act==='sync'?2.4:1.4}" class="${act==='sync'?'flow':''}" ${act==='hold'?'stroke-dasharray="2 5"':''} opacity="${act==='idle'?.6:1}"/>`;
+  }
+  s += `<path d="${cloudPath(W/2+4, 34)}" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/><text x="${W/2+4}" y="44" text-anchor="middle" fill="#475569" font-size="12" font-weight="600">cloud</text>`;
+  for (let e = 0; e < E; e++) {
+    const cx = ew * e + ew / 2, ed = row.edges[e], act = ed.action, cl = byEdge[e];
+    const pill = act === 'sync' ? ['Sync', accent] : act === 'hold' ? ['Hold ' + ed.holds, COL.skip] : act === 'miss' ? ['Miss', COL.late] : ['Idle', '#9ca3af'];
+    // client -> edge links for delivered updates
+    cl.forEach((c, i) => { const [x, y] = pos(i); const st = row.clients[c];
+      if (st === 'delivered' || st === 'dropped') s += `<line x1="${x}" y1="${y}" x2="${cx}" y2="146" stroke="${COL[st]}" stroke-width="1" opacity=".35"/>`; });
+    const bw = Math.min(110, ew - 12);
+    s += `<rect x="${cx-bw/2}" y="98" width="${bw}" height="48" rx="10" fill="#fff" stroke="#e5e7eb"/>`;
+    s += `<text x="${cx-bw/2+10}" y="117" fill="#111827" font-size="12" font-weight="600">Edge ${e+1}</text>`;
+    s += `<text x="${cx-bw/2+10}" y="136" fill="#6b7280" font-size="11">${Math.round(ed.fraction*100)}% sent</text>`;
+    const pw = pill[0].length * 6.2 + 12;
+    s += `<rect x="${cx+bw/2-pw-6}" y="106" width="${pw}" height="17" rx="8.5" fill="${pill[1]}" opacity=".12"/><text x="${cx+bw/2-pw/2-6}" y="118" text-anchor="middle" fill="${pill[1]}" font-size="10.5" font-weight="600">${pill[0]}</text>`;
+    cl.forEach((c, i) => { const [x, y] = pos(i), st = row.clients[c];
+      s += `<circle class="cl" cx="${x}" cy="${y}" r="${rad}" fill="${COL[st]}" stroke="${st==='off'?'#cbd5e1':'#fff'}" stroke-width="1.2"><title>client ${c}: ${st}</title></circle>`; });
+    function pos(i) { const n = Math.min(per, cl.length); return [cx - (n - 1) * gap / 2 + (i % per) * gap, 180 + Math.floor(i / per) * gap]; }
+  }
+  el.className = ''; el.innerHTML = s + '</svg>';
+}
+
+const cum = (trace, key, r) => { let t = 0; for (let i = 1; i <= r; i++) t += trace[i][key]; return t / 8e6; };
+function kpis(el, trace, other, r) {
+  const acc = trace[r].acc * 100, oacc = other[r].acc * 100, mb = cum(trace, 'bits', r), omb = cum(other, 'bits', r), cl = cum(trace, 'cloud_bits', r), ocl = cum(other, 'cloud_bits', r);
+  const dpp = acc - oacc;
+  const rel = (a, b) => b ? (a / b - 1) * 100 : 0;
+  const tag = (v, unit, goodUp) => Math.abs(v) < 0.05 ? '' : `<span class="d ${(v > 0) === goodUp ? 'up' : 'down'}">${v > 0 ? '+' : ''}${v.toFixed(1)}${unit}</span>`;
+  el.innerHTML = `<div class="kpi"><div class="k">Accuracy</div><div class="v">${acc.toFixed(1)}%${tag(dpp, ' pp', true)}</div></div>` +
+                 `<div class="kpi"><div class="k">Data sent</div><div class="v">${mb.toFixed(1)} MB${tag(rel(mb, omb), '%', false)}</div></div>` +
+                 `<div class="kpi"><div class="k">Cloud data</div><div class="v">${cl.toFixed(2)} MB${tag(rel(cl, ocl), '%', false)}</div></div>`;
+}
+function line(el, row) {
+  const c = s => row.clients.filter(x => x === s).length, h = row.edges.filter(e => e.action === 'hold').length;
+  el.textContent = `This round: ${c('delivered')} delivered · ${c('late')} late · ${c('skip')} skipped · ${h} edge${h === 1 ? '' : 's'} holding`;
+}
 function chart(svg, f, fmt) {
   const n = rounds(), A = [], B = []; for (let i = 1; i <= n; i++) { A.push(f(RES.A.trace, i)); B.push(f(RES.B.trace, i)); }
   const all = A.concat(B), lo = Math.min(...all), hi = Math.max(...all) || 1, pad = (hi - lo) * 0.08 || 0.01, y0 = lo - pad, y1 = hi + pad;
-  const X = i => 36 + (i / Math.max(n - 1, 1)) * 274, Y = v => 150 - (v - y0) / (y1 - y0) * 140;
-  const pl = (arr, c) => `<polyline fill="none" stroke="${c}" stroke-width="2.2" points="${arr.slice(0, cur).map((v,i) => X(i)+','+Y(v)).join(' ')}"/>`;
-  let s = `<line x1="36" y1="150" x2="312" y2="150" stroke="#2a3448"/>`;
-  for (const v of [y0 + pad, (y0 + y1) / 2, y1 - pad]) s += `<text x="32" y="${Y(v)+4}" text-anchor="end" fill="#8a96ad" font-size="10">${fmt(v)}</text><line x1="36" x2="312" y1="${Y(v)}" y2="${Y(v)}" stroke="#1f2839"/>`;
-  s += `<text x="312" y="166" text-anchor="end" fill="#8a96ad" font-size="10">round ${n}</text>`;
-  svg.innerHTML = s + pl(B, 'var(--b)') + pl(A, 'var(--a)');
-}
-function stats(el, trace, r) {
-  const row = trace[r], cnt = s => row.clients.filter(x => x === s).length;
-  el.innerHTML = `<span>accuracy <b>${(row.acc*100).toFixed(1)}%</b></span><span>data <b>${cum(trace,'bits',r).toFixed(1)} MB</b></span><span>cloud <b>${cum(trace,'cloud_bits',r).toFixed(2)} MB</b></span>` +
-                 `<span>this round: ${cnt('delivered')} delivered · ${cnt('late')} late · ${cnt('skip')} skipped · ${row.edges.filter(e=>e.action==='hold').length} edges holding</span>`;
+  const X = i => 40 + (i / Math.max(n - 1, 1)) * 270, Y = v => 145 - (v - y0) / (y1 - y0) * 135;
+  const pl = (arr, c) => `<polyline fill="none" stroke="${c}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="${arr.slice(0, cur).map((v,i) => X(i)+','+Y(v)).join(' ')}"/>` +
+                         (cur ? `<circle cx="${X(cur-1)}" cy="${Y(arr[cur-1])}" r="3.5" fill="${c}"/>` : '');
+  let s = '';
+  for (const v of [y0 + pad, (y0 + y1) / 2, y1 - pad]) s += `<line x1="40" x2="312" y1="${Y(v)}" y2="${Y(v)}" stroke="#f0f1f4"/><text x="34" y="${Y(v)+4}" text-anchor="end" fill="#9ca3af" font-size="10">${fmt(v)}</text>`;
+  s += `<line x1="40" y1="145" x2="312" y2="145" stroke="#e5e7eb"/><text x="40" y="162" fill="#9ca3af" font-size="10">round 1</text><text x="312" y="162" text-anchor="end" fill="#9ca3af" font-size="10">${n}</text>`;
+  svg.innerHTML = s + pl(B, '#ea8a0c') + pl(A, '#4f46e5');
 }
 function draw() {
-  if (!RES) return; const n = rounds(); $('roundLbl').textContent = `round ${cur} / ${n}`;
+  if (!RES) return; const n = rounds(); $('roundLbl').textContent = `round ${cur} / ${n}`; $('scrub').value = cur;
   if (cur === 0) return;
-  topo($('topoA'), RES.A.trace, cur); topo($('topoB'), RES.B.trace, cur); stats($('statsA'), RES.A.trace, cur); stats($('statsB'), RES.B.trace, cur);
-  chart($('chAcc'), (t, i) => t[i].acc * 100, v => v.toFixed(0) + '%'); chart($('chBits'), (t, i) => cum(t, 'bits', i), v => v.toFixed(0));
+  topo($('topoA'), RES.A.trace, cur, '#4f46e5'); topo($('topoB'), RES.B.trace, cur, '#ea8a0c');
+  kpis($('kpiA'), RES.A.trace, RES.B.trace, cur); kpis($('kpiB'), RES.B.trace, RES.A.trace, cur);
+  line($('lineA'), RES.A.trace[cur]); line($('lineB'), RES.B.trace[cur]);
+  chart($('chAcc'), (t, i) => t[i].acc * 100, v => v.toFixed(0));
+  chart($('chBits'), (t, i) => cum(t, 'bits', i), v => v.toFixed(0));
   chart($('chCloud'), (t, i) => cum(t, 'cloud_bits', i), v => v.toFixed(1));
 }
 init();

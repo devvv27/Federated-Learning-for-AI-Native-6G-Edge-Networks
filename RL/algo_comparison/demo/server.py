@@ -17,7 +17,6 @@ from hafi_rl.context import scen_ctx
 
 PARTS = {'client_selection': ('T1', 'sel', 'client_selection'), 'compression': ('T2', 'ac', 'compression'),
          'adaptive_comm': ('T3', 'com', 'adaptive_comm'), 'scheduling': ('T4', 'sch', 'scheduling')}
-LEARNERS = ['DQN', 'DDQN', 'PPO', 'MAPPO', 'TabQ', 'TabQ-g0']
 JOINT_ALGO = {'client_selection': 'bandit', 'compression': 'MAPPO', 'adaptive_comm': 'DDQN', 'scheduling': 'DDQN'}
 
 
@@ -28,28 +27,29 @@ def _final_model_dir():
     return None
 
 
+MAIN_RULE = {'client_selection': 'Random-k (baseline)', 'compression': 'HAFI-FL TopK fixed 10% (baseline)',
+             'adaptive_comm': 'Always send (baseline)', 'scheduling': 'Always sync (baseline)'}
+MAIN_LEARNERS = ['DQN', 'DDQN', 'PPO', 'MAPPO']
+BEST = {'client_selection': 'MAPPO', 'compression': 'MAPPO', 'adaptive_comm': 'DDQN', 'scheduling': 'DDQN'}
+
+
 def build_catalog():
+    """Only the main models: the baseline and the four deep RL algorithms (plus the joint model once it exists)."""
     cat = {}
     for part, (t, hook, folder) in PARTS.items():
-        opts = [{'id': f'rule:{m}', 'label': m, 'kind': 'rule' if role not in ('oracle', 'reference') else role}
-                for m, (_, role, _) in X.fixed_methods(t).items()]
+        opts = [{'id': f'rule:{MAIN_RULE[part]}', 'label': 'Baseline', 'kind': 'rule'}]
         res = os.path.join(ROOT, 'kaggle', folder, 'results'); wf = os.path.join(res, f'algo_{t}_winner.json')
         if os.path.exists(wf):
             chosen = json.load(open(wf))['chosen_configs']
-            for m in LEARNERS:
+            for m in MAIN_LEARNERS:
                 if m in chosen and glob.glob(os.path.join(res, 'policies', t, f'*__{m}__c{chosen[m]}.pkl')):
-                    opts.append({'id': f'v1:{m}', 'label': f'{m} (v1, trained for this part)', 'kind': 'v1', 'config': chosen[m]})
-        if _final_model_dir(): opts.append({'id': 'joint', 'label': f'{JOINT_ALGO[part]} (final joint model)', 'kind': 'joint'})
+                    opts.append({'id': f'rl:{m}', 'label': m, 'kind': 'rl'})
+        if _final_model_dir(): opts.append({'id': 'joint', 'label': f'Joint model ({JOINT_ALGO[part]})', 'kind': 'joint'})
         cat[part] = opts
-    presets = {'Baseline (plain HAFI-FL TopK)': {p: f'rule:{n}' for p, n in (('client_selection', 'Random-k (baseline)'), ('compression', 'HAFI-FL TopK fixed 10% (baseline)'),
-                                                                               ('adaptive_comm', 'Always send (baseline)'), ('scheduling', 'Always sync (baseline)'))},
-               'All heuristics': {'client_selection': 'rule:FedCS', 'compression': 'rule:Fit deadline <=10%', 'adaptive_comm': 'rule:Skip if late', 'scheduling': 'rule:Periodic tau=2'},
-               'All tabular Q (original style)': {p: 'v1:TabQ' for p in PARTS},
-               'v1 winners combined': {'client_selection': 'v1:MAPPO', 'compression': 'v1:DQN', 'adaptive_comm': 'rule:Skip if late', 'scheduling': 'v1:DDQN'},
-               'v1 safest picks (MAPPO, MAPPO, DDQN, DDQN)': {'client_selection': 'v1:MAPPO', 'compression': 'v1:MAPPO', 'adaptive_comm': 'v1:DDQN', 'scheduling': 'v1:DDQN'},
-               'Oracle selection (cheats, upper bound)': {'client_selection': 'rule:Oracle (privileged upper bound)', 'compression': 'rule:HAFI-FL TopK fixed 10% (baseline)',
-                                                          'adaptive_comm': 'rule:Always send (baseline)', 'scheduling': 'rule:Always sync (baseline)'}}
-    if _final_model_dir(): presets = {'Final joint model (all four learned together)': {p: 'joint' for p in PARTS}, **presets}
+    presets = {'Baseline (HAFI-FL TopK)': {p: f'rule:{MAIN_RULE[p]}' for p in PARTS},
+               'Best RL per decision': {p: f'rl:{BEST[p]}' for p in PARTS}}
+    for m in MAIN_LEARNERS: presets[f'{m} everywhere'] = {p: f'rl:{m}' for p in PARTS}
+    if _final_model_dir(): presets = {'Joint model (all four learned together)': {p: 'joint' for p in PARTS}, **presets}
     ids = {p: {o['id'] for o in cat[p]} for p in cat}
     presets = {k: v for k, v in presets.items() if all(v[p] in ids[p] for p in PARTS)}
     return {'parts': cat, 'presets': presets, 'scenarios': list(E.RLC_SCENARIOS), 'datasets': list(E.RLC_DATASETS), 'data': DATA_SOURCE}
@@ -82,7 +82,7 @@ def make_policy(part, choice, scen, dataset, seed):
     t, hook, folder = PARTS[part]
     if choice.startswith('rule:'):
         return X.fixed_methods(t)[choice[5:]][0](seed)
-    if choice.startswith('v1:'):
+    if choice.startswith('rl:'):
         m = choice[3:]; res = os.path.join(ROOT, 'kaggle', folder, 'results')
         ci = json.load(open(os.path.join(res, f'algo_{t}_winner.json')))['chosen_configs'][m]
         p = pickle.load(open(os.path.join(res, 'policies', t, f'{scen}__{dataset}__{m}__c{ci}.pkl'), 'rb'))
