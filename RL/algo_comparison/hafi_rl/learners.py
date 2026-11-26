@@ -64,7 +64,8 @@ class _Base:
         self.updates = 0; self.env_steps = 0
         self.ctx = None   # v2: scenario context appended to every observation (pooled policies); None in v1
     def _aug(self, x):
-        return x if self.ctx is None else np.concatenate([x, self.ctx])
+        ctx = getattr(self, 'ctx', None)   # v1 pickles predate this field
+        return x if ctx is None else np.concatenate([x, ctx])
     def end_round(self, info): pass
 
 

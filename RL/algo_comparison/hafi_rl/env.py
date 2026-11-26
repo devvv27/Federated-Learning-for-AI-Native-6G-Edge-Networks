@@ -70,7 +70,7 @@ def _loo_rewards(cands, global_model, Xv, yv, full_bits):
 
 
 def run_hafi_comm(dataset_name, Xtr, ytr, Xte, yte, seed, cfg_overrides=None, ac=None, com=None, sch=None,
-                  sel=None, rounds=None):
+                  sel=None, rounds=None, trace=None):
     cfg = dict(S.CFG); cfg.update(cfg_overrides or {}); cfg['rounds'] = rounds if rounds is not None else cfg['rounds']
     ac = ac or FixedPolicy(RLC_DEFAULT_FRACTION); com = com or FixedPolicy(True); sch = sch or FixedPolicy(True)
     n = cfg['num_clients']; E = cfg['edge_clusters']; classes = int(max(ytr.max(), yte.max()) + 1); R = cfg['rounds']
@@ -300,6 +300,19 @@ def run_hafi_comm(dataset_name, Xtr, ytr, Xte, yte, seed, cfg_overrides=None, ac
                      'mean_access_tx_ms': float(np.mean(access_times)) if access_times else np.nan,
                      'available_clients': len(raw_active), 'selected_clients': len(active), 'delivered_clients': len(delivered),
                      'attempted_uploads': len(access_ok)})
+        if trace is not None:   # optional per-round decision log (demo / inspection); does not affect the run
+            if rnd == 0: trace.append({'edge_of': {int(c): int(e) for c, e in edges.items()}, 'n_clients': n, 'n_edges': E})
+            st = {}
+            for c in range(n):
+                if c not in raw_active: st[c] = 'off'
+                elif c not in client_outcome: st[c] = 'idle'
+                elif client_outcome[c] == 'skip': st[c] = 'skip'
+                elif client_outcome[c][0] == 'lost': st[c] = 'late'
+                else: st[c] = 'delivered' if c in delivered else 'dropped'
+            trace.append({'round': rnd + 1, 'acc': float(test_acc), 'val_acc': float(val_acc),
+                          'bits': int(client_attempt_bits + backhaul_attempt_bits), 'cloud_bits': int(backhaul_attempt_bits),
+                          'clients': [st[c] for c in range(n)],
+                          'edges': [{'fraction': frac[e], 'action': edge_outcome.get(e, ('idle', 0))[0], 'holds': hold_count[e]} for e in range(E)]})
     for p in (ac, com, sch, sel):
         if p is not None and hasattr(p, 'end_episode'): p.end_episode()
     df = pd.DataFrame(rows)
