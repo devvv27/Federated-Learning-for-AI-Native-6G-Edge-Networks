@@ -29,12 +29,13 @@ def _final_model_dir():
 
 MAIN_RULE = {'client_selection': 'Random-k (baseline)', 'compression': 'HAFI-FL TopK fixed 10% (baseline)',
              'adaptive_comm': 'Always send (baseline)', 'scheduling': 'Always sync (baseline)'}
-MAIN_LEARNERS = ['DQN', 'DDQN', 'PPO', 'MAPPO']
+MAIN_LEARNERS = ['TabQ', 'DQN', 'DDQN', 'PPO', 'MAPPO']
+LABEL = {'TabQ': 'Tabular Q'}
 BEST = {'client_selection': 'MAPPO', 'compression': 'MAPPO', 'adaptive_comm': 'DDQN', 'scheduling': 'DDQN'}
 
 
 def build_catalog():
-    """Only the main models: the baseline and the four deep RL algorithms (plus the joint model once it exists)."""
+    """Only the main models: the baseline, the tabular Q agent, the four deep RL algorithms and the joint model once it exists."""
     cat = {}
     for part, (t, hook, folder) in PARTS.items():
         opts = [{'id': f'rule:{MAIN_RULE[part]}', 'label': 'Baseline', 'kind': 'rule'}]
@@ -43,12 +44,12 @@ def build_catalog():
             chosen = json.load(open(wf))['chosen_configs']
             for m in MAIN_LEARNERS:
                 if m in chosen and glob.glob(os.path.join(res, 'policies', t, f'*__{m}__c{chosen[m]}.pkl')):
-                    opts.append({'id': f'rl:{m}', 'label': m, 'kind': 'rl'})
+                    opts.append({'id': f'rl:{m}', 'label': LABEL.get(m, m), 'kind': 'rl'})
         if _final_model_dir(): opts.append({'id': 'joint', 'label': f'Joint model ({JOINT_ALGO[part]})', 'kind': 'joint'})
         cat[part] = opts
     presets = {'Baseline (HAFI-FL TopK)': {p: f'rule:{MAIN_RULE[p]}' for p in PARTS},
                'Best RL per decision': {p: f'rl:{BEST[p]}' for p in PARTS}}
-    for m in MAIN_LEARNERS: presets[f'{m} everywhere'] = {p: f'rl:{m}' for p in PARTS}
+    for m in MAIN_LEARNERS: presets[f'{LABEL.get(m, m)} everywhere'] = {p: f'rl:{m}' for p in PARTS}
     if _final_model_dir(): presets = {'Joint model (all four learned together)': {p: 'joint' for p in PARTS}, **presets}
     ids = {p: {o['id'] for o in cat[p]} for p in cat}
     presets = {k: v for k, v in presets.items() if all(v[p] in ids[p] for p in PARTS)}
