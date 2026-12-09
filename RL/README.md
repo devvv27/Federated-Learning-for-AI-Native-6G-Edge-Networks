@@ -1,6 +1,6 @@
 # RL for HAFI-FL Communication
 
-HAFI-FL is our federated learning system for 6G edge networks. Phones and other devices (**clients**) train a shared AI model on their own data, send their updates to a nearby **edge server**, and the edge servers forward them to a **cloud server**, which combines everything into one model and sends it back. This repeats for many rounds.
+HAFI-FL is a federated learning system for 6G edge networks. Phones and other devices (**clients**) train a shared AI model on their own data, send their updates to a nearby **edge server**, and the edge servers forward them to a **cloud server**, which combines everything into one model and sends it back. This repeats for many rounds.
 
 Sending these updates over the network is expensive, so we trained three small **reinforcement learning (RL) agents** to decide *how much* and *when* to send. Each agent is compared with plain HAFI-FL, which always uses the same fixed settings.
 
