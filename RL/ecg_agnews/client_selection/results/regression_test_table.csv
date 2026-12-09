@@ -1,0 +1,14 @@
+component,status,note
+Phase0 P1 persistent links,implemented,"AR(1) shadowing, iid_legacy default preserved"
+Phase0 P2 Observation object,implemented,ObservationTracker + ClientObs dataclass
+Phase0 P3 SeedSequence RNG,implemented,5 streams; selectors use SeedSequence
+Phase0 P4 TopK residual fix,implemented,restore on edge drop in run_fl
+Phase0 P6 aggregate_round(),implemented,unified aggregator; LOO reward uses it
+G1 SyntheticSelectionEnv,implemented,gymnasium or shim
+G2 HAFIFLSelectionEnv,implemented,gymnasium or shim
+Tests T1-T12,12/12 passed,all pass
+Stage A smoke,run,
+Stage B regime selection,run,"Moderate_TopK/HAFI-FL TopK, Noisy30_Nominal/FedAvg, Noisy30_Nominal/HAFI-FL, Stragglers_300ms/FedAvg, Stragglers_300ms/HAFI-FL"
+Stage C primary grid,700 rows,
+Stage D ablation,21 rows,
+S2 parity trace,exported,RL/dashboard/simulator.html S2 verifies notebook_flat_delivered

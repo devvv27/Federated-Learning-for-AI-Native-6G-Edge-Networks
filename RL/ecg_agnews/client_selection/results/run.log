@@ -1,0 +1,159 @@
+[{"stream_name":"stderr","time":9.628805909,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":9.628872064,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":11.155930742,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.156000769,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.156007172,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.156010794,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":12.024958043,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.024996091,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.025001223,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.025005153,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":17.49352873,"data":"Configuration loaded.\n"}
+,{"stream_name":"stdout","time":17.540235785,"data":"Loaders ready — no download code is used.\n"}
+,{"stream_name":"stdout","time":17.693631652,"data":"  MNIST         : /kaggle/input/datasets/hojjatk/mnist-dataset\n"}
+,{"stream_name":"stdout","time":17.693671446,"data":"  Fashion-MNIST : /kaggle/input/datasets/zalando-research/fashionmnist\n"}
+,{"stream_name":"stdout","time":17.693677618,"data":"  ECG           : /kaggle/input/datasets/shayanfazeli/heartbeat\n"}
+,{"stream_name":"stdout","time":17.693681622,"data":"  AG-News       : /kaggle/input/datasets/amananandrai/ag-news-classification-dataset\n"}
+,{"stream_name":"stdout","time":38.136113293,"data":"MNIST          train=(15000, 784) test=(3000, 784) classes=10 labels=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\n"}
+,{"stream_name":"stdout","time":38.136154953,"data":"Fashion-MNIST  train=(15000, 784) test=(3000, 784) classes=10 labels=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\n"}
+,{"stream_name":"stdout","time":38.136161222,"data":"ECG            train=(12000, 187) test=(3000, 187) classes=5 labels=[0, 1, 2, 3, 4]\n"}
+,{"stream_name":"stdout","time":38.136165421,"data":"AG-News        train=(12000, 256) test=(3000, 256) classes=4 labels=[0, 1, 2, 3]\n"}
+,{"stream_name":"stdout","time":38.407198823,"data":"Partition audit exported: (80, 16)\n"}
+,{"stream_name":"stdout","time":93.788548097,"data":"Frozen LR map: {'AG-News': {'FedAvg': 0.2, 'FedAvg TopK': 0.2, 'FedProx': 0.2, 'HAFI-FL': 0.2, 'HAFI-FL TopK': 0.2, 'Personalized-FL': 0.1, 'SCAFFOLD': 0.2}, 'ECG': {'FedAvg': 0.2, 'FedAvg TopK': 0.2, 'FedProx': 0.2, 'HAFI-FL': 0.2, 'HAFI-FL TopK': 0.2, 'Personalized-FL': 0.2, 'SCAFFOLD': 0.05}, 'MNIST': {'FedAvg': 0.2, 'FedAvg TopK': 0.2, 'FedProx': 0.2, 'HAFI-FL': 0.2, 'HAFI-FL TopK': 0.2, 'Personalized-FL': 0.2, 'SCAFFOLD': 0.2}}\n"}
+,{"stream_name":"stdout","time":94.005667836,"data":"Phase 0 infrastructure defined: persistent links, Observation, SeedSequence, aggregate_round, LOO CE reward.\n"}
+,{"stream_name":"stdout","time":94.073260868,"data":"Selector suite defined: LinUCBSelector, ThompsonLinearSelector, RandomSelector, PowerOfChoiceSelector, OortSelector, FedCSSelector, UCB1NoContextSelector, LinUCBShuffledSelector, OracleSelector (reference only).\n"}
+,{"stream_name":"stdout","time":94.349029381,"data":"Gymnasium environments G1 (SyntheticSelectionEnv) and G2 (HAFIFLSelectionEnv) defined.\n"}
+,{"stream_name":"stdout","time":94.556317324,"data":"  PASS  T1 Synthetic bandit sublinear regret\n"}
+,{"stream_name":"stdout","time":94.556380709,"data":"  PASS  T2 Causality: selection independent of realised trace\n"}
+,{"stream_name":"stdout","time":97.921912446,"data":"  [OK] 3 selectors ran without error\n"}
+,{"stream_name":"stdout","time":97.921979519,"data":"  PASS  T3 Isolation: selectors dont change data/model init\n"}
+,{"stream_name":"stdout","time":97.921985631,"data":"  PASS  T4 Budget: every selector invites exactly k per edge\n"}
+,{"stream_name":"stdout","time":99.066334112,"data":"  PASS  T5 Dropout after selection; dropped clients get no update\n"}
+,{"stream_name":"stdout","time":99.066371096,"data":"  PASS  T6 LOO reward: harmful update scores lower\n"}
+,{"stream_name":"stdout","time":106.813966538,"data":"  PASS  T7 Participation floor\n"}
+,{"stream_name":"stdout","time":109.008044092,"data":"  PASS  T8 No leakage: scrambling yte does not change selections\n"}
+,{"stream_name":"stdout","time":110.225802805,"data":"  PASS  T9 Legacy reproduction: selector=None is deterministic\n"}
+,{"stream_name":"stdout","time":110.225838904,"data":"  PASS  T10 Helper correctness: Jain + censored rounds-to-target\n"}
+,{"stream_name":"stdout","time":110.225843406,"data":"  PASS  T11 Gymnasium check_env G1 + determinism\n"}
+,{"stream_name":"stderr","time":110.232146514,"data":"/usr/local/lib/python3.13/dist-packages/gymnasium/utils/env_checker.py:367: UserWarning: \u001b[33mWARN: `check_env(warn=...)` parameter is now ignored.\u001b[0m\n"}
+,{"stream_name":"stderr","time":110.232183184,"data":"  logger.warn(\"`check_env(warn=...)` parameter is now ignored.\")\n"}
+,{"stream_name":"stderr","time":110.232187789,"data":"/usr/local/lib/python3.13/dist-packages/gymnasium/utils/env_checker.py:311: UserWarning: \u001b[33mWARN: A Box observation space minimum value is -infinity. This is probably too low.\u001b[0m\n"}
+,{"stream_name":"stderr","time":110.23219234,"data":"  logger.warn(\n"}
+,{"stream_name":"stderr","time":110.232196108,"data":"/usr/local/lib/python3.13/dist-packages/gymnasium/utils/env_checker.py:315: UserWarning: \u001b[33mWARN: A Box observation space maximum value is infinity. This is probably too high.\u001b[0m\n"}
+,{"stream_name":"stderr","time":110.232200251,"data":"  logger.warn(\n"}
+,{"stream_name":"stderr","time":110.232203639,"data":"\n"}
+,{"stream_name":"stderr","time":110.232314961,"data":"/usr/local/lib/python3.13/dist-packages/gymnasium/utils/env_checker.py:367: UserWarning: \u001b[33mWARN: `check_env(warn=...)` parameter is now ignored.\u001b[0m\n"}
+,{"stream_name":"stderr","time":110.23232381,"data":"  logger.warn(\"`check_env(warn=...)` parameter is now ignored.\")\n"}
+,{"stream_name":"stderr","time":110.232328175,"data":"/usr/local/lib/python3.13/dist-packages/gymnasium/utils/env_checker.py:311: UserWarning: \u001b[33mWARN: A Box observation space minimum value is -infinity. This is probably too low.\u001b[0m\n"}
+,{"stream_name":"stderr","time":110.232332186,"data":"  logger.warn(\n"}
+,{"stream_name":"stderr","time":110.232335274,"data":"/usr/local/lib/python3.13/dist-packages/gymnasium/utils/env_checker.py:315: UserWarning: \u001b[33mWARN: A Box observation space maximum value is infinity. This is probably too high.\u001b[0m\n"}
+,{"stream_name":"stderr","time":110.232349656,"data":"  logger.warn(\n"}
+,{"stream_name":"stdout","time":111.921113107,"data":"  PASS  T12 Top-K residual: HAFI-FL TopK runs without crash\n"}
+,{"stream_name":"stdout","time":111.921290758,"data":"\n"}
+,{"stream_name":"stdout","time":111.921298396,"data":"Test results: 12/12 passed\n"}
+,{"stream_name":"stdout","time":111.921302322,"data":"All 12 tests PASS. Proceeding to Stage A smoke test.\n"}
+,{"stream_name":"stdout","time":112.120551878,"data":"============================================================\n"}
+,{"stream_name":"stdout","time":112.120588199,"data":"Stage A: Smoke test (seed=201, 3 rounds, all selectors)\n"}
+,{"stream_name":"stdout","time":112.120592771,"data":"============================================================\n"}
+,{"stream_name":"stdout","time":113.370709923,"data":"  PASS  Smoke LinUCB  acc=0.494\n"}
+,{"stream_name":"stdout","time":114.574790049,"data":"  PASS  Smoke Thompson  acc=0.552\n"}
+,{"stream_name":"stdout","time":115.720523569,"data":"  PASS  Smoke Random  acc=0.510\n"}
+,{"stream_name":"stdout","time":116.871963938,"data":"  PASS  Smoke PowerOfChoice  acc=0.582\n"}
+,{"stream_name":"stdout","time":118.036814251,"data":"  PASS  Smoke Oort  acc=0.494\n"}
+,{"stream_name":"stdout","time":119.277301653,"data":"  PASS  Smoke FedCS  acc=0.634\n"}
+,{"stream_name":"stdout","time":120.468808952,"data":"  PASS  Smoke UCB1NoContext  acc=0.569\n"}
+,{"stream_name":"stdout","time":121.820788444,"data":"  PASS  Smoke ShuffledCtx  acc=0.494\n"}
+,{"stream_name":"stdout","time":122.145682756,"data":"  PASS  Smoke Oracle  acc=0.642\n"}
+,{"stream_name":"stdout","time":122.145726992,"data":"Stage A PASS.\n"}
+,{"stream_name":"stdout","time":122.145732522,"data":"\n"}
+,{"stream_name":"stdout","time":122.145736836,"data":"============================================================\n"}
+,{"stream_name":"stdout","time":122.145741822,"data":"Stage B: headroom = Oracle - Random (MNIST, tuning seeds, 20 rounds)\n"}
+,{"stream_name":"stdout","time":122.145746452,"data":"============================================================\n"}
+,{"stream_name":"stdout","time":190.000803934,"data":"  Moderate_TopK     FedAvg TopK   random=0.850 oracle=0.849 fedcs=0.854 headroom=-0.03pp delivery=1.00 -\n"}
+,{"stream_name":"stdout","time":275.001302809,"data":"  Moderate_TopK     HAFI-FL TopK  random=0.805 oracle=0.848 fedcs=0.852 headroom=+4.24pp delivery=0.94 ELIGIBLE\n"}
+,{"stream_name":"stdout","time":325.453337395,"data":"  Noisy30_Nominal   FedAvg        random=0.816 oracle=0.855 fedcs=0.797 headroom=+3.94pp delivery=1.00 ELIGIBLE\n"}
+,{"stream_name":"stdout","time":390.340903034,"data":"  Noisy30_Nominal   HAFI-FL       random=0.824 oracle=0.848 fedcs=0.803 headroom=+2.46pp delivery=1.00 ELIGIBLE\n"}
+,{"stream_name":"stdout","time":434.808482787,"data":"  Stragglers_300ms  FedAvg        random=0.842 oracle=0.854 fedcs=0.850 headroom=+1.27pp delivery=0.79 ELIGIBLE\n"}
+,{"stream_name":"stdout","time":482.665250589,"data":"  Stragglers_300ms  HAFI-FL       random=0.738 oracle=0.795 fedcs=0.791 headroom=+5.70pp delivery=0.30 ELIGIBLE\n"}
+,{"stream_name":"stdout","time":482.665434112,"data":"  Stage B time: 6.0 min\n"}
+,{"stream_name":"stdout","time":482.665440932,"data":"\n"}
+,{"stream_name":"stdout","time":482.665445862,"data":"Eligible pairs for Stage C: [('Moderate_TopK', 'HAFI-FL TopK'), ('Noisy30_Nominal', 'FedAvg'), ('Noisy30_Nominal', 'HAFI-FL'), ('Stragglers_300ms', 'FedAvg'), ('Stragglers_300ms', 'HAFI-FL')]\n"}
+,{"stream_name":"stdout","time":482.665452875,"data":"Largest headroom: Stragglers_300ms/HAFI-FL (5.70pp) -\u003e used for Stage D ablation\n"}
+,{"stream_name":"stdout","time":482.852051973,"data":"============================================================\n"}
+,{"stream_name":"stdout","time":482.852090982,"data":"Stage C: 5 pairs x 2 datasets x 7 selectors x 10 seeds = 700 runs\n"}
+,{"stream_name":"stdout","time":482.852116352,"data":"============================================================\n"}
+,{"stream_name":"stdout","time":489.807124473,"data":"  1/700  (0.1 min, ~80 min left)  Moderate_TopK ECG HAFI-FL TopK LinUCB s=201\n"}
+,{"stream_name":"stderr","time":514.474962776,"data":"/tmp/ipykernel_16/4140696843.py:22: RuntimeWarning: Mean of empty slice.\n"}
+,{"stream_name":"stderr","time":514.475014465,"data":"  return loss/max(len(y),1),float((pred==y).mean())\n"}
+,{"stream_name":"stderr","time":514.475020086,"data":"/usr/local/lib/python3.13/dist-packages/numpy/_core/_methods.py:147: RuntimeWarning: invalid value encountered in scalar divide\n"}
+,{"stream_name":"stderr","time":514.475025112,"data":"  ret = ret.dtype.type(ret / rcount)\n"}
+,{"stream_name":"stderr","time":514.475029656,"data":"\n"}
+,{"stream_name":"stderr","time":514.475034104,"data":"/tmp/ipykernel_16/4140696843.py:22: RuntimeWarning: Mean of empty slice.\n"}
+,{"stream_name":"stderr","time":514.475039334,"data":"  return loss/max(len(y),1),float((pred==y).mean())\n"}
+,{"stream_name":"stderr","time":514.475043919,"data":"/usr/local/lib/python3.13/dist-packages/numpy/_core/_methods.py:147: RuntimeWarning: invalid value encountered in scalar divide\n"}
+,{"stream_name":"stderr","time":514.475048765,"data":"  ret = ret.dtype.type(ret / rcount)\n"}
+,{"stream_name":"stdout","time":864.554633904,"data":"  50/700  (6.4 min, ~83 min left)  Moderate_TopK ECG HAFI-FL TopK Oort s=210\n"}
+,{"stream_name":"stdout","time":1234.946679339,"data":"  100/700  (12.5 min, ~75 min left)  Moderate_TopK AG-News HAFI-FL TopK Random s=210\n"}
+,{"stream_name":"stdout","time":1599.134272978,"data":"  150/700  (18.6 min, ~68 min left)  Noisy30_Nominal ECG FedAvg LinUCB s=210\n"}
+,{"stream_name":"stdout","time":1922.479756781,"data":"  200/700  (24.0 min, ~60 min left)  Noisy30_Nominal ECG FedAvg FedCS s=210\n"}
+,{"stream_name":"stdout","time":2235.810008323,"data":"  250/700  (29.2 min, ~53 min left)  Noisy30_Nominal AG-News FedAvg PowerOfChoice s=210\n"}
+,{"stream_name":"stdout","time":2547.632877405,"data":"  300/700  (34.4 min, ~46 min left)  Noisy30_Nominal ECG HAFI-FL Thompson s=210\n"}
+,{"stream_name":"stdout","time":2859.59505216,"data":"  350/700  (39.6 min, ~40 min left)  Noisy30_Nominal ECG HAFI-FL Oracle s=210\n"}
+,{"stream_name":"stdout","time":3284.607055752,"data":"  400/700  (46.7 min, ~35 min left)  Noisy30_Nominal AG-News HAFI-FL Oort s=210\n"}
+,{"stream_name":"stdout","time":3592.383224511,"data":"  450/700  (51.8 min, ~29 min left)  Stragglers_300ms ECG FedAvg Random s=210\n"}
+,{"stream_name":"stdout","time":3872.227128878,"data":"  500/700  (56.5 min, ~23 min left)  Stragglers_300ms AG-News FedAvg LinUCB s=210\n"}
+,{"stream_name":"stdout","time":4242.778451572,"data":"  550/700  (62.7 min, ~17 min left)  Stragglers_300ms AG-News FedAvg FedCS s=210\n"}
+,{"stream_name":"stdout","time":4561.042216359,"data":"  600/700  (68.0 min, ~11 min left)  Stragglers_300ms ECG HAFI-FL PowerOfChoice s=210\n"}
+,{"stream_name":"stdout","time":4899.975614144,"data":"  650/700  (73.6 min, ~6 min left)  Stragglers_300ms AG-News HAFI-FL Thompson s=210\n"}
+,{"stream_name":"stdout","time":5266.54533499,"data":"  700/700  (79.7 min, ~0 min left)  Stragglers_300ms AG-News HAFI-FL Oracle s=210\n"}
+,{"stream_name":"stdout","time":5266.545402575,"data":"Stage C done — 700 rows saved in 79.7 min.\n"}
+,{"stream_name":"stderr","time":5267.151878128,"data":"/tmp/ipykernel_16/4140696843.py:22: RuntimeWarning: Mean of empty slice.\n"}
+,{"stream_name":"stderr","time":5267.151917076,"data":"  return loss/max(len(y),1),float((pred==y).mean())\n"}
+,{"stream_name":"stderr","time":5267.151922346,"data":"/usr/local/lib/python3.13/dist-packages/numpy/_core/_methods.py:147: RuntimeWarning: invalid value encountered in scalar divide\n"}
+,{"stream_name":"stderr","time":5267.151945561,"data":"  ret = ret.dtype.type(ret / rcount)\n"}
+,{"stream_name":"stderr","time":5267.151949419,"data":"\n"}
+,{"stream_name":"stderr","time":5267.152358763,"data":"/tmp/ipykernel_16/4140696843.py:22: RuntimeWarning: Mean of empty slice.\n"}
+,{"stream_name":"stderr","time":5267.152369808,"data":"  return loss/max(len(y),1),float((pred==y).mean())\n"}
+,{"stream_name":"stderr","time":5267.152373737,"data":"/usr/local/lib/python3.13/dist-packages/numpy/_core/_methods.py:147: RuntimeWarning: invalid value encountered in scalar divide\n"}
+,{"stream_name":"stderr","time":5267.152378166,"data":"  ret = ret.dtype.type(ret / rcount)\n"}
+,{"stream_name":"stdout","time":5400.992395848,"data":"Stage D done — 21 ablation rows saved.\n"}
+,{"stream_name":"stdout","time":5401.158408129,"data":"========================================================================\n"}
+,{"stream_name":"stdout","time":5401.15844793,"data":"BANDIT SELECTOR — KEEP / TIE / FAIL vs Random (Stage C, Holm-corrected)\n"}
+,{"stream_name":"stdout","time":5401.158454639,"data":"========================================================================\n"}
+,{"stream_name":"stdout","time":5401.158459771,"data":"  tie   LinUCB   Moderate_TopK     AG-News       HAFI-FL TopK  delta=+0.64pp CI95=[-11.79,+13.08] p_holm=1.000 oracle=+4.26pp\n"}
+,{"stream_name":"stdout","time":5401.158464873,"data":"  tie   Thompson Moderate_TopK     AG-News       HAFI-FL TopK  delta=+0.22pp CI95=[-12.36,+12.81] p_holm=1.000 oracle=+4.26pp\n"}
+,{"stream_name":"stdout","time":5401.158469817,"data":"  tie   LinUCB   Moderate_TopK     ECG           HAFI-FL TopK  delta=-0.00pp CI95=[-2.19,+2.19] p_holm=1.000 oracle=-0.44pp\n"}
+,{"stream_name":"stdout","time":5401.158474822,"data":"  tie   Thompson Moderate_TopK     ECG           HAFI-FL TopK  delta=+0.77pp CI95=[-0.33,+1.87] p_holm=1.000 oracle=-0.44pp\n"}
+,{"stream_name":"stdout","time":5401.15847961,"data":"  FAIL  LinUCB   Noisy30_Nominal   AG-News       FedAvg        delta=-6.35pp CI95=[-11.53,-1.17] p_holm=0.410 oracle=+8.56pp\n"}
+,{"stream_name":"stdout","time":5401.158484549,"data":"  tie   Thompson Noisy30_Nominal   AG-News       FedAvg        delta=-3.17pp CI95=[-9.60,+3.26] p_holm=1.000 oracle=+8.56pp\n"}
+,{"stream_name":"stdout","time":5401.158487868,"data":"  FAIL  LinUCB   Noisy30_Nominal   AG-News       HAFI-FL       delta=-9.69pp CI95=[-14.94,-4.44] p_holm=0.048 oracle=+5.84pp\n"}
+,{"stream_name":"stdout","time":5401.158491021,"data":"  tie   Thompson Noisy30_Nominal   AG-News       HAFI-FL       delta=-4.80pp CI95=[-15.05,+5.46] p_holm=1.000 oracle=+5.84pp\n"}
+,{"stream_name":"stdout","time":5401.158494189,"data":"  tie   LinUCB   Noisy30_Nominal   ECG           FedAvg        delta=+24.15pp CI95=[-4.23,+52.53] p_holm=1.000 oracle=+30.85pp\n"}
+,{"stream_name":"stdout","time":5401.158497357,"data":"  tie   Thompson Noisy30_Nominal   ECG           FedAvg        delta=+29.79pp CI95=[+2.21,+57.38] p_holm=0.669 oracle=+30.85pp\n"}
+,{"stream_name":"stdout","time":5401.158501304,"data":"  tie   LinUCB   Noisy30_Nominal   ECG           HAFI-FL       delta=+22.39pp CI95=[-6.50,+51.28] p_holm=1.000 oracle=+30.28pp\n"}
+,{"stream_name":"stdout","time":5401.158569898,"data":"  tie   Thompson Noisy30_Nominal   ECG           HAFI-FL       delta=+27.84pp CI95=[+1.82,+53.85] p_holm=0.669 oracle=+30.28pp\n"}
+,{"stream_name":"stdout","time":5401.158575368,"data":"  tie   LinUCB   Stragglers_300ms  AG-News       FedAvg        delta=-6.23pp CI95=[-20.83,+8.37] p_holm=1.000 oracle=+5.92pp\n"}
+,{"stream_name":"stdout","time":5401.158579852,"data":"  tie   Thompson Stragglers_300ms  AG-News       FedAvg        delta=-4.40pp CI95=[-15.21,+6.41] p_holm=1.000 oracle=+5.92pp\n"}
+,{"stream_name":"stdout","time":5401.15860099,"data":"  tie   LinUCB   Stragglers_300ms  AG-News       HAFI-FL       delta=-8.04pp CI95=[-22.04,+5.95] p_holm=1.000 oracle=+2.71pp\n"}
+,{"stream_name":"stdout","time":5401.158605694,"data":"  tie   Thompson Stragglers_300ms  AG-News       HAFI-FL       delta=-1.48pp CI95=[-15.95,+13.00] p_holm=1.000 oracle=+2.71pp\n"}
+,{"stream_name":"stdout","time":5401.158609625,"data":"  tie   LinUCB   Stragglers_300ms  ECG           FedAvg        delta=+1.10pp CI95=[-0.16,+2.36] p_holm=1.000 oracle=+0.27pp\n"}
+,{"stream_name":"stdout","time":5401.158613418,"data":"  tie   Thompson Stragglers_300ms  ECG           FedAvg        delta=+0.90pp CI95=[-0.31,+2.10] p_holm=1.000 oracle=+0.27pp\n"}
+,{"stream_name":"stdout","time":5401.158617353,"data":"  tie   LinUCB   Stragglers_300ms  ECG           HAFI-FL       delta=+0.80pp CI95=[-0.56,+2.16] p_holm=1.000 oracle=+0.37pp\n"}
+,{"stream_name":"stdout","time":5401.158621273,"data":"  tie   Thompson Stragglers_300ms  ECG           HAFI-FL       delta=+0.54pp CI95=[-0.87,+1.95] p_holm=1.000 oracle=+0.37pp\n"}
+,{"stream_name":"stdout","time":5401.158625507,"data":"  NEGATIVE / TIE RESULT — documented as such.\n"}
+,{"stream_name":"stdout","time":5401.158629716,"data":"========================================================================\n"}
+,{"stream_name":"stdout","time":5401.348978072,"data":"Parity trace exported to /kaggle/working/hafi_fl_results/parity_trace_seed42.json\n"}
+,{"stream_name":"stdout","time":5401.349016008,"data":"Use RL/dashboard/simulator.html to run simulateRound on this trace (S2).\n"}
+,{"stream_name":"stdout","time":5401.349020173,"data":"Parity test S2 status: TRACE EXPORTED — load parity_trace_seed42.json into RL/dashboard/simulator.html and click Verify parity.\n"}
+,{"stream_name":"stdout","time":5401.413322571,"data":"Manifest written to rl_selector_manifest.json\n"}
+,{"stream_name":"stdout","time":5401.413361661,"data":"Section 22 complete.\n"}
+,{"stream_name":"stdout","time":5401.413368022,"data":"Dashboard package written to dashboard_state.json\n"}
+,{"stream_name":"stderr","time":5405.908906685,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":5405.90895331,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":5406.177802467,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":5406.177845567,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":5407.19180476,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":5407.315211294,"data":"[NbConvertApp] Writing 187625 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":5410.704759955,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":5412.335094126,"data":"[NbConvertApp] Writing 918871 bytes to __results__.html\n"}
+]

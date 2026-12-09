@@ -86,6 +86,84 @@ With the first version of the adaptive communication agent, this combination los
 | Adaptive communication | ➖ | Same accuracy as plain HAFI-FL; small savings (5–7%) only on the Tight network |
 | All three together | ✅ | About half the data on busy networks, same or better accuracy |
 
+## ECG and AG News results
+
+The runs above use MNIST and Fashion-MNIST. We ran the same notebooks again, unchanged apart from the dataset, on two more datasets:
+- **ECG**: heartbeat recordings, 5 classes.
+- **AG News**: news headlines, 4 topics.
+
+The learning rate was tuned for each new dataset in the same way as before, and 0.2 was picked for both. The setup is otherwise identical: the same three networks, the same agents, and 10 runs each.
+
+AG News accuracy is low (about 50%) for plain HAFI-FL as well as for the agents. The small model does not learn text well in this setup, so compare the two numbers in each cell rather than the absolute level.
+
+### Compression agent
+
+| Scenario | ECG | AG News |
+|---|---|---|
+| **Nominal** | Accuracy: 93.4% → 92.6%<br>Data: 5.3 → 2.2 MB (**−58%**) | Accuracy: 53.4% → 49.8%<br>Data: 7.3 → 4.0 MB (**−45%**) |
+| **Moderate** | Accuracy: 93.4% → 92.9%<br>Data: 5.3 → 6.8 MB (+28%) | Accuracy: 53.0% → 53.5%<br>Data: 7.3 → 7.3 MB (0%) |
+| **Tight** | Accuracy: 93.1% → 93.0%<br>Data: 5.3 → 3.7 MB (**−31%**) | Accuracy: 49.0% → 49.8%<br>Data: 7.2 → 4.4 MB (**−39%**) |
+
+**Result: ✅ mostly works.**
+- **Nominal and Tight:** the agent cuts data by 31–58%. On ECG it keeps accuracy within 1 point; AG News loses 3.6 points on Nominal.
+- **Moderate ECG:** this is the one case where the agent sends *more* than the fixed 10% (+28%).
+
+### Scheduling agent
+
+| Scenario | ECG | AG News |
+|---|---|---|
+| **Nominal** | Accuracy: 93.4% → 93.3%<br>Cloud data: 1.09 → 0.81 MB (**−26%**) | Accuracy: 53.4% → 51.0%<br>Cloud data: 1.53 → 1.51 MB (−1%) |
+| **Moderate** | Accuracy: 93.4% → 92.4%<br>Cloud data: 1.09 → 0.68 MB (**−38%**) | Accuracy: 53.0% → 51.0%<br>Cloud data: 1.53 → 1.51 MB (−1%) |
+| **Tight** | Accuracy: 93.1% → 82.2%<br>Cloud data: 1.08 → 0.62 MB (**−42%**) | Accuracy: 49.0% → 45.1%<br>Cloud data: 1.51 → 1.21 MB (**−20%**) |
+
+**Result: ⚠️ mixed.**
+- **ECG, Nominal and Moderate:** the agent cuts cloud traffic by 26–38% while losing about 1 point of accuracy or less.
+- **ECG, Tight:** it holds updates too often, and accuracy drops by 10.9 points.
+- **AG News:** it saves little on Nominal and Moderate and loses 2–4 points.
+
+### Adaptive communication agent
+
+| Scenario | ECG | AG News |
+|---|---|---|
+| **Nominal** | Accuracy: 93.4% → 93.4%<br>Data: 5.3 → 5.3 MB (0%) | Accuracy: 53.4% → 53.4%<br>Data: 7.3 → 7.3 MB (0%) |
+| **Moderate** | Accuracy: 93.4% → 93.4%<br>Data: 5.3 → 5.3 MB (0%) | Accuracy: 53.0% → 53.0%<br>Data: 7.3 → 7.3 MB (0%) |
+| **Tight** | Accuracy: 93.1% → 93.1%<br>Data: 5.3 → 5.3 MB (0%) | Accuracy: 49.0% → 52.0%<br>Data: 7.2 → 7.2 MB (0%) |
+
+**Result: ➖ safe, no savings.** As with MNIST and Fashion-MNIST, the agent learns that sending is almost always worth it, so it matches plain HAFI-FL. The one difference is Tight AG News, where accuracy is 3 points higher.
+
+### All three agents together
+
+| Scenario | ECG | AG News |
+|---|---|---|
+| **Nominal** | Accuracy: 93.4% → 92.5%<br>Data: 5.3 → 1.7 MB (**−68%**) | Accuracy: 53.4% → 51.0%<br>Data: 7.3 → 4.0 MB (**−45%**) |
+| **Moderate** | Accuracy: 93.4% → 92.0%<br>Data: 5.3 → 7.2 MB (+35%) | Accuracy: 53.0% → 55.1%<br>Data: 7.3 → 7.5 MB (+3%) |
+| **Tight** | Accuracy: 93.1% → 74.3%<br>Data: 5.3 → 3.5 MB (**−34%**) | Accuracy: 49.0% → 45.7%<br>Data: 7.2 → 4.2 MB (**−43%**) |
+
+**Result: ⚠️ mixed.**
+- **Nominal:** the combined agents save the most data, 45–68%, for a 1–2 point loss.
+- **Tight ECG:** accuracy drops by 18.8 points, mainly because of the scheduling agent's holding.
+- **Moderate:** the combination sends more data than plain HAFI-FL.
+
+### Client selection
+
+The client selection study (see `client_selection/`) was also run on ECG and AG News. The table shows final accuracy with three ways of picking clients each round:
+- **Random**: pick clients at random.
+- **Thompson** and **LinUCB**: two RL selectors.
+- **Oracle**: a selector that is told which clients are good, giving the best case.
+
+The base system is HAFI-FL, or HAFI-FL TopK for the Moderate network.
+
+| Regime | ECG | AG News |
+|---|---|---|
+| **30% noisy clients** | Random 44.5%<br>Thompson **72.3%**, LinUCB 66.8%<br>Oracle 74.7% | Random 37.1%<br>Thompson 32.3%, LinUCB 27.4%<br>Oracle 42.9% |
+| **Slow clients (300 ms)** | Random 91.9%<br>Thompson 92.5%, LinUCB 92.7%<br>Oracle 92.3% | Random 45.6%<br>Thompson 44.1%, LinUCB 37.5%<br>Oracle 48.3% |
+| **Moderate network** | Random 91.8%<br>Thompson 92.6%, LinUCB 91.8%<br>Oracle 91.4% | Random 37.6%<br>Thompson 37.8%, LinUCB 38.2%<br>Oracle 41.8% |
+
+**Result:**
+- **ECG with noisy clients: ✅ works.** Thompson gets close to the Oracle and is 28 points better than Random.
+- **AG News: ❌ does not help.** The RL selectors do no better than Random.
+- **Other ECG cases:** every method is within about 1 point.
+
 ## Where the files are
 
 | Folder | Contents |
@@ -94,6 +172,7 @@ With the first version of the adaptive communication agent, this combination los
 | `communication/scheduling/` | Scheduling agent notebook and `results/` |
 | `communication/adaptive_comm/` | Adaptive communication agent notebook and `results/` (also holds the "all three together" results) |
 | `client_selection/` | A separate RL study: choosing which clients take part in each round |
+| `ecg_agnews/` | The same four notebooks run on ECG and AG News, each with its `results/` (`build.py` makes them from the notebooks above) |
 | `dashboard/` | Local browser dashboard (its `hafi_fl_results/` is test data, not real results) |
 
 The numbers above come from `results/rlcomm_*_summary.csv` in each folder.
