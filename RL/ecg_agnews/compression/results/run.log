@@ -1,0 +1,53 @@
+[{"stream_name":"stderr","time":10.748039191,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":10.748100769,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":12.332929397000001,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.332968009,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.332973549,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.332977629,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":13.346179792,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":13.34626505,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":13.346273344,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":13.346277494,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":19.849817365,"data":"Configuration loaded.\n"}
+,{"stream_name":"stdout","time":19.904210664,"data":"Loaders ready — no download code is used.\n"}
+,{"stream_name":"stdout","time":20.049656247,"data":"  MNIST         : /kaggle/input/datasets/hojjatk/mnist-dataset\n"}
+,{"stream_name":"stdout","time":20.049695565,"data":"  Fashion-MNIST : /kaggle/input/datasets/zalando-research/fashionmnist\n"}
+,{"stream_name":"stdout","time":20.049699842,"data":"  ECG           : /kaggle/input/datasets/shayanfazeli/heartbeat\n"}
+,{"stream_name":"stdout","time":20.049702993,"data":"  AG-News       : /kaggle/input/datasets/amananandrai/ag-news-classification-dataset\n"}
+,{"stream_name":"stdout","time":41.184968371,"data":"MNIST          train=(15000, 784) test=(3000, 784) classes=10 labels=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\n"}
+,{"stream_name":"stdout","time":41.185029201,"data":"Fashion-MNIST  train=(15000, 784) test=(3000, 784) classes=10 labels=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\n"}
+,{"stream_name":"stdout","time":41.18503629,"data":"ECG            train=(12000, 187) test=(3000, 187) classes=5 labels=[0, 1, 2, 3, 4]\n"}
+,{"stream_name":"stdout","time":41.185040358,"data":"AG-News        train=(12000, 256) test=(3000, 256) classes=4 labels=[0, 1, 2, 3]\n"}
+,{"stream_name":"stdout","time":41.480150289,"data":"Partition audit exported: (80, 16)\n"}
+,{"stream_name":"stdout","time":41.682418811,"data":"RL communication study: 3 scenarios x 2 datasets; 8 training episodes, 10 evaluation seeds\n"}
+,{"stream_name":"stdout","time":49.487945842,"data":"LR map used: {'ECG': {'HAFI-FL': 0.2, 'HAFI-FL TopK': 0.2}, 'AG-News': {'HAFI-FL': 0.2, 'HAFI-FL TopK': 0.2}}\n"}
+,{"stream_name":"stdout","time":49.54023583,"data":"Policies defined.\n"}
+,{"stream_name":"stdout","time":49.617258322,"data":"run_hafi_comm defined.\n"}
+,{"stream_name":"stdout","time":54.537128134,"data":"[OK] fixed policies reproduce run_fl HAFI-FL TopK exactly (accuracy and bits)\n"}
+,{"stream_name":"stdout","time":54.919822704,"data":"[OK] skipping clients send zero bits\n"}
+,{"stream_name":"stdout","time":57.006886806,"data":"[OK] holding edges are forced to sync after 4 holds\n"}
+,{"stream_name":"stdout","time":57.006949603,"data":"[OK] untrained agents fall back to the worklet default\n"}
+,{"stream_name":"stdout","time":57.303318291,"data":"[OK] full-precision choice is charged full-model bits\n"}
+,{"stream_name":"stdout","time":124.450912367,"data":"[Nominal/ECG] agents trained (67s)\n"}
+,{"stream_name":"stdout","time":355.687653886,"data":"[Nominal/ECG] evaluated 6 methods x 10 seeds (298s)\n"}
+,{"stream_name":"stdout","time":421.64170514,"data":"[Nominal/AG-News] agents trained (364s)\n"}
+,{"stream_name":"stdout","time":658.381992549,"data":"[Nominal/AG-News] evaluated 6 methods x 10 seeds (601s)\n"}
+,{"stream_name":"stdout","time":721.602502074,"data":"[Moderate/ECG] agents trained (664s)\n"}
+,{"stream_name":"stdout","time":954.505182543,"data":"[Moderate/ECG] evaluated 6 methods x 10 seeds (897s)\n"}
+,{"stream_name":"stdout","time":1021.174414516,"data":"[Moderate/AG-News] agents trained (964s)\n"}
+,{"stream_name":"stdout","time":1247.779202273,"data":"[Moderate/AG-News] evaluated 6 methods x 10 seeds (1190s)\n"}
+,{"stream_name":"stdout","time":1308.603709303,"data":"[Tight/ECG] agents trained (1251s)\n"}
+,{"stream_name":"stdout","time":1523.305496095,"data":"[Tight/ECG] evaluated 6 methods x 10 seeds (1466s)\n"}
+,{"stream_name":"stdout","time":1587.627188946,"data":"[Tight/AG-News] agents trained (1530s)\n"}
+,{"stream_name":"stdout","time":1803.946135363,"data":"[Tight/AG-News] evaluated 6 methods x 10 seeds (1747s)\n"}
+,{"stream_name":"stdout","time":1803.946178044,"data":"Study finished in 1747 s; 360 evaluation runs\n"}
+,{"stream_name":"stdout","time":1804.238160672,"data":"Saved rlcomm_AC_*.csv (summary, paired, per_seed, training_curves, q_tables) and manifest\n"}
+,{"stream_name":"stderr","time":1808.551619398,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1808.551660182,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1808.769998308,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1808.770027607,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1809.854251697,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1809.963211338,"data":"[NbConvertApp] Writing 144212 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1813.146105811,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1814.194983292,"data":"[NbConvertApp] Writing 728714 bytes to __results__.html\n"}
+]
